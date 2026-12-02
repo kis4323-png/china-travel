@@ -1,17 +1,4 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="중국여행">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<style>:root{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
-</head>
-<body>
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="중국여행"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><style>:root{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style></head><body>
 <title>중국 스마트 여행 가이드</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#c8372d">
@@ -50,7 +37,7 @@ a{text-decoration:none}
 h1,h2,h3,h4{margin:0;text-wrap:balance}
 p{margin:0}
 
-.app{max-width:480px;margin:0 auto;min-height:100vh;position:relative;padding-bottom:150px}
+.app{max-width:480px;margin:0 auto;min-height:100vh;position:relative;padding-bottom:96px}
 
 /* Header */
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--bg)}
@@ -131,6 +118,8 @@ main{display:flex;flex-direction:column;gap:12px;padding-block:14px;padding-left
 .app-t .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:13px;font-family:var(--f-cn)}
 .app-t b{font-size:11px;line-height:1.2}
 .app-t small{font-size:9.5px;color:var(--muted);line-height:1.2}
+.apps-note{margin-top:10px;font-size:12px;color:var(--muted);line-height:1.5}
+.apps-note b{color:var(--ink)}
 .ic.didi{background:var(--didi)}.ic.ali{background:var(--ali)}.ic.map{background:var(--jade)}
 
 /* Hotel / misc */
@@ -293,6 +282,7 @@ main{display:flex;flex-direction:column;gap:12px;padding-block:14px;padding-left
       </div>
       <div class="top-act">
         <button class="pill on-red" data-act="flight">✈ 비행기</button>
+        <button class="pill on-red ghost" data-act="apps">📱 앱</button>
         <button class="pill on-red ghost" data-act="addr">📍 주소</button>
       </div>
     </div>
@@ -304,10 +294,6 @@ main{display:flex;flex-direction:column;gap:12px;padding-block:14px;padding-left
 
   <main id="view"></main>
 
-  <div class="dock" aria-label="중국 필수 앱 바로가기">
-    <a href="#" data-app="didi" class="didi">🚕 DiDi 호출</a>
-    <a href="#" data-app="alipay_pay" class="pay">💳 알리페이</a>
-  </div>
 
   <nav class="tabs" aria-label="메뉴">
     <div class="tabs-in">
@@ -994,13 +980,13 @@ const APPS = {
     ios:"https://apps.apple.com/app/id554499054"
   },
   alipay_pay: {
-    name:"알리페이 결제코드", short:"결제코드", what:"매장에서 바코드 보여주기",
+    name:"알리페이 결제", short:"알리페이 결제", what:"매장에서 내 바코드 보여주기 (알리페이 앱)",
     scheme:"alipays://platformapi/startapp?appId=20000056", pkg:"com.eg.android.AlipayGphone",
     play:"https://play.google.com/store/apps/details?id=com.eg.android.AlipayGphone",
     ios:"https://apps.apple.com/app/id333206289"
   },
   alipay_scan: {
-    name:"알리페이 QR 스캔", short:"QR 스캔", what:"가게 QR 찍어서 결제",
+    name:"알리페이 스캔", short:"알리페이 스캔", what:"가게 QR 찍어서 결제 (알리페이 앱)",
     scheme:"alipays://platformapi/startapp?saId=10000007", pkg:"com.eg.android.AlipayGphone",
     play:"https://play.google.com/store/apps/details?id=com.eg.android.AlipayGphone",
     ios:"https://apps.apple.com/app/id333206289"
@@ -1198,6 +1184,31 @@ function nowCard(c, plan){
     </div>`;
 }
 
+function appTilesHtml(){
+  return `
+    <div class="apps">
+      <a class="app-t" href="#" data-app="didi"><span class="ic didi">滴滴</span><b>DiDi 호출</b><small>택시 부르기</small></a>
+      <a class="app-t" href="#" data-app="alipay_pay"><span class="ic ali">付款</span><b>알리페이 결제</b><small>바코드 보여주기</small></a>
+      <a class="app-t" href="#" data-app="alipay_scan"><span class="ic ali">扫一扫</span><b>알리페이 스캔</b><small>가게 QR 찍기</small></a>
+      <a class="app-t" href="#" data-app="amap"><span class="ic map">高德</span><b>고덕지도</b><small>길찾기</small></a>
+    </div>
+    <p class="apps-note">💡 <b>알리페이 결제</b>와 <b>알리페이 스캔</b>은 둘 다 <b>알리페이 앱</b>으로 열려요.</p>`;
+}
+function openApps(){
+  openSheet("중국 필수 앱", `
+    ${appTilesHtml()}
+    <div class="box">
+      <p class="note"><b>언제 쓰나요?</b></p>
+      <ol class="steps">
+        <li><b>DiDi 호출</b> — 택시가 필요할 때. 택시카드의 "DiDi 호출"을 누르면 목적지가 복사돼요.</li>
+        <li><b>알리페이 결제</b> — 점원이 내 바코드를 찍을 때 (편의점·마트).</li>
+        <li><b>알리페이 스캔</b> — 가게에 붙은 QR을 내가 찍을 때 (식당·노점).</li>
+        <li><b>고덕지도</b> — 길찾기·지하철 노선 볼 때.</li>
+      </ol>
+    </div>
+    <button class="link" data-act="apphelp">앱이 안 열릴 때</button>`);
+}
+
 function viewHome(c, plan){
   const ft = flightTimes();
   const arr = fmt(ft.arr);
@@ -1226,12 +1237,7 @@ function viewHome(c, plan){
 
   <section class="card" aria-label="중국 필수 앱">
     <div class="apps-head"><h3>중국 필수 앱 바로 열기</h3><button class="link" data-act="apphelp">안 열릴 때</button></div>
-    <div class="apps">
-      <a class="app-t" href="#" data-app="didi"><span class="ic didi">滴滴</span><b>DiDi 호출</b><small>택시 부르기</small></a>
-      <a class="app-t" href="#" data-app="alipay_pay"><span class="ic ali">付款</span><b>결제코드</b><small>바코드 보여주기</small></a>
-      <a class="app-t" href="#" data-app="alipay_scan"><span class="ic ali">扫一扫</span><b>QR 스캔</b><small>가게 QR 찍기</small></a>
-      <a class="app-t" href="#" data-app="amap"><span class="ic map">高德</span><b>고덕지도</b><small>길찾기</small></a>
-    </div>
+    ${appTilesHtml()}
   </section>
 
   <section class="card hotel">
@@ -1390,7 +1396,7 @@ function viewFood(c){
       <a class="btn sm jade" href="${amapSearch(f.cn, c.cn)}" target="_blank" rel="noopener">근처 식당 찾기</a>
     </div>
   </section>`).join("")}
-  <section class="card note"><span>💡</span><p><b>주문 팁:</b> 테이블의 QR을 알리페이 <b>QR 스캔</b>으로 찍으면 메뉴판과 결제가 한 번에 열려요. 고수가 싫다면 회화 탭의 "고수 빼 주세요"를 함께 보여 주세요.</p></section>`;
+  <section class="card note"><span>💡</span><p><b>주문 팁:</b> 테이블의 QR을 <b>알리페이 스캔</b>으로 찍으면 메뉴판과 결제가 한 번에 열려요. 고수가 싫다면 회화 탭의 "고수 빼 주세요"를 함께 보여 주세요.</p></section>`;
 }
 
 function pgroup(cat){
@@ -1404,7 +1410,7 @@ function viewPhrases(){
   const cats = ["전체", "결제", "식당", "택시", "쇼핑·관광", "생활"];
   const list = ESSENTIAL_PHRASES.map((p, i) => ({ ...p, i })).filter(p => S.pcat === "전체" || pgroup(p.category) === S.pcat);
   return `
-  <div class="sec-title"><div><h2>현지 실전 생존 회화</h2><p>🔊 원어민 발음 · "크게" 누르면 화면 가득 보여줘요</p></div><span class="count">${ESSENTIAL_PHRASES.length}문장</span></div>
+  <div class="sec-title"><div><h2>현지 실전 생존 회화</h2><p>🔊 원어민 발음 · "크게" 누르면 화면 가득 보여줘요 · <button class="link" data-act="sayhelp" style="padding:0;font-size:inherit">소리가 안 나요?</button></p></div><span class="count">${ESSENTIAL_PHRASES.length}문장</span></div>
   <div class="filters">${cats.map(k => `<button class="fchip ${S.pcat === k ? "on" : ""}" data-act="pcat" data-text="${k}">${k}</button>`).join("")}</div>
   ${list.map(p => `
   <section class="card ph">
@@ -1525,7 +1531,7 @@ function openTips(){
   openSheet(`${c.name} 문화 & 여행 팁`, `
     <div class="box"><b>🚇 ${esc(c.name)} 교통</b><p class="note">${esc(c.transit)}</p></div>
     <ol class="steps">
-      <li><b>결제는 거의 다 QR</b> — 알리페이 "결제코드"는 내가 보여주는 것, "QR 스캔"은 가게 QR을 찍는 것.</li>
+      <li><b>결제는 거의 다 QR</b> — "알리페이 결제"는 내 바코드를 보여주는 것, "알리페이 스캔"은 가게 QR을 찍는 것 (둘 다 알리페이 앱).</li>
       <li><b>지하철·버스</b> — 알리페이 검색창에 "乘车码"를 쳐서 도시 승차코드를 켜 두면 교통카드 없이 타요.</li>
       <li><b>택시</b> — DiDi에서 목적지를 중국어로 붙여넣는 게 가장 정확해요. 이 앱의 "DiDi로 가기"는 주소를 먼저 복사해 줘요.</li>
       <li><b>보안검색</b> — 지하철역 입구마다 짐 검사가 있어요. 시간을 조금 넉넉히 잡으세요.</li>
@@ -1574,7 +1580,7 @@ function openShow(kind, text, label, sub){
   } else if (kind === "food") {
     lead = "我要这个，谢谢";
     say = text + "，我要这个，谢谢";
-    acts = `<a class="btn ali" href="${appHref("alipay_scan")}" data-app="alipay_scan">QR 스캔 결제</a><a class="btn ali" href="${appHref("alipay_pay")}" data-app="alipay_pay">결제코드</a>`;
+    acts = `<a class="btn ali" href="${appHref("alipay_scan")}" data-app="alipay_scan">알리페이 스캔</a><a class="btn ali" href="${appHref("alipay_pay")}" data-app="alipay_pay">알리페이 결제</a>`;
   }
   $("show").innerHTML = `
     <div class="show-top"><span>${kind === "place" ? "기사님께 보여주세요" : kind === "food" ? "점원에게 보여주세요" : "상대방에게 보여주세요"}</span><button class="x" data-act="closeShow" aria-label="닫기">✕</button></div>
@@ -1614,19 +1620,17 @@ function openSayHelp(text, reason){
 }
 function say(text){
   if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") { openSayHelp(text, "none"); return; }
-  speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = "zh-CN"; u.rate = 0.85;
   const voices = speechSynthesis.getVoices();
   const v = voices.find(v => /zh[-_]CN|cmn/i.test(v.lang)) || voices.find(v => /zh/i.test(v.lang));
   if (v) u.voice = v;
-  let started = false;
-  u.onstart = () => { started = true; };
-  u.onerror = () => openSayHelp(text, "fail");
-  speechSynthesis.speak(u);
+  /* 실제 오류일 때만 안내 (연속으로 누를 때 생기는 '중단'은 무시) */
+  u.onerror = e => { if (!/interrupted|canceled/.test(e && e.error || "")) toast("🔇 소리가 안 나면 회화 탭의 '소리가 안 나요?'를 눌러 주세요"); };
+  const go = () => { speechSynthesis.resume(); speechSynthesis.speak(u); };
+  if (speechSynthesis.speaking || speechSynthesis.pending) { speechSynthesis.cancel(); setTimeout(go, 80); }
+  else go();
   toast("🔊 " + text);
-  if (voices.length && !v) setTimeout(() => openSayHelp(text, "fail"), 600);
-  else setTimeout(() => { if (!started && !speechSynthesis.speaking) openSayHelp(text, "fail"); }, 2500);
 }
 if ("speechSynthesis" in window) speechSynthesis.getVoices();
 
@@ -1682,6 +1686,8 @@ document.addEventListener("click", e => {
     case "say": say(t); break;
     case "flight": openFlight(); break;
     case "addr": openAddr(); break;
+    case "apps": openApps(); break;
+    case "sayhelp": openSayHelp("你好", "fail"); break;
     case "prep": openPrep(); break;
     case "tips": openTips(); break;
     case "apphelp": openAppHelp(null, "info"); break;
@@ -1729,5 +1735,4 @@ render();
 setInterval(() => { if (S.tab === "home" || S.tab === "schedule") { if ($("sheet").hidden && $("show").hidden && !document.activeElement.matches("input")) render(); } }, 60000);
 </script>
 
-</body>
-</html>
+</body></html>
