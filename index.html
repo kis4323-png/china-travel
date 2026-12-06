@@ -878,7 +878,11 @@ const BOOK = {
   zhangjiajie: [
     { t:"장가계·원가계 노팁 노쇼핑 5일", url:"https://naver.me/xbKeDw7q" }
   ],
-  chongqing: [], yantai: [], weihai: [], shanghai: [], beijing: [], chengdu: [], xian: [], huangshan: []
+  chongqing: [], yantai: [
+    { t:"연태 힐튼 2박 3일 노쇼핑 (인기)", url:"https://naver.me/FuNDjErP" },
+    { t:"연태 핵심 2박 3일 (실속)", url:"https://naver.me/xWI4ZPAP" }
+  ],
+  weihai: [], shanghai: [], beijing: [], chengdu: [], xian: [], huangshan: []
 };
 function bookHtml(c){
   const list = (BOOK[c.id] || []).filter(x => x && x.url);
