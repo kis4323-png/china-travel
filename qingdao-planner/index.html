@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칭다오 2박3일 플래너</title>
+<meta name="claude:search" content="칭다오 2박 3일 가족 여행 인터랙티브 지도 플래너. 일자별 탭, 확대·드래그 되는 일러스트 해안 지도 위 번호 핀과 동선, 장소 카드(구글 평점, 이용시간, 아이랑 좋은 점, 단점)를 보고 순서 변경·일자 이동·삭제·추가할 수 있다. 구글 지도 경로 열기와 KML 저장을 지원하는 해외 여행 일정표.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* VOICE everyday travel, warm and practical for a family of four
+   IDEA a Qingdao seaside leaflet map: Yellow Sea blue, red-roof old town, Tsingtao green, pier pavilion
+   PICTURE the illustrated east-coast map with numbered day pins, zoomable and draggable
+   COLOUR white ground, sea #7fd0d9, field #e9efd6, basalt ink, day 1 tangerine, day 2 sea teal, day 3 camellia
+   TYPE Do Hyeon display + Noto Sans KR text
+   LAYOUT laptop: header band, day tabs, map left 58% sticky beside cards; phone: title, map, tabs, cards */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1719);--ink:light-dark(#1d2524,#e8eeec);--mute:light-dark(#5d6866,#9fb0ad);--line:light-dark(#dfe5e3,#26373a);--card:light-dark(#ffffff,#132124);--soft:light-dark(#f4f7f5,#172a2d);--sea1:light-dark(#9fd0ea,#11304a);--sea2:light-dark(#4f9fd0,#0b2238);--land:light-dark(#f5efe2,#22251f);--land2:light-dark(#e6dcc6,#2e3128);--oreum:light-dark(#8fbf7a,#3b5a36);--road:light-dark(#ffffff,#3a4a44);--d1:#d2452c;--d2:#0b7f4f;--d3:#2457c5;--stay:#6b55c8;--ok:light-dark(#11804a,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-weight:400;letter-spacing:-.01em;margin:0}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--d1);outline-offset:2px}
+.top{background:linear-gradient(180deg,var(--sea1),color-mix(in srgb,var(--sea1) 30%,var(--bg)));padding:22px max(4vw,16px) 14px}
+.hd{max-width:1320px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between}
+.hd h1{font-size:clamp(30px,4vw,46px);line-height:1.05;text-wrap:balance}
+.meta{color:var(--mute);font-size:14px;margin-top:6px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);white-space:nowrap}
+.btn:hover{border-color:var(--ink)}
+.btn.nv{background:#03c75a;border-color:#03c75a;color:#fff}
+.btn.gg{background:#1d2524;border-color:#1d2524;color:#fff}
+.btn.add{background:var(--d1);border-color:var(--d1);color:#fff}
+.btn.gg{background:#1a73e8;border-color:#1a73e8}
+.tabs{max-width:1320px;margin:16px auto 0;display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.tab{flex:none;min-height:44px;padding:6px 16px;border-radius:999px;border:2px solid transparent;background:color-mix(in srgb,var(--card) 80%,transparent);font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}
+.tab .n{font-size:12px;background:var(--soft);border-radius:999px;padding:1px 8px;color:var(--mute)}
+.tab[aria-selected=true]{background:var(--c,var(--ink));color:#fff;border-color:var(--c,var(--ink))}
+.tab[aria-selected=true] .n{background:rgba(255,255,255,.25);color:#fff}
+.wrap{max-width:1320px;margin:0 auto;padding:16px max(4vw,16px) 40px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+.mapbox{position:sticky;top:12px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--sea2)}
+.fig{position:relative;height:min(78vh,760px);touch-action:none;cursor:grab}
+.fig.pick{cursor:crosshair}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fig svg text{font-family:"Noto Sans KR",sans-serif}
+.zm{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.zm button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:20px;font-weight:700}
+.legend{position:absolute;left:12px;bottom:12px;right:70px;display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;background:color-mix(in srgb,var(--card) 88%,transparent);padding:8px 12px;border-radius:12px;width:max-content;max-width:calc(100% - 82px)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.pickmsg{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700;display:none;white-space:nowrap}
+.fig.pick .pickmsg{display:block}
+.side{display:flex;flex-direction:column;gap:0}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.4em,1fr));gap:8px;margin-bottom:12px}
+.sum div{background:var(--soft);border-radius:14px;padding:10px 12px}
+.sum b{display:block;font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:24px;line-height:1.1;white-space:nowrap}
+.sum span{font-size:13px;color:var(--mute)}
+.sum input{border:1px solid var(--line);background:var(--card);border-radius:8px;font-size:16px;padding:2px 4px;width:100%}
+.sum{grid-template-columns:repeat(auto-fit,minmax(8.2em,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;scroll-margin:16px;transition:box-shadow .2s,border-color .2s}
+.card.on{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent)}
+.ch{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.num{width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;flex:none}
+.when{font-family:"Do Hyeon",sans-serif;font-size:20px;white-space:nowrap}
+.chip{font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--soft);white-space:nowrap}
+.chip.t{color:var(--d2)}.chip.f{color:var(--d1)}.chip.c{color:#9a6a12}.chip.s{color:var(--stay)}
+.rate{border:1px dashed var(--mute);background:transparent;border-radius:8px;padding:1px 8px;font-size:13px;font-weight:700;min-height:30px;white-space:nowrap}
+.rate em{font-style:normal;font-weight:500;color:var(--mute);margin-left:4px}
+.rate.ok{border-style:solid;border-color:var(--ok)}.rate.ok em{color:var(--ok)}
+.rate input{width:4.2em;font-size:16px;border:0;background:transparent}
+.ops{margin-left:auto;display:flex;gap:4px}
+.ops button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:15px}
+.ops button:hover{border-color:var(--ink)}
+.card h3{font-size:23px;line-height:1.15;margin:8px 0 2px}
+.hrs{font-size:14px;color:var(--mute);margin:0 0 6px}
+.desc{margin:0 0 8px;font-size:15px}
+.pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:0 0 10px}
+.pc div{border-radius:12px;padding:8px 10px;font-size:14px;line-height:1.5}
+.pc b{display:block;font-size:13px;margin-bottom:2px}
+.pro{background:color-mix(in srgb,var(--d2) 10%,var(--card))}.pro b{color:var(--d2)}
+.con{background:color-mix(in srgb,var(--d3) 9%,var(--card))}.con b{color:var(--d3)}
+.cf{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.cf .ad{flex:1 1 12em}
+.cf select{min-height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:14px;padding:0 6px}
+.cf a{color:#1a73e8;font-weight:700;text-decoration:none;white-space:nowrap;min-height:36px;display:inline-flex;align-items:center}
+.leg{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);padding:8px 0 8px 14px;margin-left:14px;border-left:2px dashed var(--line)}
+.empty{padding:28px;text-align:center;color:var(--mute);border:2px dashed var(--line);border-radius:18px}
+.dayh{font-size:22px;margin:18px 0 8px;display:flex;align-items:center;gap:8px}
+.dayh::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c)}
+.band{padding:28px max(4vw,16px);background:var(--soft)}
+.in{max-width:1320px;margin:0 auto}
+.band h2{font-size:30px;margin-bottom:6px}
+.stays{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:14px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;font-size:14px;color:var(--mute)}
+.notes h3{font-size:20px;color:var(--ink);margin-bottom:4px}
+.notes a{color:inherit}
+dialog{border:0;border-radius:20px;padding:0;width:min(520px,calc(100% - 24px));background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.dlg{padding:20px;display:grid;gap:10px}
+.dlg h2{font-size:26px}
+.dlg label{display:grid;gap:4px;font-size:13px;font-weight:700}
+.dlg input,.dlg select,.dlg textarea{font-size:16px;border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:var(--bg);font-weight:400}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.dlg .hint{font-size:13px;color:var(--mute);margin:0}
+.dlg textarea{min-height:120px;font-family:ui-monospace,monospace;font-size:12px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;display:none;gap:12px;align-items:center;font-size:14px;z-index:9;max-width:calc(100% - 24px)}
+.toast button{background:transparent;border:1px solid currentColor;border-radius:8px;padding:4px 10px;color:inherit;font-weight:700}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.mapbox{position:relative;top:0}.fig{height:58vh;min-height:340px}}
+@media(max-width:600px){.hd h1{font-size:30px}.pc{grid-template-columns:minmax(0,1fr)}.acts .btn{flex:1 1 auto;justify-content:center}.legend{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="hd">
+    <div>
+      <h1>칭다오 2박 3일, 구시가지·팔대관·해변 가족 지도 플래너</h1>
+      <div class="meta">인천 출발 · 칭다오 09:00 도착 → 귀국일 19:00 출발 · 어른 2 · 초등학생 2 · 택시 이동 · 구글 평점 4점대 이상</div>
+    </div>
+    <div class="acts">
+      <a class="btn gg" id="ggRoute" href="#" target="_blank" rel="noopener">구글 지도 경로</a>
+      <button class="btn" id="kmlBtn">KML 저장</button>
+      <button class="btn add" id="addBtn">+ 장소 추가</button>
+    </div>
+  </div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+</header>
+
+<main class="wrap">
+  <section class="mapbox" aria-label="지도">
+    <div class="fig" id="fig">
+      <svg id="map" viewBox="0 0 1000 1013" preserveAspectRatio="xMidYMid slice" role="img" aria-label="칭다오 해안 일러스트 지도"></svg>
+      <div class="zm"><button id="zin" aria-label="확대">+</button><button id="zout" aria-label="축소">−</button><button id="zfit" aria-label="동선에 맞추기" style="font-size:14px">맞춤</button></div>
+      <div class="legend" id="legend"></div>
+      <div class="pickmsg">지도에서 위치를 눌러 주세요</div>
+    </div>
+  </section>
+  <section class="side">
+    <div class="sum" id="sum"></div>
+    <div id="list"></div>
+  </section>
+</main>
+
+<section class="band">
+  <div class="in">
+    <h2>숙소 후보</h2>
+    <p class="meta" style="margin:0">5·4광장 근처에 두 밤 모두 묵으면 구시가지와 동쪽 해변 사이 한가운데라 택시 이동이 가장 짧아요. 핀은 보라색으로 지도에 표시됩니다.</p>
+    <div class="stays" id="stays"></div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--bg)">
+  <div class="in notes">
+    <div>
+      <h3>평점 표기 기준</h3>
+      <p>해외는 구글 지도 평점 기준이에요. 이 화면에서는 구글 지도 페이지를 직접 열어 숫자를 확인하지 못해서 모든 별점을 <b>추정</b>으로 표시했어요. 별점을 눌러 구글 지도에서 본 숫자로 바꾸면 <b>구글 확인</b>으로 바뀌고 이 브라우저에 저장됩니다.</p>
+    </div>
+    <div>
+      <h3>중국에서 꼭 챙길 것</h3>
+      <p>한국 여권은 2028년 말까지 30일 무비자예요. 중국 현지 와이파이·유심에서는 구글·카카오·네이버가 막히니 <b>로밍이나 한국 eSIM</b>을 쓰세요. 결제는 알리페이(해외 카드 연결), 택시는 알리페이 안 디디(DiDi)가 편해요. 맥주박물관 등은 여권으로 실명 예약이 필요해요. 중국 안에서는 구글 지도 위치가 조금 어긋날 수 있어 길찾기는 Amap(고덕지도)도 함께 보세요.</p>
+    </div>
+    <div>
+      <h3>확인한 정보와 출처</h3>
+      <p>항공 시간은 요청하신 대로 칭다오(자오둥 공항) 09:00 도착, 귀국 19:00 출발로 잡았어요. 공항과 시내는 택시로 약 1시간이라 첫날은 10:00 공항 출발, 마지막 날은 출발 2시간 30분 전 공항 도착으로 계산했어요. 이동시간은 직선거리 기준 대략값이에요. <a href="https://www.koreatimes.co.kr/foreignaffairs/20261201/china-extends-visa-free-entry-for-s-korean-visitors-through-2028" target="_blank" rel="noopener">무비자 연장</a> · <a href="https://www.trvlogue.com/ko/qingdao-beer-museum-guide" target="_blank" rel="noopener">맥주박물관</a> · <a href="https://www.trip.com/toplist/tripbest/qingdao-best-family-friendly-attractions-100700000020" target="_blank" rel="noopener">가족 명소 순위</a></p>
+    </div>
+  </div>
+</section>
+
+<dialog id="dlg"><form class="dlg" id="addForm" method="dialog">
+  <h2>장소 추가</h2>
+  <label>장소 이름<input id="fName" required placeholder="예: 칭다오 TV타워"></label>
+  <div class="row2">
+    <label>분류<select id="fCat"><option value="t">관광지</option><option value="f">맛집</option><option value="c">카페</option><option value="s">숙소</option></select></label>
+    <label>일자<select id="fDay"><option value="1">1일차</option><option value="2">2일차</option><option value="3">3일차</option></select></label>
+  </div>
+  <div class="row2">
+    <label>구글 평점<input id="fRate" type="number" step="0.1" min="0" max="5" placeholder="4.5"></label>
+    <label>머무는 시간(분)<input id="fStay" type="number" step="10" min="10" value="60"></label>
+  </div>
+  <label>이용시간·요금<input id="fHrs" placeholder="09:00–17:00 · 60위안"></label>
+  <label>아이랑 좋은 점<input id="fKid"></label>
+  <label>단점<input id="fCon"></label>
+  <p class="hint">추가를 누른 뒤 지도에서 위치를 한 번 눌러 핀을 놓아요.</p>
+  <div class="acts"><button class="btn add" value="ok">추가하고 위치 찍기</button><button class="btn" value="cancel" formnovalidate>취소</button></div>
+</form></dialog>
+
+<dialog id="kdlg"><div class="dlg">
+  <h2>KML 저장</h2>
+  <p class="hint">파일 저장이 막힌 환경이면 아래 내용을 복사해 메모장에 붙여 넣고 <b>qingdao.kml</b>로 저장하세요. Google 내 지도에서 ‘가져오기’로 올리면 일자별 레이어로 보여요.</p>
+  <textarea id="kmlText" readonly></textarea>
+  <div class="acts"><button class="btn add" id="kCopy">복사</button><button class="btn" id="kClose">닫기</button></div>
+</div></dialog>
+
+<div class="toast" id="toast"><span id="tMsg"></span><button id="tUndo">되돌리기</button></div>
+
+<script>
+{
+const DAYS={1:{name:'1일차',sub:'구시가지',c:'var(--d1)',hex:'#d2452c',start:'10:00',from:{name:'자오둥 국제공항 (09:00 도착 · 입국 후)',lat:36.3618,lng:120.0880}},2:{name:'2일차',sub:'맥주·팔대관',c:'var(--d2)',hex:'#0b7f4f',start:'09:00',from:null},3:{name:'3일차',sub:'동쪽 해변',c:'var(--d3)',hex:'#2457c5',start:'09:00',from:null,to:{name:'자오둥 국제공항 (19:00 출발)',lat:36.3618,lng:120.0880}}};
+const CAT={t:'관광지',f:'맛집',c:'카페',s:'숙소'};
+const SEED=[
+{id:'q1',day:1,cat:'t',name:'잔교',lat:36.0590,lng:120.3172,r:4.3,stay:40,hrs:'상시 개방 · 무료 (끝의 회란각 내부는 유료일 수 있음)',desc:'칭다오의 상징인 바다 위 다리예요. 끝에 팔각 정자 회란각이 있고 칭다오 맥주 라벨 속 풍경이 여기예요.',kid:'바다 위를 걸으며 갈매기를 보고, 입구 해변에서 조개껍데기를 주워요.',con:'주말·오후엔 인파가 많고 바닷바람이 차요. 노점 호객이 있어요.',addr:'市南区太平路12号 (타이핑루)'},
+{id:'q2',day:1,cat:'f',name:'춘화루',lat:36.0683,lng:120.3149,r:4.1,stay:60,hrs:'점심·저녁 영업 · 방문 전 확인',desc:'1891년 문을 연 중산로의 노포 산둥 요리집이에요. 꿔바로우, 만두, 산둥식 생선요리가 대표 메뉴예요.',kid:'새콤달콤한 꿔바로우와 만두는 아이들이 잘 먹는 메뉴예요.',con:'오래된 건물이라 시설이 낡았고, 관광객 위주라 가격이 조금 높다는 후기가 있어요.',addr:'市南区中山路146号'},
+{id:'q3',day:1,cat:'t',name:'칭다오 천주교당',lat:36.0690,lng:120.3176,r:4.4,stay:40,hrs:'보통 08:30–17:00 · 소액 입장료 (미사 시간 제외)',desc:'1934년에 지은 고딕 양식 성 미카엘 성당이에요. 앞 광장과 언덕길이 구시가지 사진 명소예요.',kid:'붉은 지붕 골목과 성당을 배경으로 가족사진 찍기 좋아요.',con:'광장 바닥이 울퉁불퉁한 돌길이라 운동화가 필요해요. 내부는 작아 금방 봐요.',addr:'市南区浙江路15号'},
+{id:'q4',day:1,cat:'t',name:'칭다오 해저세계',lat:36.0548,lng:120.3378,r:4.2,stay:120,hrs:'보통 08:30–17:00 전후 · 입장료 확인 후 온라인 예매',desc:'루쉰공원 옆 해안의 수족관이에요. 해저 터널과 인어 공연, 해양 생물 표본관이 있어요.',kid:'해저 터널과 인어 공연이 초등학생에게 인기예요. 실내라 추운 날 좋아요.',con:'시설이 오래됐다는 평이 있고 성수기엔 줄이 길어요. 극지해양세계와 둘 중 하나만 가도 돼요.',addr:'市南区莱阳路2号'},
+{id:'q5',day:1,cat:'t',name:'소어산 공원',lat:36.0562,lng:120.3302,r:4.5,stay:50,hrs:'보통 07:00–18:00 · 소액 입장료 (무료 예약 행사가 있을 때도 있음)',desc:'언덕 위 전망대에서 붉은 지붕 구시가지와 바다가 한눈에 보여요. 해 질 무렵이 가장 예뻐요.',kid:'짧은 계단만 오르면 전망대라 아이들도 금방 올라가요.',con:'정상 정자가 좁아 해 질 무렵엔 붐벼요. 계단이라 유모차는 어려워요.',addr:'市南区福山支路24号'},
+{id:'q6',day:1,cat:'f',name:'선가어수교',lat:36.0702,lng:120.3862,r:4.3,stay:70,hrs:'점심·저녁 영업 · 매장별 확인',desc:'칭다오식 생선·해산물 물만두로 유명한 체인이에요. 숙소가 있는 5·4광장 근처 민강로 매장 기준이에요.',kid:'만두라 아이 메뉴 걱정이 없고, 새우·옥수수 같은 순한 소도 있어요.',con:'저녁엔 대기가 있고 메뉴판이 중국어라 사진 메뉴로 골라야 해요.',addr:'船歌鱼水饺 市南区闽江路 일대 (매장 확인)'},
+{id:'q7',day:2,cat:'t',name:'칭다오 맥주박물관',lat:36.0868,lng:120.3520,r:4.5,stay:90,hrs:'11~4월 08:30–17:30 (입장 16:30) · 성인 60위안, 맥주 2잔·땅콩 포함',desc:'1903년 독일 양조장 건물에서 칭다오 맥주 역사와 생산 라인을 보고 갓 뽑은 원액을 시음해요.',kid:'옛 양조 기계와 병 생산 라인이 아이들 눈에도 신기해요. 아이 표는 예약 화면에서 확인하세요.',con:'오후엔 줄이 아주 길어요. 당일 현장 구매가 어렵고 여권 실명 예약이 필요해요. 오전 일찍 가세요.',addr:'市北区登州路56-1号'},
+{id:'q8',day:2,cat:'f',name:'타이둥 보행가',lat:36.0842,lng:120.3535,r:4.1,stay:60,hrs:'상점 10:00 전후 ~ 밤 · 야시장은 저녁',desc:'맥주박물관에서 걸어갈 수 있는 쇼핑·먹자 거리예요. 점심을 꼬치·만두·전병 같은 길거리 음식으로 해결해요.',kid:'골라 먹는 재미가 있고, 대형 벽화 거리에서 사진 찍기 좋아요.',con:'평일 낮엔 야시장 분위기가 덜하고, 노점 위생은 가게마다 달라요.',addr:'市北区台东三路'},
+{id:'q9',day:2,cat:'t',name:'팔대관 · 화석루',lat:36.0538,lng:120.3565,r:4.5,stay:90,hrs:'거리 상시 개방 · 화석루는 예약·입장료 확인',desc:'유럽풍 별장 수백 채가 가로수길에 늘어선 지역이에요. 화석루는 바다 앞 돌로 지은 성 같은 별장이에요.',kid:'차가 적은 가로수길이라 뛰어다니기 좋고, 제2해수욕장 모래사장도 바로 옆이에요.',con:'구역이 넓어 걷기만 하면 지쳐요. 화석루 앞은 단체 관광객이 많아요.',addr:'市南区黄海路18号 (화석루)'},
+{id:'q10',day:2,cat:'t',name:'5·4광장',lat:36.0622,lng:120.3842,r:4.4,stay:40,hrs:'상시 개방 · 무료',desc:'빨간 회오리 조형물 “오월의 바람”이 있는 바닷가 광장이에요. 해 지면 빌딩 조명이 켜져요.',kid:'넓은 광장에서 연날리기와 비눗방울 놀이를 하는 현지 가족이 많아요.',con:'겨울 저녁 바닷바람이 매우 차요.',addr:'市南区东海西路'},
+{id:'q11',day:2,cat:'t',name:'올림픽 요트센터',lat:36.0588,lng:120.3930,r:4.4,stay:60,hrs:'상시 개방 · 빌딩 조명쇼는 저녁 (겨울엔 요일·시간 변동, 현지 확인)',desc:'2008 올림픽 요트 경기장이에요. 방파제 산책로에서 5·4광장 빌딩 숲 야경과 조명쇼가 정면으로 보여요.',kid:'요트가 가득한 항구와 등대 방파제 산책이 아이들에게 신기해요.',con:'조명쇼 시간엔 사람이 몰리고, 겨울엔 쇼가 없는 날도 있어요.',addr:'市南区燕儿岛路1号'},
+{id:'q12',day:2,cat:'f',name:'운소로 미식거리',lat:36.0720,lng:120.3895,r:4.1,stay:80,hrs:'저녁 영업 중심',desc:'해산물 식당이 모인 거리예요. 바지락볶음(蛤蜊), 새우, 생선구이에 칭다오 생맥주를 곁들여요.',kid:'볶음밥·만두·꼬치처럼 아이 메뉴도 고를 수 있어요.',con:'싯가(시세) 메뉴는 주문 전에 무게당 가격을 꼭 확인하세요.',addr:'市南区云霄路'},
+{id:'q13',day:3,cat:'t',name:'칭다오 극지해양세계',lat:36.0990,lng:120.4660,r:4.4,stay:180,hrs:'보통 09:00 전후 개장 · 입장료와 공연 시간은 온라인 확인',desc:'벨루가·북극곰·펭귄과 바다사자·돌고래 공연이 있는 대형 해양 테마관이에요.',kid:'아이들 만족도가 가장 높은 곳이에요. 공연 시간표를 먼저 보고 동선을 짜세요.',con:'입장료가 비싸고 주말엔 공연장이 붐벼요. 해저세계와 겹치니 하나만 골라도 돼요.',addr:'崂山区东海东路60号'},
+{id:'q14',day:3,cat:'t',name:'석노인 해수욕장',lat:36.0958,lng:120.4730,r:4.3,stay:30,hrs:'상시 개방 · 무료',desc:'바다 위에 노인 모양 바위가 서 있는 긴 백사장이에요. 극지해양세계 바로 옆이에요.',kid:'넓은 모래사장에서 잠깐 뛰어놀고 바위 앞에서 사진 찍어요.',con:'겨울엔 바람이 세고 볼거리는 바위 하나라 짧게 들르면 돼요.',addr:'崂山区东海东路'},
+{id:'q15',day:3,cat:'f',name:'믹스씨 (万象城) 쇼핑몰',lat:36.0705,lng:120.3800,r:4.4,stay:100,hrs:'보통 10:00–22:00',desc:'점심, 마트 쇼핑, 기념품을 한 번에 해결하는 대형 몰이에요. 하이디라오 등 식당이 많아요.',kid:'실내 놀이 공간과 키즈 매장이 있어 공항 가기 전 쉬어 가기 좋아요.',con:'주말엔 붐벼요. 맥주는 공항보다 시내 마트가 싸니 여기서 사서 부치세요.',addr:'市南区山东路6号'},
+{id:'h1',day:0,cat:'s',name:'샹그릴라 호텔 칭다오',lat:36.0655,lng:120.3885,r:4.5,stay:0,hrs:'5·4광장 도보권',desc:'구시가지와 동쪽 해변 사이 한가운데라 2박 동선이 가장 편해요.',kid:'실내 수영장과 넓은 객실, 주변에 믹스씨·식당이 많아요.',con:'가격대가 높아요. 4인 객실(엑스트라 베드) 조건을 꼭 확인하세요.',addr:'市南区香港中路9号'},
+{id:'h2',day:0,cat:'s',name:'칭다오 하이톈 호텔',lat:36.0572,lng:120.4005,r:4.6,stay:0,hrs:'요트센터 옆 바다 전망',desc:'바다 전망이 좋은 고층 호텔이에요. 올림픽 요트센터 야경까지 걸어가요.',kid:'오션뷰 객실과 수영장, 조식 만족도가 높다는 후기가 많아요.',con:'5·4광장보다 동쪽이라 구시가지까지 택시로 20분 정도 걸려요.',addr:'市南区香港西路48号'}
+];
+const KEY='qingdao-planner-v1';
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
+if(!S||!Array.isArray(S.places))S={places:SEED.map(p=>({...p})),day:1,starts:{1:'10:00',2:'09:00',3:'09:00'}};
+let undo=null,sel=null,picking=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LNG0=120.28,LNG1=120.50,LAT0=35.98,LAT1=36.16,VW=1000,VH=1013;
+const X=lng=>(lng-LNG0)/(LNG1-LNG0)*VW, Y=lat=>(LAT1-lat)/(LAT1-LAT0)*VH;
+const toLng=x=>LNG0+x/VW*(LNG1-LNG0), toLat=y=>LAT1-y/VH*(LAT1-LAT0);
+const km=(a,b)=>{const R=6371,r=Math.PI/180,dl=(b.lat-a.lat)*r,dn=(b.lng-a.lng)*r;const h=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))*1.35};
+const mins=k=>Math.max(5,Math.round((k>30?k/55:k/24)*60/5)*5);
+const hm=m=>{m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const toM=t=>{const [h,m]=String(t||'09:00').split(':').map(Number);return (h||0)*60+(m||0)};
+const dayList=d=>S.places.filter(p=>p.day===d);
+const color=d=>d?DAYS[d].hex:'#6b55c8';
+
+function plan(d){
+  const L=dayList(d),out=[];let t=toM(S.starts[d]),tot=0,prev=DAYS[d].from;
+  L.forEach((p,i)=>{let leg=null;if(prev){const k=km(prev,p);leg={k,m:mins(k),from:prev.name};t+=leg.m;tot+=k}out.push({p,leg,arr:t});t+=p.stay||0;prev=p});
+  let end=null;if(DAYS[d].to&&prev){const k=km(prev,DAYS[d].to);end={k,m:mins(k)};t+=end.m;tot+=k}
+  return{rows:out,endT:t,tot,end};
+}
+
+/* ---------- map ---------- */
+const svg=$('map'),fig=$('fig');
+const COAST=[[120.305,36.30],[120.305,36.13],[120.31,36.10],[120.305,36.085],[120.30,36.07],[120.29,36.056],[120.284,36.047],[120.295,36.044],[120.305,36.054],[120.317,36.0585],[120.325,36.056],[120.333,36.0525],[120.340,36.0535],[120.347,36.0555],[120.352,36.050],[120.360,36.048],[120.366,36.044],[120.372,36.050],[120.380,36.0555],[120.385,36.0595],[120.392,36.0575],[120.398,36.054],[120.405,36.050],[120.412,36.055],[120.425,36.063],[120.44,36.072],[120.455,36.083],[120.47,36.0925],[120.485,36.098],[120.50,36.103],[120.62,36.12],[120.62,36.30]];
+const ROADS=[[[120.312,36.072],[120.33,36.071],[120.35,36.069],[120.38,36.066],[120.40,36.066],[120.42,36.073],[120.45,36.088],[120.48,36.103]],[[120.318,36.062],[120.335,36.058],[120.36,36.054],[120.385,36.062],[120.405,36.056],[120.43,36.068]],[[120.352,36.06],[120.352,36.09],[120.355,36.13]],[[120.383,36.064],[120.385,36.10],[120.39,36.14]],[[120.305,36.11],[120.33,36.10],[120.36,36.095],[120.40,36.10],[120.45,36.115]]];
+const OREUM=[[120.326,36.0665,26,'신호산'],[120.352,36.0665,30,'태평산'],[120.418,36.103,46,'부산'],[120.335,36.095,24,''],[120.44,36.12,34,''],[120.37,36.12,26,''],[120.46,36.14,40,'']];
+const PLACE_LBL=[[120.33,36.078,'시남구 구시가지'],[120.36,36.105,'시북구'],[120.47,36.12,'라오산구'],[120.40,36.025,'황해'],[120.292,36.095,'자오저우만'],[120.30,36.15,'↖ 공항 약 1시간']];
+const pts=a=>a.map(([g,t])=>X(g).toFixed(1)+','+Y(t).toFixed(1)).join(' ');
+function base(){
+  let s='<defs><linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--sea1)"/><stop offset="1" stop-color="var(--sea2)"/></linearGradient><linearGradient id="og" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--oreum)"/><stop offset="1" stop-color="var(--land2)"/></linearGradient><pattern id="wave" width="60" height="26" patternUnits="userSpaceOnUse"><path d="M4 14 q8 -7 16 0 t16 0" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/></pattern></defs>';
+  s+='<rect x="-3000" y="-3000" width="7000" height="7000" fill="url(#sea)"/><rect x="-3000" y="-3000" width="7000" height="7000" fill="url(#wave)"/>';
+  s+='<g id="vp">';
+  s+=`<polygon points="${pts(COAST)}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="14" stroke-linejoin="round"/>`;
+  s+=`<polygon points="${pts(COAST)}" fill="var(--land)" stroke="var(--land2)" stroke-width="3" stroke-linejoin="round"/>`;
+  const ix=X(120.3188),iy=Y(36.0532);s+=`<circle cx="${ix}" cy="${iy}" r="15" fill="#fff" fill-opacity=".55"/><circle cx="${ix}" cy="${iy}" r="11" fill="var(--land)" stroke="var(--land2)" stroke-width="2"/><rect x="${ix-2}" y="${iy-14}" width="4" height="12" fill="#fff" stroke="#999"/>`;
+  const px0=X(120.3172),py0=Y(36.0598),py1=Y(36.0553);s+=`<line x1="${px0}" y1="${py0}" x2="${px0}" y2="${py1}" stroke="#fff" stroke-width="10" stroke-linecap="round"/><line x1="${px0}" y1="${py0}" x2="${px0}" y2="${py1}" stroke="#c9b48a" stroke-width="6" stroke-linecap="round"/><path d="M${px0-14} ${py1+6} L${px0} ${py1-10} L${px0+14} ${py1+6} Z" fill="#d2452c"/><rect x="${px0-10}" y="${py1+6}" width="20" height="8" fill="#e8dcc0"/>`;
+  let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  for(let i=0;i<60;i++){const g=120.305+rnd()*0.06,t=36.058+rnd()*0.022;const x=X(g),y=Y(t),w=10+rnd()*8;s+=`<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${w.toFixed(0)}" height="${(w*.7).toFixed(0)}" fill="#efe6d4" stroke="#d9cbb0"/><path d="M${(x-2).toFixed(0)} ${y.toFixed(0)} L${(x+w/2).toFixed(0)} ${(y-w*.55).toFixed(0)} L${(x+w+2).toFixed(0)} ${y.toFixed(0)} Z" fill="#c9442c" opacity=".85"/>`}
+  for(let i=0;i<26;i++){const g=120.375+rnd()*0.04,t=36.064+rnd()*0.012;const x=X(g),y=Y(t),h=28+rnd()*60;s+=`<rect x="${x.toFixed(0)}" y="${(y-h).toFixed(0)}" width="12" height="${h.toFixed(0)}" fill="#b9c6cf" opacity=".55"/><rect x="${(x+8).toFixed(0)}" y="${(y-h).toFixed(0)}" width="4" height="${h.toFixed(0)}" fill="#000" opacity=".12"/>`}
+  ROADS.forEach(r=>{s+=`<polyline points="${pts(r)}" fill="none" stroke="var(--land2)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${pts(r)}" fill="none" stroke="var(--road)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`});
+  OREUM.forEach(([g,t,r,n])=>{const x=X(g),y=Y(t);s+=`<ellipse cx="${x}" cy="${y+3}" rx="${r*1.25}" ry="${r*.32}" fill="#000" opacity=".08"/><path d="M${x-r*1.2} ${y} Q${x-r*.5} ${y-r*1.15} ${x} ${y-r*1.1} Q${x+r*.6} ${y-r*1.05} ${x+r*1.2} ${y} Z" fill="url(#og)"/><path d="M${x-r*.15} ${y-r*1.08} Q${x+r*.5} ${y-r*1.0} ${x+r*1.2} ${y} L${x+r*.55} ${y} Q${x+r*.3} ${y-r*.6} ${x-r*.15} ${y-r*1.08}Z" fill="#000" opacity=".1"/>`;if(n)s+=`<text x="${x}" y="${y+16}" text-anchor="middle" font-size="12" fill="var(--mute)" style="paint-order:stroke;stroke:var(--land);stroke-width:3px">${n}</text>`});
+  PLACE_LBL.forEach(([g,t,n])=>{s+=`<text x="${X(g)}" y="${Y(t)}" text-anchor="middle" font-size="20" font-weight="700" fill="var(--mute)" opacity=".75" style="font-family:'Do Hyeon',sans-serif;paint-order:stroke;stroke:var(--land);stroke-width:4px">${n}</text>`});
+  s+='<g id="routes"></g><g id="pins"></g></g>';
+  svg.innerHTML=s;
+}
+base();
+const V={k:1,x:0,y:0};
+function view(){
+  const vp=$('vp');vp.setAttribute('transform',`translate(${V.x.toFixed(2)} ${V.y.toFixed(2)}) scale(${V.k.toFixed(4)})`);
+  drawPins();
+}
+function visible(){const w=fig.clientWidth||600,h=fig.clientHeight||500,s=Math.max(w/VW,h/VH);return{w:w/s,h:h/s,s}}
+function fit(){
+  let L=S.day?dayList(S.day):S.places.filter(p=>p.day);
+  if(!L.length)L=S.places;
+  const xs=L.map(p=>X(p.lng)),ys=L.map(p=>Y(p.lat));
+  const x0=Math.min(...xs)-90,x1=Math.max(...xs)+170,y0=Math.min(...ys)-80,y1=Math.max(...ys)+80;
+  const v=visible();V.k=Math.max(.5,Math.min(4,Math.min(v.w/(x1-x0),v.h/(y1-y0))));
+  V.x=VW/2-V.k*(x0+x1)/2;V.y=VH/2-V.k*(y0+y1)/2;view();
+}
+function drawRoutes(){
+  const days=S.day?[S.day]:[1,2,3];let s='';
+  days.forEach(d=>{const L=dayList(d);for(let i=1;i<L.length;i++){const a=L[i-1],b=L[i];const ax=X(a.lng),ay=Y(a.lat),bx=X(b.lng),by=Y(b.lat);const mx=(ax+bx)/2+(by-ay)*.18,my=(ay+by)/2-(bx-ax)*.18;s+=`<path d="M${ax} ${ay} Q${mx} ${my} ${bx} ${by}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".8"/><path d="M${ax} ${ay} Q${mx} ${my} ${bx} ${by}" fill="none" stroke="${color(d)}" stroke-width="3.5" stroke-dasharray="9 7" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`}});
+  $('routes').innerHTML=s;
+}
+function drawPins(){
+  const sc=visible().s,u=1/(V.k*sc),inv=u;let s='';
+  const order=[...S.places].sort((a,b)=>(a.day===S.day)-(b.day===S.day)||(a.id===sel)-(b.id===sel));
+  const isAct=p=>!S.day||p.day===S.day;
+  const placed=S.places.filter(isAct).map(p=>[X(p.lng)-17*u,Y(p.lat)-17*u,34*u,34*u]);
+  const hit=b=>placed.some(q=>b[0]<q[0]+q[2]&&b[0]+b[2]>q[0]&&b[1]<q[1]+q[3]&&b[1]+b[3]>q[1]);
+  const lab={};
+  [...S.places].filter(isAct).sort((a,b)=>(b.id===sel)-(a.id===sel)).forEach(p=>{const w=p.name.length*13.5+18,x=X(p.lng),y=Y(p.lat);const C=[[20,-14],[-(w+20),-14],[18,8],[-(w+18),8],[18,-36],[-(w+18),-36],[-w/2,20],[-w/2,-48]];let pick=C[0];for(const c of C){const b=[x+c[0]*u,y+c[1]*u,w*u,28*u];if(!hit(b)){pick=c;break}}placed.push([x+pick[0]*u,y+pick[1]*u,w*u,28*u]);lab[p.id]={w,dx:pick[0],dy:pick[1]}});
+  order.forEach(p=>{
+    const act=isAct(p);const x=X(p.lng),y=Y(p.lat);const c=color(p.day);
+    const idx=p.day?dayList(p.day).indexOf(p)+1:'';
+    if(!act){s+=`<g transform="translate(${x} ${y}) scale(${inv})" opacity=".6" data-pin="${esc(p.id)}" style="cursor:pointer">${p.cat==='s'?`<rect x="-7" y="-7" width="14" height="14" rx="4" fill="${c}" stroke="#fff" stroke-width="2.5"/>`:`<circle r="7" fill="${c}" stroke="#fff" stroke-width="2.5"/>`}</g>`;return}
+    const on=p.id===sel,L=lab[p.id];
+    const head=p.cat==='s'?`<rect x="-14" y="-14" width="28" height="28" rx="8" fill="${c}" stroke="#fff" stroke-width="3"/><path d="M-8 2 L0 -7 L8 2 Z M-5 2 h10 v6 h-10z" fill="#fff"/>`:`<circle r="${on?18:15}" fill="${c}" stroke="#fff" stroke-width="3"/><text y="5.5" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">${idx}</text>`;
+    s+=`<g transform="translate(${x} ${y}) scale(${inv})" data-pin="${esc(p.id)}" style="cursor:pointer"><ellipse cy="17" rx="12" ry="4" fill="#000" opacity=".15"/><rect x="${L.dx}" y="${L.dy}" width="${L.w}" height="28" rx="14" fill="var(--card)" stroke="${on?c:'var(--line)'}" stroke-width="${on?2.5:1}"/><text x="${L.dx+L.w/2}" y="${L.dy+19}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">${esc(p.name)}</text>${head}</g>`;
+  });
+  $('pins').innerHTML=s;
+}
+function toSvg(e){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(svg.getScreenCTM().inverse())}
+function zoomAt(f,cx,cy){const k=Math.max(.6,Math.min(7,V.k*f));f=k/V.k;V.x=cx-(cx-V.x)*f;V.y=cy-(cy-V.y)*f;V.k=k;view()}
+fig.addEventListener('wheel',e=>{e.preventDefault();const p=toSvg(e);zoomAt(e.deltaY<0?1.15:1/1.15,p.x,p.y)},{passive:false});
+const ptrs=new Map();let drag=null,pinch=null;
+fig.addEventListener('pointerdown',e=>{if(e.target.closest('.zm,.legend'))return;fig.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,toSvg(e));if(ptrs.size===1){const p=toSvg(e);drag={sx:p.x,sy:p.y,vx:V.x,vy:V.y,moved:0,target:e.target}}else if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),k:V.k};drag=null}});
+fig.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;const p=toSvg(e);ptrs.set(e.pointerId,p);if(pinch&&ptrs.size===2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);zoomAt(pinch.k*d/pinch.d/V.k,(a.x+b.x)/2,(a.y+b.y)/2)}else if(drag){const dx=p.x-drag.sx,dy=p.y-drag.sy;drag.moved=Math.max(drag.moved,Math.hypot(dx,dy)*visible().s);V.x=drag.vx+dx;V.y=drag.vy+dy;$('vp').setAttribute('transform',`translate(${V.x} ${V.y}) scale(${V.k})`);fig.style.cursor='grabbing'}});
+const up=e=>{if(!ptrs.has(e.pointerId))return;ptrs.delete(e.pointerId);fig.style.cursor='';if(pinch){if(ptrs.size<2)pinch=null;drag=null;return}if(drag&&drag.moved<6){const p=toSvg(e);if(picking){const m={x:(p.x-V.x)/V.k,y:(p.y-V.y)/V.k};picking.lat=+toLat(m.y).toFixed(5);picking.lng=+toLng(m.x).toFixed(5);S.places.push(picking);const d=picking.day;sel=picking.id;picking=null;fig.classList.remove('pick');S.day=d;save();render();toast('장소를 추가했어요')}else{const g=drag.target.closest&&drag.target.closest('[data-pin]');if(g)focus(g.dataset.pin,true)}}drag=null};
+fig.addEventListener('pointerup',up);fig.addEventListener('pointercancel',up);
+$('zin').onclick=()=>zoomAt(1.3,VW/2,VH/2);$('zout').onclick=()=>zoomAt(1/1.3,VW/2,VH/2);$('zfit').onclick=fit;
+
+/* ---------- list ---------- */
+function card(p,arr,i){
+  const c=color(p.day);const ok=p.ok?' ok':'';
+  const opts=[1,2,3].map(d=>`<option value="${d}" ${p.day===d?'selected':''}>${d}일차${p.day===d?'':'로 이동'}</option>`).join('')+(p.cat==='s'?`<option value="0" ${p.day===0?'selected':''}>숙소 목록</option>`:'');
+  return `<article class="card${p.id===sel?' on':''}" id="c-${esc(p.id)}" style="--c:${c}" data-id="${esc(p.id)}">
+  <div class="ch">${p.day?`<span class="num">${i+1}</span>`:''}${arr!=null?`<span class="when">${hm(arr)}</span>`:''}<span class="chip ${p.cat}">${CAT[p.cat]||''}</span>
+  <button class="rate${ok}" data-act="rate" title="눌러서 구글 평점 입력">★ ${p.r?Number(p.r).toFixed(1):'–'}<em>${p.ok?'구글 확인':'추정'}</em></button>
+  ${p.day?`<div class="ops"><button data-act="up" aria-label="위로">↑</button><button data-act="down" aria-label="아래로">↓</button><button data-act="del" aria-label="삭제">✕</button></div>`:''}</div>
+  <h3>${esc(p.name)}</h3>
+  <p class="hrs">${p.stay?`머무름 ${p.stay}분 · `:''}${esc(p.hrs)}</p>
+  ${p.desc?`<p class="desc">${esc(p.desc)}</p>`:''}
+  ${(p.kid||p.con)?`<div class="pc"><div class="pro"><b>아이랑 좋은 점</b>${esc(p.kid||'–')}</div><div class="con"><b>최근 후기 단점</b>${esc(p.con||'–')}</div></div>`:''}
+  <div class="cf"><span class="ad">${esc(p.addr||'')}</span><select data-act="move" aria-label="일자 이동">${opts}</select><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Qingdao '+(p.addr&&/[\u4e00-\u9fff]/.test(p.addr)?p.addr.split(' ')[0]:p.name))}" target="_blank" rel="noopener">구글 지도 ↗</a></div>
+  </article>`;
+}
+function legHtml(leg){return leg?`<div class="leg">택시 약 ${leg.m}분 · ${leg.k.toFixed(1)}km</div>`:''}
+function renderList(){
+  let h='',sum='';
+  const days=S.day?[S.day]:[1,2,3];
+  let stops=0,tot=0,ends=[];
+  days.forEach(d=>{
+    const P=plan(d);stops+=P.rows.length;tot+=P.tot;ends.push(P.endT);
+    if(!S.day)h+=`<h2 class="dayh" style="--c:${color(d)}">${DAYS[d].name} · ${DAYS[d].sub}</h2>`;
+    if(!P.rows.length){h+=`<div class="empty">이 날은 아직 장소가 없어요. ‘+ 장소 추가’나 다른 날 카드의 일자 선택으로 옮겨 오세요.</div>`;return}
+    if(DAYS[d].from&&S.day)h+=`<div class="leg">${DAYS[d].from.name}에서 ${hm(toM(S.starts[d]))} 출발</div>`;
+    P.rows.forEach((r,i)=>{h+=(i||!S.day?legHtml(r.leg):legHtml(r.leg))+card(r.p,r.arr,i)});
+    if(P.end)h+=`<div class="leg">${DAYS[d].to.name}까지 택시로 약 ${P.end.m}분 · ${hm(P.endT)} 도착 예정 ${P.endT>toM('16:30')?'<b style="color:var(--d1)">· 16:30까지 도착하려면 일정을 줄이세요</b>':'· 출발 2시간 30분 전 여유 OK'}</div>`;
+  });
+  if(S.day){const d=S.day;sum=`<div><span>출발 시각</span><input type="time" id="stT" value="${hm(toM(S.starts[d]))}"></div><div><b>${stops}곳</b><span>방문</span></div><div><b>${Math.round(tot)}km</b><span>이동 거리(대략)</span></div><div><b>${hm(ends[0])}</b><span>${d===3?'공항 도착':'일정 종료'}</span></div>`}
+  else sum=`<div><b>${stops}곳</b><span>3일 전체</span></div><div><b>${Math.round(tot)}km</b><span>총 이동(대략)</span></div><div><b>${S.places.filter(p=>p.cat==='s').length}곳</b><span>숙소 후보</span></div>`;
+  $('sum').innerHTML=sum;$('list').innerHTML=h;
+  const st=$('stT');if(st)st.onchange=()=>{S.starts[S.day]=st.value||'09:00';save();renderList()};
+  $('stays').innerHTML=S.places.filter(p=>p.day===0).map(p=>card(p,null,0)).join('')||'<div class="empty">숙소 후보가 없어요.</div>';
+}
+function renderTabs(){
+  const t=[[0,'전체 보기','var(--ink)']].concat([1,2,3].map(d=>[d,`${DAYS[d].name} · ${DAYS[d].sub}`,DAYS[d].hex]));
+  $('tabs').innerHTML=t.map(([d,n,c])=>`<button class="tab" role="tab" aria-selected="${S.day===d}" data-day="${d}" style="--c:${c}">${n}<span class="n">${d?dayList(d).length:S.places.filter(p=>p.day).length}</span></button>`).join('');
+  $('legend').innerHTML=[1,2,3].map(d=>`<span><i style="background:${DAYS[d].hex}"></i>${DAYS[d].name}</span>`).join('')+'<span><i style="background:#6b55c8;border-radius:3px"></i>숙소</span><span style="color:var(--mute)">두 손가락·버튼 확대 · 드래그 이동</span>';
+}
+function routes(){
+  const d=S.day||1,L=dayList(d);const pts=[...(DAYS[d].from?[DAYS[d].from]:[]),...L,...(DAYS[d].to?[DAYS[d].to]:[])];
+  const gg=$('ggRoute');gg.textContent=`구글 지도 경로 (${DAYS[d].name})`;
+  if(pts.length<2){gg.removeAttribute('href');return}
+  const a=pts[0],b=pts[pts.length-1];
+  gg.href=`https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=${a.lat},${a.lng}&destination=${b.lat},${b.lng}`+(pts.length>2?'&waypoints='+pts.slice(1,-1).map(p=>p.lat+','+p.lng).join('|'):'');
+}
+function render(){renderTabs();renderList();drawRoutes();drawPins();routes()}
+function focus(id,scroll){sel=id;document.querySelectorAll('.card').forEach(c=>c.classList.toggle('on',c.dataset.id===id));drawPins();if(scroll){const el=$('c-'+id);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'})}}
+let tt;function toast(m,u){$('tMsg').textContent=m;$('tUndo').style.display=u?'':'none';$('toast').style.display='flex';clearTimeout(tt);tt=setTimeout(()=>$('toast').style.display='none',5000)}
+$('tUndo').onclick=()=>{if(undo){S.places=undo;undo=null;save();render();$('toast').style.display='none'}};
+
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b)return;S.day=+b.dataset.day;save();render();fit()});
+document.addEventListener('click',e=>{
+  const c=e.target.closest('.card');if(!c)return;const id=c.dataset.id;const p=S.places.find(q=>q.id===id);if(!p)return;
+  const a=e.target.closest('[data-act]');const act=a&&a.dataset.act;
+  if(act==='up'||act==='down'){const L=dayList(p.day),i=L.indexOf(p),j=act==='up'?i-1:i+1;if(j<0||j>=L.length)return;const gi=S.places.indexOf(L[i]),gj=S.places.indexOf(L[j]);[S.places[gi],S.places[gj]]=[S.places[gj],S.places[gi]];sel=id;save();render();return}
+  if(act==='del'){undo=S.places.map(q=>({...q}));S.places=S.places.filter(q=>q.id!==id);save();render();toast(`‘${p.name}’을(를) 뺐어요`,true);return}
+  if(act==='rate'){if(a.querySelector('input'))return;a.innerHTML=`★ <input type="number" step="0.1" min="0" max="5" value="${p.r||''}" aria-label="구글 평점">`;const inp=a.querySelector('input');inp.focus();inp.select();const done=()=>{const v=parseFloat(inp.value);if(!isNaN(v)&&v>=0&&v<=5&&v!==p.r){p.r=v;p.ok=true;save()}renderList()};inp.addEventListener('blur',done,{once:true});inp.addEventListener('keydown',k=>{if(k.key==='Enter')inp.blur();if(k.key==='Escape'){inp.value=p.r;inp.blur()}});return}
+  if(act==='move'||e.target.closest('a,select,input'))return;
+  focus(id,false);
+});
+document.addEventListener('change',e=>{const s=e.target.closest('select[data-act=move]');if(!s)return;const p=S.places.find(q=>q.id===s.closest('.card').dataset.id);const d=+s.value;S.places=S.places.filter(q=>q!==p);p.day=d;S.places.push(p);save();render();toast(`‘${p.name}’을(를) ${d?d+'일차 끝으로':'숙소 목록으로'} 옮겼어요`)});
+
+$('addBtn').onclick=()=>{$('fDay').value=String(S.day||1);try{$('dlg').showModal()}catch(e){$('dlg').setAttribute('open','')}};
+$('addForm').addEventListener('submit',e=>{e.preventDefault();const sub=e.submitter&&e.submitter.value;if(sub==='cancel'){$('dlg').close();return}
+  const name=$('fName').value.trim();if(!name)return;const cat=$('fCat').value;
+  picking={id:'u'+Date.now(),day:cat==='s'?0:+$('fDay').value,cat,name,r:parseFloat($('fRate').value)||0,ok:!!$('fRate').value,stay:cat==='s'?0:(+$('fStay').value||60),hrs:$('fHrs').value.trim(),desc:'',kid:$('fKid').value.trim(),con:$('fCon').value.trim(),addr:'지도에서 직접 찍은 위치'};
+  $('dlg').close();$('addForm').reset();fig.classList.add('pick');fig.scrollIntoView({block:'nearest'});});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&picking){picking=null;fig.classList.remove('pick')}});
+
+function kml(){
+  const x=s=>esc(s);let k='<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>칭다오 2박3일</name>\n';
+  [1,2,3,0].forEach(d=>{const L=d?dayList(d):S.places.filter(p=>p.day===0);if(!L.length)return;const hex=color(d).slice(1);const abgr='ff'+hex.slice(4,6)+hex.slice(2,4)+hex.slice(0,2);
+    k+=`<Style id="s${d}"><IconStyle><color>${abgr}</color></IconStyle><LineStyle><color>${abgr}</color><width>4</width></LineStyle></Style>\n<Folder><name>${d?DAYS[d].name+' '+DAYS[d].sub:'숙소 후보'}</name>\n`;
+    L.forEach((p,i)=>{k+=`<Placemark><name>${d?(i+1)+'. ':''}${x(p.name)}</name><styleUrl>#s${d}</styleUrl><description>${x([CAT[p.cat],p.r?'구글 ★'+p.r+(p.ok?'':' (추정)'):'',p.hrs,p.kid&&'아이랑: '+p.kid,p.con&&'단점: '+p.con,p.addr].filter(Boolean).join(' / '))}</description><Point><coordinates>${p.lng},${p.lat},0</coordinates></Point></Placemark>\n`});
+    if(d&&L.length>1)k+=`<Placemark><name>${DAYS[d].name} 동선</name><styleUrl>#s${d}</styleUrl><LineString><tessellate>1</tessellate><coordinates>${L.map(p=>p.lng+','+p.lat+',0').join(' ')}</coordinates></LineString></Placemark>\n`;
+    k+='</Folder>\n'});
+  return k+'</Document></kml>';
+}
+let dl=null;
+try{window.claude?.use?.('downloads')?.then(v=>{dl=v}).catch(()=>{})}catch(e){}
+$('kmlBtn').onclick=async()=>{const t=kml();if(dl){try{await dl.save({filename:'qingdao-2n3d.kml',data:t,mimeType:'application/vnd.google-earth.kml+xml'});toast('KML 파일을 저장했어요');return}catch(e){}}$('kmlText').value=t;try{$('kdlg').showModal()}catch(e){$('kdlg').setAttribute('open','')}};
+$('kCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('kmlText').value);toast('복사했어요')}catch(e){$('kmlText').select();toast('텍스트를 선택했어요. Ctrl+C로 복사하세요')}};
+$('kClose').onclick=()=>$('kdlg').close();
+
+render();
+let lastW=0;const ro=new ResizeObserver(()=>{const w=fig.clientWidth;if(Math.abs(w-lastW)>2){lastW=w;fit()}});ro.observe(fig);
+}
+</script>
+</body>
+</html>
