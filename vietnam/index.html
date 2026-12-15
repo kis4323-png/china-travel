@@ -434,7 +434,7 @@ const CITIES_DATA = [
   {
     id:"danang", name:"다낭", local:"Đà Nẵng", sub:"호이안 · 바나힐 포함", tag:"중부 해변", icon:"🌉", grad:["#0e7490","#f59e0b"],
     slogan:"바다·골든브릿지·호이안 등불까지, 한국인 베트남 여행 1번지",
-    iata:"DAD", fly:275, arr:22*60+30, dep:24*60+40, arrive:"그랩·호텔 픽업으로 미케비치 숙소 이동(약 15분)",
+    from:"pus", iata:"DAD", fly:300, arr:23*60+50, dep:24*60+45, arrive:"그랩·호텔 픽업으로 미케비치 숙소 이동(약 15분)",
     hotel:"미케비치 해변 앞 호텔 (공항 15분 · 해산물 식당 밀집)", hotelVn:"Bãi biển Mỹ Khê, Sơn Trà, Đà Nẵng",
     transit:"공항에서 시내·미케비치까지 그랩으로 15분 안팎. 시내는 그랩 택시·바이크로 충분하고, 호이안은 그랩·전용차로 약 40분, 바나힐은 약 50분",
     spots:[
@@ -764,6 +764,15 @@ const AGENCY = (() => {
   return base;
 })();
 const EMBED = Q.get("embed") === "1";
+/* 출발 공항 — 도시마다 from 으로 정하고(없으면 인천), 주소에 ?from=pus 처럼 붙이면 바꿀 수 있어요 */
+const DEPARTS = {
+  icn:{ name:"인천", code:"ICN", full:"인천국제공항" },
+  pus:{ name:"부산", code:"PUS", full:"김해국제공항" },
+  cju:{ name:"제주", code:"CJU", full:"제주국제공항" },
+  tae:{ name:"대구", code:"TAE", full:"대구국제공항" },
+  cjj:{ name:"청주", code:"CJJ", full:"청주국제공항" }
+};
+function depart(c){ const q = (Q.get("from") || "").toLowerCase(); return DEPARTS[q] || DEPARTS[c.from] || DEPARTS.icn; }
 const LOCKED = !!(AGENCY && Q.get("city")) || Q.get("lock") === "1";
 
 /* =====================================================================
@@ -799,7 +808,7 @@ function heroHtml(c){
   <section class="hero" style="${gradStyle(c)}" aria-label="${esc(c.name)}">
     <span class="art" aria-hidden="true">${c.icon}</span>
     <img src="${photoSrc(c.id)}" alt="${esc(c.name)} 풍경" onerror="this.remove()">
-    <div class="hero-top"><span>${AGENCY ? esc(AGENCY.name) : "VIETNAM TRIP"}</span><span>${nightsLabel(S.days)} · 인천 → ${esc(c.name)}</span></div>
+    <div class="hero-top"><span>${AGENCY ? esc(AGENCY.name) : "VIETNAM TRIP"}</span><span>${nightsLabel(S.days)} · ${depart(c).name} → ${esc(c.name)}</span></div>
     <span class="vjp" aria-hidden="true">${esc(c.local)}</span>
     <div class="hero-in">
       <span class="hcn">${esc(c.local)} · ${esc(c.sub)}</span>
@@ -1174,7 +1183,7 @@ function viewHome(c, plan){
     <div class="pass-main">
       <div class="pass-top"><span class="tag">BOARDING PASS</span><span>${nightsLabel(S.days)}${S.start ? " · " + esc(dateOfDay(0)) + " 출발" : ""}</span></div>
       <div class="route">
-        <div class="port"><b class="kr">인천</b><span>ICN</span></div>
+        <div class="port"><b class="kr">${depart(c).name}</b><span>${depart(c).code}${depart(c).code === "PUS" ? " · 김해" : ""}</span></div>
         <div class="fly"><i></i><span aria-hidden="true">✈</span><i></i></div>
         <div class="port r"><b class="kr">${esc(c.name)}</b><span class="cn">${esc(c.iata)} · ${esc(c.local)}</span></div>
       </div>
@@ -1437,7 +1446,7 @@ function openFlight(){
       </div>
       <div class="field"><b>한국 출발 시각만 안다면?</b>
         <div class="inline"><input type="time" id="fKor" value="19:00"><button class="btn sm gold" data-act="kor">도착 시각 계산</button></div>
-        <small>인천→${esc(c.name)} 약 ${Math.floor(c.fly/60)}시간 ${c.fly%60 ? (c.fly%60)+"분" : ""} · 베트남은 한국보다 2시간 늦어요 (대략 값)</small>
+        <small>${depart(c).name}→${esc(c.name)} 약 ${Math.floor(c.fly/60)}시간 ${c.fly%60 ? (c.fly%60)+"분" : ""} · 베트남은 한국보다 2시간 늦어요 (대략 값)</small>
       </div>
     </div>
     <div class="box">
