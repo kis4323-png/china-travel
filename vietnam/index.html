@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="베트남여행">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>:root{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+</head>
+<body>
+<title>베트남 여행 가이드</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#f6f1e6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&family=Be+Vietnam+Pro:wght@500;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap">
+<style>
+/* Layout: 베트남 여행 저널 — 연꽃·논 무늬 종이 바탕, 짙은 비취(논·대나무) 포인트와 칠기 주홍 보조색, 등불 금색. 사진이 없을 때는 도시별 색 그라데이션 히어로 */
+:root{
+  --bg:#f6f1e6; --surface:#fffdf7; --surface-2:#efe9db; --ink:#1d2b24; --muted:#5f6b63; --line:#e2dac8;
+  --red:#0f6e56; --red-ink:#ffffff; --red-soft:#dcefe7; --jade:#b4462c; --jade-soft:#f7e3da;
+  --gold:#94680c; --gold-soft:#f6eacb; --didi:#00b14f; --ali:#da251d; --shadow:0 1px 2px rgba(30,40,30,.05),0 10px 26px rgba(30,40,30,.07);
+  --pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%231d2b24' stroke-opacity='.05'%3E%3Cpath d='M20 4c4 6 4 10 0 14-4-4-4-8 0-14zM4 24c6 0 10 2 12 8M36 24c-6 0-10 2-12 8'/%3E%3C/g%3E%3C/svg%3E");
+  --f-body:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-display:"Gowun Batang","Nanum Myeongjo",serif;
+  --f-cn:"Be Vietnam Pro","Noto Sans KR",sans-serif;
+  --f-mincho:"Be Vietnam Pro",serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111815; --surface:#18211d; --surface-2:#222d28; --ink:#ecf0e9; --muted:#a0aba3; --line:#2f3a35;
+  --red:#3fbf94; --red-ink:#0b1712; --red-soft:#173328; --jade:#f08a6c; --jade-soft:#3a221b;
+  --gold:#e5bb55; --gold-soft:#33290f; --didi:#00b14f; --ali:#e2483f; --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 26px rgba(0,0,0,.3);
+  --pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.05'%3E%3Cpath d='M20 4c4 6 4 10 0 14-4-4-4-8 0-14zM4 24c6 0 10 2 12 8M36 24c-6 0-10 2-12 8'/%3E%3C/g%3E%3C/svg%3E"); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111815; --surface:#18211d; --surface-2:#222d28; --ink:#ecf0e9; --muted:#a0aba3; --line:#2f3a35;
+  --red:#3fbf94; --red-ink:#0b1712; --red-soft:#173328; --jade:#f08a6c; --jade-soft:#3a221b;
+  --gold:#e5bb55; --gold-soft:#33290f; --didi:#00b14f; --ali:#e2483f; --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 26px rgba(0,0,0,.3);
+  --pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.05'%3E%3Cpath d='M20 4c4 6 4 10 0 14-4-4-4-8 0-14zM4 24c6 0 10 2 12 8M36 24c-6 0-10 2-12 8'/%3E%3C/g%3E%3C/svg%3E"); color-scheme:dark}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg) var(--pattern);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.5;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+button,input,a{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+a{text-decoration:none}
+:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+.cn{font-family:var(--f-cn)}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+p{margin:0}
+
+.app{max-width:480px;margin:0 auto;min-height:100vh;position:relative;padding-bottom:96px}
+
+/* Header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--bg)}
+.top-in{background:var(--bg) var(--pattern);color:var(--ink);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.seal{flex:none;width:34px;height:34px;border-radius:8px;background:var(--red);color:#fff;display:grid;place-items:center;
+  font-family:var(--f-mincho);font-weight:800;font-size:19px;line-height:1;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.brand h1{font-family:var(--f-display);font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand p{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-act{display:flex;gap:6px;flex:none}
+.pill{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700;white-space:nowrap}
+.pill.on-red{background:var(--ink);color:var(--bg)}
+.pill.on-red.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+body.is-home .cities{display:none}
+
+/* Photo hero */
+.hero{position:relative;margin:-14px calc(-1 * max(16px,env(safe-area-inset-right,0px))) 0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));
+  height:clamp(360px,62vh,540px);overflow:hidden;color:#fff;background:#3a3a3a}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,0) 32%,rgba(0,0,0,.18) 55%,rgba(0,0,0,.72) 100%)}
+.hero-in{position:absolute;z-index:1;inset:auto 0 0 0;padding:0 max(20px,env(safe-area-inset-right,0px)) 26px max(20px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:10px}
+.hero-top{position:absolute;z-index:1;top:16px;left:max(20px,env(safe-area-inset-left,0px));right:max(20px,env(safe-area-inset-right,0px));display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;letter-spacing:.12em}
+.hero-top span{background:rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:5px 10px;border-radius:999px}
+.hero h2{font-family:var(--f-display);font-weight:700;font-size:clamp(44px,13vw,64px);line-height:1;letter-spacing:-.02em;text-shadow:0 2px 18px rgba(0,0,0,.25)}
+.hero .hcn{font-family:var(--f-cn);font-size:15px;font-weight:500;opacity:.9;letter-spacing:.06em}
+.hero p.slogan{font-family:var(--f-display);font-size:17px;line-height:1.45;max-width:30ch;opacity:.95}
+.hero-cta{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.hero-cta .btn{padding:11px 16px;font-size:13px;border-radius:999px}
+.btn.glass{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.credit{position:absolute;z-index:1;right:10px;bottom:6px;font-size:9px;color:rgba(255,255,255,.7)}
+.credit:hover{color:#fff}
+
+/* Photo city cards */
+.citycards{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:6px 16px 6px;scroll-snap-type:x mandatory;scroll-padding:0 16px}
+.citycards::-webkit-scrollbar{display:none}
+.ccard{flex:none;width:118px;scroll-snap-align:start;text-align:left;display:flex;flex-direction:column;gap:6px}
+.ccard .ph{position:relative;width:118px;height:150px;border-radius:18px;overflow:hidden;background:var(--surface-2);box-shadow:var(--shadow)}
+.ccard .ph img{width:100%;height:100%;object-fit:cover}
+.ccard b{font-size:14px;padding-left:2px}
+.ccard small{font-size:11px;color:var(--muted);padding-left:2px;margin-top:-6px}
+.ccard.on .ph{outline:3px solid var(--red);outline-offset:2px}
+.cc-ctl{display:flex;gap:6px;align-items:center}
+.arrow{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:20px;line-height:1;display:grid;place-items:center;padding-bottom:2px}
+.arrow:hover{border-color:var(--ink)}
+.arrow:active{transform:scale(.94)}
+.citycards.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:14px 10px;overflow:visible;margin:0;padding:6px 0;scroll-snap-type:none}
+.citycards.grid .ccard{width:auto}
+.citycards.grid .ccard .ph{width:100%;height:auto;aspect-ratio:4/5;max-width:100%}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px}
+.sec-head h3{font-family:var(--f-display);font-size:20px;font-weight:700}
+.sec-head span{font-size:12px;color:var(--muted)}
+
+/* Compact photo banner on other tabs */
+.banner-ph{position:relative;margin:-14px calc(-1 * max(16px,env(safe-area-inset-right,0px))) 0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));height:150px;overflow:hidden;color:#fff;background:#3a3a3a}
+.banner-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.banner-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.6))}
+.banner-ph div{position:absolute;z-index:1;left:max(20px,env(safe-area-inset-left,0px));right:max(20px,env(safe-area-inset-right,0px));bottom:14px}
+.banner-ph h2{font-family:var(--f-display);font-size:26px;font-weight:700;line-height:1.15}
+.banner-ph p{font-size:12px;opacity:.9}
+
+.cities{background:var(--surface);border-bottom:1px solid var(--line);
+  padding-block:8px 10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.cities-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--gold-soft);color:var(--gold)}
+.city-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -4px;padding:0 4px}
+.city-row::-webkit-scrollbar{display:none}
+.city{flex:none;display:flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);font-size:13px;font-weight:700;color:var(--muted)}
+.city.on{background:var(--red);border-color:var(--red);color:var(--red-ink)}
+
+/* Main */
+main{display:flex;flex-direction:column;gap:12px;padding-block:14px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.view{display:flex;flex-direction:column;gap:12px;animation:rise .22s ease-out}
+@keyframes rise{from{transform:translateY(5px)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.view{animation:none}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+.sec-title{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.sec-title h2{font-family:var(--f-display);font-size:20px;font-weight:700;letter-spacing:-.01em}
+.sec-title p{font-size:12px;color:var(--muted);margin-top:2px}
+.label{font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;border-radius:10px;padding:7px 11px;font-size:12px;font-weight:700;white-space:nowrap;border:1px solid var(--line);background:var(--surface-2);color:var(--ink)}
+.btn.red{background:var(--red);border-color:var(--red);color:var(--red-ink)}
+.btn.jade{background:var(--jade-soft);border-color:transparent;color:var(--jade)}
+.btn.gold{background:var(--gold-soft);border-color:transparent;color:var(--gold)}
+.btn.sm{padding:5px 9px;font-size:11px;border-radius:8px}
+.btn:active,.pill:active,.tile:active,.city:active{transform:scale(.97)}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+
+/* Boarding pass */
+.pass{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.pass-main{padding:14px 16px 12px}
+.pass-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;color:var(--muted)}
+.pass-top .tag{color:var(--red);letter-spacing:.08em}
+.route{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.port{min-width:0}
+.port b{display:block;font-family:var(--f-mono);font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.port b.kr{font-family:var(--f-display);font-size:25px;font-weight:700;letter-spacing:-.03em;line-height:1.2;white-space:nowrap}
+.port b.kr.long{font-size:20px}
+.port span{font-size:11px;color:var(--muted)}
+.port.r{text-align:right}
+.fly{flex:1;display:flex;align-items:center;gap:6px;color:var(--red);min-width:40px}
+.fly i{flex:1;border-top:2px dashed var(--line)}
+.perf{position:relative;height:0;border-top:2px dashed var(--line);margin:0 14px}
+.perf::before,.perf::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+.perf::before{left:-26px}.perf::after{right:-26px}
+.pass-stub{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:center;padding:12px 16px 14px}
+.kv span{display:block;font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.kv b{font-family:var(--f-mono);font-size:17px;font-weight:800}
+.kv em{font-style:normal;font-size:10px;color:var(--muted);margin-left:3px;font-family:var(--f-body);font-weight:500}
+
+/* Now card */
+.now{display:flex;gap:12px;align-items:center}
+.now .big{flex:none;width:58px;height:58px;border-radius:14px;background:var(--red-soft);color:var(--red);display:grid;place-items:center;text-align:center;font-family:var(--f-mono);font-weight:800;font-size:15px;line-height:1.1}
+.now .big small{display:block;font-size:9px;font-family:var(--f-body);font-weight:700}
+.now .txt{min-width:0;flex:1}
+.now .txt b{display:block;font-size:14px}
+.now .txt p{font-size:12px;color:var(--muted)}
+
+/* App launcher */
+.apps-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.apps-head h3{font-size:14px;font-weight:900}
+.link{font-size:11px;font-weight:700;color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.app-t{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line);text-align:center;min-width:0}
+.app-t .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:13px;font-family:var(--f-cn)}
+.app-t b{font-size:11px;line-height:1.2}
+.app-t small{font-size:9.5px;color:var(--muted);line-height:1.2}
+.apps-note{margin-top:10px;font-size:12px;color:var(--muted);line-height:1.5}
+.apps-note b{color:var(--ink)}
+.ic.didi{background:var(--didi)}.ic.ali{background:var(--ali)}.ic.map{background:var(--jade)}
+
+/* Hotel / misc */
+.hotel{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.hotel h4{font-size:14px;font-weight:700;margin-top:2px}
+.hotel .cn{font-size:12px;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:12px;font-weight:700;box-shadow:var(--shadow)}
+.tile .e{font-size:22px;line-height:1}
+.banner{display:flex;align-items:center;gap:12px;cursor:pointer}
+.banner .e{flex:none;width:42px;height:42px;border-radius:12px;background:var(--red-soft);color:var(--red);display:grid;place-items:center;font-family:var(--f-cn);font-weight:900;font-size:18px}
+.banner .t{flex:1;min-width:0}
+.banner .t b{font-size:14px}
+.banner .t p{font-size:12px;color:var(--muted)}
+.count{display:inline-block;font-size:10px;font-weight:800;padding:1px 7px;border-radius:999px;background:var(--red);color:var(--red-ink);margin-left:6px;vertical-align:2px}
+.chev{color:var(--muted);font-size:20px}
+.ex{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end}
+.ex label{display:block;font-size:10px;font-weight:700;color:var(--muted);margin-bottom:3px}
+.ex input,.field input{width:100%;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);font-family:var(--f-mono);font-size:16px;font-weight:700;min-width:0}
+.ex .sw{padding-bottom:10px;color:var(--muted);font-weight:700}
+.ex-rate{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:11px;color:var(--muted)}
+.ex-rate input{width:76px;padding:4px 6px;border-radius:7px;border:1px solid var(--line);background:var(--surface-2);font-family:var(--f-mono);font-size:12px;font-weight:700}
+.fx-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px;font-size:11px;color:var(--muted)}
+.fx-meta .live{color:var(--jade);font-weight:700}
+.fx-meta .off{color:var(--gold);font-weight:700}
+.note{display:flex;gap:8px;font-size:12px;color:var(--muted);line-height:1.55}
+.note b{color:var(--ink)}
+
+/* Schedule */
+.sum{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:var(--gold-soft);color:var(--gold);font-size:12px;font-weight:700}
+.day{padding:0;overflow:hidden}
+.day-h{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.day-n{flex:none;font-family:var(--f-mono);font-weight:800;font-size:12px;padding:3px 8px;border-radius:7px;background:var(--ink);color:var(--surface)}
+.day.today .day-n{background:var(--red);color:var(--red-ink)}
+.day-h h3{font-size:14px;font-weight:700;flex:1;min-width:0}
+.today-tag{font-size:10px;font-weight:800;color:var(--red);flex:none}
+.tl{list-style:none;margin:0;padding:10px 14px 12px}
+.tl li{display:grid;grid-template-columns:52px 14px 1fr;gap:8px;align-items:start;padding:6px 0;position:relative}
+.tl .tm{font-family:var(--f-mono);font-weight:800;font-size:13px;padding-top:1px}
+.tl .dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--line);background:var(--surface);margin-top:5px;position:relative;z-index:1}
+.tl li::before{content:"";position:absolute;left:64px;top:0;bottom:0;border-left:2px solid var(--line)}
+.tl li:first-child::before{top:12px}.tl li:last-child::before{bottom:calc(100% - 12px)}
+.tl .tx{font-size:13px;line-height:1.5}
+.tl li.k-flight .dot{border-color:var(--red);background:var(--red)}
+.tl li.k-hotel .dot{border-color:var(--jade)}
+.tl li.k-flight .tx{font-weight:700}
+.tl li.past{opacity:.45}
+.tl li.next .tx{font-weight:700}
+.tl li.next .tm{color:var(--red)}
+.tl li.next .dot{border-color:var(--red);box-shadow:0 0 0 4px var(--red-soft)}
+.plus{font-size:9px;color:var(--muted);margin-left:2px}
+.drop{border-style:dashed;box-shadow:none;background:transparent}
+.drop h4{font-size:13px;font-weight:700;margin-bottom:6px}
+.drop ul{margin:0;padding-left:18px;font-size:12px;color:var(--muted)}
+
+/* Route */
+.flow{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
+.flow li{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:center;position:relative;padding:5px 0}
+.flow li::before{content:"";position:absolute;left:12px;top:0;bottom:0;border-left:2px dashed var(--line)}
+.flow li:first-child::before{top:50%}.flow li:last-child::before{bottom:50%}
+.flow .n{position:relative;z-index:1;width:26px;height:26px;border-radius:50%;background:var(--red);color:var(--red-ink);display:grid;place-items:center;font-family:var(--f-mono);font-weight:800;font-size:12px}
+.flow .s{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 11px;border-radius:11px;background:var(--surface-2);border:1px solid var(--line);font-size:13px;font-weight:700}
+.spot{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.spot:first-of-type{border-top:0;padding-top:4px}
+.spot-h{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.spot-h h4{font-size:14px;font-weight:700}
+.chip{display:inline-block;font-size:10px;font-weight:700;padding:1px 7px;border-radius:6px;background:var(--gold-soft);color:var(--gold);margin-bottom:3px}
+.spot .cn{font-size:15px;font-weight:700}
+.spot p.d{font-size:12px;color:var(--muted)}
+
+/* Food */
+.food h4{font-size:15px;font-weight:700}
+.food .cn{font-size:20px;font-weight:900;margin-top:4px;line-height:1.25}
+.food .py{font-size:12px;color:var(--muted);font-style:italic}
+.food p.d{font-size:12.5px;color:var(--muted);margin-top:6px;padding-top:8px;border-top:1px solid var(--line)}
+.food .row{margin-top:10px}
+
+/* Phrases */
+.filters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+.filters::-webkit-scrollbar{display:none}
+.fchip{flex:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:12px;font-weight:700;color:var(--muted)}
+.fchip.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.ph-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);font-weight:700}
+.ph .kr{font-size:14px;font-weight:700;margin-top:6px}
+.ph .cnbox{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+.ph .cn{font-size:18px;font-weight:900;line-height:1.4}
+.ph .pr{font-size:12.5px;font-weight:700;color:var(--red);margin-top:4px}
+.ph .py{font-size:11.5px;color:var(--muted);font-style:italic}
+.ph .tip{font-size:12px;color:var(--muted);margin-top:8px}
+.ph .row{margin-top:10px}
+
+/* Dock + tabs */
+.dock{position:fixed;z-index:45;left:50%;transform:translateX(-50%);bottom:calc(66px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;padding:6px;border-radius:999px;background:var(--surface);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.dock a{display:flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;color:#fff;font-weight:900;font-size:13px;white-space:nowrap}
+.dock .didi{background:var(--didi)}.dock .pay{background:var(--ali)}
+.dock a:active{transform:scale(.96)}
+.tabs{position:fixed;z-index:44;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.tabs-in{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 7px;font-size:10.5px;font-weight:700;color:var(--muted)}
+.tab .e{font-size:19px;line-height:1;filter:grayscale(.8);opacity:.75}
+.tab.on{color:var(--red)}
+.tab.on .e{filter:none;opacity:1}
+
+/* Sheet */
+.sheet{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center}
+.sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.sheet-card{position:relative;width:100%;max-width:480px;max-height:88vh;display:flex;flex-direction:column;background:var(--surface);border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25);padding-bottom:env(safe-area-inset-bottom,0px)}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.sheet-head h3{font-size:16px;font-weight:900}
+.x{width:32px;height:32px;border-radius:50%;background:var(--surface-2);font-weight:700;color:var(--muted)}
+.sheet-body{overflow-y:auto;padding:14px 16px 20px;display:flex;flex-direction:column;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field>b{font-size:13px}
+.field small{font-size:11px;color:var(--muted)}
+.seg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.seg button{padding:9px 2px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);font-size:11.5px;font-weight:700;color:var(--muted)}
+.seg button.on{border-color:var(--red);background:var(--red-soft);color:var(--red)}
+.box{padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);display:flex;flex-direction:column;gap:8px}
+.inline{display:flex;gap:6px;align-items:center}
+.inline input{flex:1}
+.check{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.check:first-child{border-top:0}
+.check input{width:20px;height:20px;accent-color:var(--jade);flex:none;margin-top:1px}
+.check b{display:block;font-size:13.5px}
+.check small{font-size:11.5px;color:var(--muted)}
+.check.done b{text-decoration:line-through;color:var(--muted)}
+.bar{height:8px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--jade)}
+.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.steps li::marker{font-family:var(--f-mono);font-weight:800;color:var(--red)}
+
+/* Show card (taxi / order) */
+.show{position:fixed;inset:0;z-index:80;background:var(--surface);display:flex;flex-direction:column;
+  padding-block:calc(16px + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.show-top{display:flex;justify-content:space-between;align-items:center}
+.show-top span{font-size:12px;font-weight:700;color:var(--muted)}
+.show-mid{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;text-align:center;max-width:560px;margin:0 auto;width:100%}
+.show-lead{font-family:var(--f-cn);font-size:clamp(22px,6vw,30px);font-weight:700;color:var(--red)}
+.show-cn{font-family:var(--f-cn);font-size:clamp(34px,11vw,64px);font-weight:900;line-height:1.2;word-break:break-all}
+.show-sub{font-size:14px;color:var(--muted)}
+.show-act{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:560px;margin:0 auto;width:100%}
+.show-act .btn{padding:13px;font-size:14px;border-radius:14px}
+.show-act .full{grid-column:1/-1}
+.btn.didi{background:var(--didi);border-color:var(--didi);color:#fff}
+.btn.ali{background:var(--ali);border-color:var(--ali);color:#fff}
+
+.toast{position:fixed;z-index:90;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translate(-50%,-10px);max-width:calc(100% - 32px);
+  background:var(--ink);color:var(--surface);padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* 베트남풍 디테일 */
+.hero{background:linear-gradient(160deg,var(--g1,#0f6e56),var(--g2,#d9a21b))}
+.hero .art{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(120px,40vw,200px);opacity:.22;filter:saturate(.6)}
+.hero .vjp{position:absolute;z-index:1;right:max(18px,env(safe-area-inset-right,0px));top:58px;font-family:var(--f-cn);font-weight:800;
+  font-size:13px;letter-spacing:.08em;color:#fff;background:rgba(0,0,0,.22);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:6px 11px;border-radius:999px}
+.hero .vjp::before{content:"★";color:#ffd34d;margin-right:6px}
+.hero-top span:first-child::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#ffd34d;margin-right:6px;vertical-align:1px}
+.ccard .ph{background:linear-gradient(160deg,var(--g1,#0f6e56),var(--g2,#d9a21b))}
+.ccard .ph .em{position:absolute;inset:0;display:grid;place-items:center;font-size:48px}
+.ccard .ph img{position:relative;z-index:1}
+.banner-ph{background:linear-gradient(160deg,var(--g1,#0f6e56),var(--g2,#d9a21b))}
+.sec-head h3::before,.sec-title h2::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--gold);margin-right:8px;vertical-align:3px}
+.card{border-radius:14px}
+.tab{position:relative}
+.tab.on::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--red)}
+.ph .cnbox{border-left:3px solid var(--red)}
+.ic.papa{background:#1fb35a}.ic.card{background:var(--gold)}.ic.vjw{background:var(--jade)}.ic.grab{background:var(--didi)}
+button.app-t{font:inherit;color:inherit;cursor:pointer}
+.banner .e{font-family:var(--f-cn);font-size:15px}
+.book-a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px;font-weight:700}
+.book-a b{flex:none;color:var(--red);font-size:13px}
+.book-note{margin-top:6px;font-size:11.5px;color:var(--muted)}
+.rate{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:800;color:#b7791f;background:var(--gold-soft);padding:1px 7px;border-radius:6px;margin-left:4px;vertical-align:1px}
+.yt{display:inline-block;font-size:10px;font-weight:800;color:#fff;background:#e62117;padding:1px 6px;border-radius:5px;margin-left:4px;vertical-align:1px}
+.btn.yt-b{color:#e62117}
+.btn.grab{background:var(--didi);border-color:var(--didi);color:#fff}
+.warn{font-size:11.5px;color:var(--jade);font-weight:700}
+.foot{text-align:center;font-size:11px;color:var(--muted);padding:6px 0 2px}
+.foot a{text-decoration:underline;text-underline-offset:2px}
+/* 여행사 모드: 앱 머리글 대신 여행사 이름·전화 */
+.agency-bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.agency-bar .an{min-width:0}
+.agency-bar .an b{display:block;font-family:var(--f-display);font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agency-bar .an small{font-size:11px;color:var(--muted)}
+.agency-card{display:flex;align-items:center;justify-content:space-between;gap:10px;border-color:var(--red)}
+body.embed .top{display:none}
+body.embed .app{padding-bottom:80px}
+body.locked .cities,body.locked .city-pick{display:none}
+@media (max-width:360px){.apps,.tiles{grid-template-columns:repeat(2,1fr)}.port b{font-size:26px}}
+</style>
+
+<div class="app">
+  <header class="top">
+    <div class="top-in" id="topIn">
+      <div class="brand">
+        <div class="seal" aria-hidden="true">VN</div>
+        <div style="min-width:0">
+          <h1 id="hTitle">베트남 스마트 가이드</h1>
+          <p id="hSub">일정 · 동선 · 맛집 · 회화 · 지도</p>
+        </div>
+      </div>
+      <div class="top-act">
+        <button class="pill on-red" data-act="flight">✈ 비행기</button>
+        <button class="pill on-red ghost" data-act="apps">📱 앱</button>
+        <button class="pill on-red ghost" data-act="addr">📍 주소</button>
+      </div>
+    </div>
+    <div class="cities">
+      <div class="cities-head"><span>도시 선택</span><span id="prov" class="badge"></span></div>
+      <div id="cityRow" class="city-row"></div>
+    </div>
+  </header>
+
+  <main id="view"></main>
+
+  <nav class="tabs" aria-label="메뉴">
+    <div class="tabs-in">
+      <button class="tab" data-tab="home"><span class="e">🏠</span>홈</button>
+      <button class="tab" data-tab="schedule"><span class="e">🗓️</span>일정</button>
+      <button class="tab" data-tab="route"><span class="e">🗺️</span>동선/주소</button>
+      <button class="tab" data-tab="food"><span class="e">🍜</span>맛집·카페</button>
+      <button class="tab" data-tab="phrases"><span class="e">🗣️</span>필수회화</button>
+    </div>
+  </nav>
+</div>
+
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-bg" data-act="close"></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head"><h3 id="sheetTitle"></h3><button class="x" data-act="close" aria-label="닫기">✕</button></div>
+    <div id="sheetBody" class="sheet-body"></div>
+  </div>
+</div>
+
+<div id="show" class="show" hidden role="dialog" aria-modal="true"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   베트남 도시 데이터
+   - vn: 베트남어 이름(택시카드·구글지도 검색용) / g: 구글 평점 대략값(참고) / yt: 유튜브에 많이 소개된 곳
+   - arr/dep: 기본 항공 시각(현지 시각, 분). dep 가 1440 이상이면 자정 넘어 출발(밤 비행기)
+   - schedules: [도착일, 가운데 날들…, 마지막 날] 순서. 가운데 날은 여행 일수에 맞춰 앞에서부터 씀
+   ===================================================================== */
+const CITIES_DATA = [
+  {
+    id:"danang", name:"다낭", local:"Đà Nẵng", sub:"호이안 · 바나힐 포함", tag:"중부 해변", icon:"🌉", grad:["#0e7490","#f59e0b"],
+    slogan:"바다·골든브릿지·호이안 등불까지, 한국인 베트남 여행 1번지",
+    iata:"DAD", fly:275, arr:22*60+30, dep:24*60+40, arrive:"그랩·호텔 픽업으로 미케비치 숙소 이동(약 15분)",
+    hotel:"미케비치 해변 앞 호텔 (공항 15분 · 해산물 식당 밀집)", hotelVn:"Bãi biển Mỹ Khê, Sơn Trà, Đà Nẵng",
+    transit:"공항에서 시내·미케비치까지 그랩으로 15분 안팎. 시내는 그랩 택시·바이크로 충분하고, 호이안은 그랩·전용차로 약 40분, 바나힐은 약 50분",
+    spots:[
+      { name:"바나힐 골든브릿지", vn:"Cầu Vàng, Sun World Bà Nà Hills", tag:"대표명소", g:4.5, yt:1, desc:"거대한 손이 받친 황금 다리와 세계 최장급 케이블카. 오전 일찍 가야 사진이 덜 붐벼요" },
+      { name:"호이안 올드타운", vn:"Phố cổ Hội An", tag:"세계유산", g:4.6, yt:1, desc:"노란 벽 골목과 등불 야경, 투본강 소원등·바구니배. 해 질 녘부터 가장 예뻐요" },
+      { name:"미케비치", vn:"Bãi biển Mỹ Khê", tag:"해변", g:4.6, yt:1, desc:"시내 바로 옆 긴 모래 해변. 아침 산책과 일출이 특히 좋아요" },
+      { name:"용다리 불·물쇼", vn:"Cầu Rồng", tag:"야경", g:4.6, yt:1, desc:"금·토·일 21시에 용 머리에서 불과 물을 뿜어요. 강변 동쪽에서 보면 좋아요" },
+      { name:"오행산 (마블마운틴)", vn:"Ngũ Hành Sơn", tag:"동굴·전망", g:4.5, yt:0, desc:"대리석 산 속 동굴 사원과 전망대. 엘리베이터가 있어 아이와도 OK" },
+      { name:"링엄사 해수관음상", vn:"Chùa Linh Ứng Bãi Bụt", tag:"사원·전망", g:4.7, yt:1, desc:"손짜 반도 언덕 위 67m 관음상과 다낭 바다 전망" },
+      { name:"다낭 대성당 (핑크성당)", vn:"Nhà thờ Chính tòa Đà Nẵng", tag:"포토스팟", g:4.4, yt:1, desc:"분홍빛 성당. 한시장과 걸어서 5분이라 함께 묶어요" },
+      { name:"한시장", vn:"Chợ Hàn", tag:"시장·쇼핑", g:4.1, yt:1, desc:"건망고·커피·라탄백·아오자이 맞춤. 흥정은 기본" }
+    ],
+    foods:[
+      { name:"미꽝", vn:"Mì Quảng", pron:"미 꽝", desc:"국물을 자작하게 부은 꽝남식 넓적 쌀국수. 다낭 대표 아침·점심" },
+      { name:"반쎄오", vn:"Bánh xèo", pron:"반 쎄오", desc:"바삭한 베트남식 부침. 라이스페이퍼에 채소와 싸서 소스에 찍어요" },
+      { name:"분짜까", vn:"Bún chả cá", pron:"분 짜 까", desc:"어묵이 들어간 맑은 생선 쌀국수. 다낭 사람들의 해장 국수" },
+      { name:"껌가 (호이안 치킨라이스)", vn:"Cơm gà Hội An", pron:"껌 가", desc:"강황밥 위에 찢은 닭고기. 호이안 가면 꼭 먹는 한 그릇" },
+      { name:"까오러우", vn:"Cao lầu", pron:"까오 러우", desc:"호이안에서만 제대로 먹을 수 있는 쫄깃한 비빔면" }
+    ],
+    schedules:[
+      { title:"도착 & 미케비치 첫날", timeline:["16:00 미케비치 해변 산책","18:30 해변 해산물 식당 저녁","20:30 한강변·용다리 야경 산책"] },
+      { title:"바나힐 골든브릿지 하루", timeline:["08:00 호텔 출발 (그랩·전용차 약 50분)","08:40 바나힐 케이블카 탑승","09:30 골든브릿지 & 프렌치 빌리지","12:30 바나힐 안 뷔페 점심","15:30 시내 복귀 · 마사지","18:30 반쎄오 저녁","21:00 용다리 불·물쇼 (금·토·일)"] },
+      { title:"오행산 & 호이안 등불 야경", timeline:["09:30 오행산 동굴 사원","12:00 미꽝 점심","15:00 호이안 이동 · 올드타운 산책","16:30 내원교 & 투본강 사진","18:00 바구니배 또는 소원등 띄우기","19:00 까오러우·화이트로즈 저녁","20:00 호이안 야시장"] },
+      { title:"손짜 반도 & 시내 쇼핑", timeline:["09:00 링엄사 해수관음상","11:00 핑크성당 사진","12:00 한시장 쇼핑 & 콩카페 코코넛 커피","15:00 호텔 수영장 휴식","18:30 마담란 저녁"] },
+      { title:"마무리 & 귀국", timeline:["09:00 호텔 조식 & 수영장","11:00 롯데마트 선물 쇼핑 (커피·과자·건망고)","13:00 반미·쌀국수 점심","17:00 마사지·스파로 샤워 겸 휴식","19:00 해산물 마지막 만찬"] }
+    ],
+    routeFlow:["미케비치(숙소)","바나힐 골든브릿지","오행산","호이안 올드타운","링엄사","핑크성당 · 한시장","용다리"]
+  },
+  {
+    id:"nhatrang", name:"나트랑", local:"Nha Trang", sub:"깜라인 공항 · 빈원더스", tag:"남중부 해변", icon:"🏖️", grad:["#0369a1","#22d3ee"],
+    slogan:"에메랄드 바다와 섬 호핑, 머드 온천까지 즐기는 휴양 도시",
+    iata:"CXR", fly:320, arr:23*60, dep:25*60+10, arrive:"깜라인 공항 → 시내 해변도로까지 그랩·픽업 약 40분",
+    hotel:"쩐푸 해변도로 호텔 (해변·야시장 도보)", hotelVn:"Đường Trần Phú, Lộc Thọ, Nha Trang",
+    transit:"깜라인 공항에서 시내까지 약 35km(40분). 시내는 그랩으로 이동하고, 빈원더스는 케이블카·스피드보트, 섬 투어는 항구에서 출발",
+    spots:[
+      { name:"빈원더스 나트랑", vn:"VinWonders Nha Trang", tag:"테마파크", g:4.5, yt:1, desc:"혼째 섬의 놀이공원·워터파크·아쿠아리움. 아이 있으면 하루 통째로" },
+      { name:"섬 호핑 투어 (혼문 스노클링)", vn:"Hòn Mun, Nha Trang", tag:"바다", g:4.4, yt:1, desc:"배 타고 섬 2~4곳. 스노클링·해상 바. 한국어 투어도 많아요" },
+      { name:"포나가르 참탑", vn:"Tháp Bà Ponagar", tag:"유적", g:4.5, yt:1, desc:"천 년 넘은 참파 왕국 붉은 벽돌 사원. 어깨·무릎 가리는 옷" },
+      { name:"아이리조트 머드 온천", vn:"I-Resort Nha Trang", tag:"온천", g:4.4, yt:1, desc:"진흙 목욕과 온천 수영장. 반나절 코스로 딱 좋아요" },
+      { name:"나트랑 대성당", vn:"Nhà thờ Núi Nha Trang", tag:"포토스팟", g:4.5, yt:0, desc:"언덕 위 고딕 성당. 미사 시간 외엔 바깥만 둘러봐요" },
+      { name:"롱선사 와불·좌불", vn:"Chùa Long Sơn", tag:"사원", g:4.5, yt:0, desc:"계단 위 하얀 대불과 시내 전망" },
+      { name:"담시장", vn:"Chợ Đầm", tag:"시장", g:4.0, yt:1, desc:"건어물·커피·과일 쇼핑. 흥정 필수" },
+      { name:"나트랑 야시장", vn:"Chợ đêm Nha Trang", tag:"야경", g:4.0, yt:1, desc:"해변 쪽 작은 야시장. 기념품·간식 구경" }
+    ],
+    foods:[
+      { name:"넴느엉", vn:"Nem nướng", pron:"넴 느엉", desc:"숯불에 구운 돼지고기 꼬치를 라이스페이퍼에 싸 먹는 나트랑 명물" },
+      { name:"분짜까", vn:"Bún chả cá", pron:"분 짜 까", desc:"어묵 쌀국수. 나트랑식은 국물이 진하고 해산물 향이 좋아요" },
+      { name:"반깐", vn:"Bánh căn", pron:"반 깐", desc:"작은 쌀 풀빵에 계란·해산물. 소스에 푹 찍어 먹어요" },
+      { name:"해산물 구이", vn:"Hải sản nướng", pron:"하이 산 느엉", desc:"랍스터·가리비·새우를 무게로 골라 구워 달라고 해요" }
+    ],
+    schedules:[
+      { title:"도착 & 해변 첫날", timeline:["16:00 나트랑 해변 산책","18:30 해산물 저녁","20:30 나트랑 야시장"] },
+      { title:"빈원더스 하루", timeline:["09:00 빈원더스 케이블카 탑승","09:30 놀이기구·워터파크","12:30 파크 안 점심","15:00 아쿠아리움·사파리 구경","18:30 시내 복귀 · 넴느엉 저녁"] },
+      { title:"섬 호핑 & 머드 온천", timeline:["08:30 항구 출발 · 섬 호핑 투어","10:00 혼문 스노클링","12:00 배 위 해산물 점심","15:00 아이리조트 머드 온천","18:30 락깐 숯불구이 저녁"] },
+      { title:"시내 문화 & 쇼핑", timeline:["09:00 포나가르 참탑","10:30 롱선사 대불","12:00 분짜까 점심","14:00 담시장 쇼핑","16:00 레인포레스트 카페","18:30 해변 레스토랑 저녁"] },
+      { title:"마무리 & 귀국", timeline:["09:00 호텔 조식 & 수영장","11:00 나트랑 대성당 사진","12:30 반깐 점심","14:00 롯데마트 선물 쇼핑","18:00 마사지로 샤워 겸 휴식","20:00 마지막 저녁"] }
+    ],
+    routeFlow:["쩐푸 해변(숙소)","빈원더스","혼문 섬 호핑","아이리조트 머드 온천","포나가르 참탑","롱선사","담시장"]
+  },
+  {
+    id:"phuquoc", name:"푸꾸옥", local:"Phú Quốc", sub:"선셋타운 · 혼텀 케이블카", tag:"남부 섬 휴양", icon:"🌅", grad:["#b45309","#f472b6"],
+    slogan:"세계에서 가장 긴 해상 케이블카와 노을이 아름다운 섬",
+    iata:"PQC", fly:340, arr:22*60+50, dep:24*60+50, arrive:"공항 → 남부 선셋타운 약 25분 / 북부 빈펄 약 40분",
+    hotel:"남부 선셋타운·안터이 리조트 (또는 북부 빈펄 리조트)", hotelVn:"Sunset Town, An Thới, Phú Quốc",
+    transit:"섬이 길어요. 남부(선셋타운·혼텀)와 북부(빈원더스·그랜드월드)는 차로 약 1시간. 그랩·리조트 셔틀을 쓰고, 동선은 남·북으로 나눠 짜요",
+    spots:[
+      { name:"혼텀 케이블카", vn:"Cáp treo Hòn Thơm", tag:"대표명소", g:4.6, yt:1, desc:"바다 위 약 8km 케이블카와 섬 워터파크. 오후 바람 전에 타기" },
+      { name:"키스 브릿지 선셋", vn:"Cầu Hôn, Sunset Town, Phú Quốc", tag:"노을", g:4.6, yt:1, desc:"두 다리가 닿을 듯한 바다 위 다리. 노을 시간과 밤 불꽃쇼가 하이라이트" },
+      { name:"빈원더스 & 빈펄 사파리", vn:"VinWonders Phú Quốc", tag:"테마파크", g:4.5, yt:1, desc:"북부의 대형 놀이공원과 사파리. 아이와 하루 코스" },
+      { name:"그랜드월드", vn:"Grand World Phú Quốc", tag:"야경·쇼", g:4.3, yt:1, desc:"운하 곤돌라와 밤 공연. 빈원더스와 묶어요" },
+      { name:"사오비치", vn:"Bãi Sao, Phú Quốc", tag:"해변", g:4.4, yt:1, desc:"하얀 모래와 잔잔한 바다. 해변 식당에서 점심" },
+      { name:"즈엉동 야시장", vn:"Chợ đêm Phú Quốc", tag:"야시장", g:4.2, yt:1, desc:"해산물 골라 구워 먹기·진주 쇼핑·코코넛 아이스크림" },
+      { name:"진꺼우 사원", vn:"Dinh Cậu, Phú Quốc", tag:"노을", g:4.4, yt:0, desc:"바위 위 작은 사원. 야시장 가기 전 노을 보기" }
+    ],
+    foods:[
+      { name:"분꾸어이", vn:"Bún quậy", pron:"분 꾸어이", desc:"직접 소스를 비벼 먹는 푸꾸옥식 어묵 쌀국수" },
+      { name:"고이까찌", vn:"Gỏi cá trích", pron:"고이 까 찌", desc:"청어 회 무침을 라이스페이퍼에 싸 먹는 섬 명물" },
+      { name:"성게 구이", vn:"Nhum nướng mỡ hành", pron:"늄 느엉 머 하잉", desc:"파기름을 올려 구운 성게. 야시장 인기 메뉴" },
+      { name:"해산물 구이", vn:"Hải sản nướng", pron:"하이 산 느엉", desc:"가재·조개·오징어를 골라 무게로 계산" }
+    ],
+    schedules:[
+      { title:"도착 & 남부 첫날", timeline:["16:00 리조트 수영장·해변","18:00 키스 브릿지 노을","20:00 선셋타운 야경 & 불꽃쇼"] },
+      { title:"혼텀 케이블카 & 섬 하루", timeline:["09:00 혼텀 케이블카 탑승","10:00 아쿠아토피아 워터파크·해변","13:00 섬 안 점심","16:00 리조트 휴식","18:00 키스 브릿지 노을","19:30 선셋타운 해산물 저녁"] },
+      { title:"북부 빈원더스 & 그랜드월드", timeline:["09:30 빈원더스 놀이공원","13:00 파크 안 점심","15:00 빈펄 사파리","18:00 그랜드월드 운하 산책","19:30 그랜드월드 밤 공연","21:00 남부 숙소 복귀"] },
+      { title:"사오비치 & 즈엉동 야시장", timeline:["09:30 사오비치 해수욕","12:00 해변 식당 점심","15:00 분꾸어이 간식","17:30 진꺼우 사원 노을","19:00 즈엉동 야시장 해산물"] },
+      { title:"마무리 & 귀국", timeline:["09:00 호텔 조식 & 수영장","11:00 후추·느억맘 선물 쇼핑","13:00 점심","16:00 마사지로 샤워 겸 휴식","19:00 마지막 저녁"] }
+    ],
+    routeFlow:["선셋타운(숙소)","혼텀 케이블카","키스 브릿지","사오비치","즈엉동 야시장","빈원더스","그랜드월드"]
+  },
+  {
+    id:"hanoi", name:"하노이", local:"Hà Nội", sub:"하롱베이 당일 포함", tag:"북부 수도", icon:"🏮", grad:["#991b1b","#eab308"],
+    slogan:"천 년 수도의 구시가지 골목과 하롱베이 비경",
+    iata:"HAN", fly:270, arr:13*60+30, dep:24*60+20, arrive:"노이바이 공항 → 구시가지 그랩 약 45분",
+    hotel:"호안끼엠 구시가지 호텔 (도보 관광 최적)", hotelVn:"Phố cổ Hoàn Kiếm, Hà Nội",
+    transit:"공항 → 구시가지 그랩 약 45분(86번 공항버스도 있음). 구시가지는 걸어서, 그 밖은 그랩. 하롱베이는 리무진 버스·투어로 편도 약 2시간 30분",
+    spots:[
+      { name:"하롱베이 크루즈", vn:"Vịnh Hạ Long", tag:"세계유산", g:4.6, yt:1, desc:"석회암 섬 2천여 개 사이 크루즈·동굴·카약. 당일 투어 또는 1박 크루즈" },
+      { name:"호안끼엠 호수 & 응옥선 사당", vn:"Đền Ngọc Sơn, Hồ Hoàn Kiếm", tag:"랜드마크", g:4.6, yt:1, desc:"붉은 다리 테훅교. 주말 저녁엔 호수 주변이 보행자 거리" },
+      { name:"성요셉 성당", vn:"Nhà thờ Lớn Hà Nội", tag:"포토스팟", g:4.5, yt:1, desc:"구시가지의 고딕 성당. 앞 골목이 레몬티 카페 거리" },
+      { name:"호치민 묘소 & 바딘 광장", vn:"Lăng Chủ tịch Hồ Chí Minh", tag:"역사", g:4.6, yt:0, desc:"오전에만 개방(월·금 휴무 잦음). 반바지·민소매 입장 불가" },
+      { name:"문묘 (반미에우)", vn:"Văn Miếu - Quốc Tử Giám", tag:"유적", g:4.5, yt:0, desc:"베트남 첫 대학. 정원과 오래된 비석" },
+      { name:"탕롱 수상인형극", vn:"Nhà hát Múa rối Thăng Long", tag:"공연", g:4.4, yt:1, desc:"물 위에서 하는 전통 인형극(약 50분). 아이들이 좋아해요" },
+      { name:"기찻길 마을", vn:"Phố đường tàu Hà Nội", tag:"포토스팟", g:4.3, yt:1, desc:"좁은 골목 사이 기찻길. 안전 문제로 출입이 막히는 날이 많아요" },
+      { name:"맥주 거리 (따히엔)", vn:"Phố Tạ Hiện", tag:"야경", g:4.3, yt:1, desc:"목욕탕 의자에 앉아 마시는 하노이 생맥주(비어허이)" }
+    ],
+    foods:[
+      { name:"분짜", vn:"Bún chả", pron:"분 짜", desc:"숯불 돼지고기 완자와 쌀국수를 새콤달콤한 국물에 찍어 먹는 하노이 대표" },
+      { name:"퍼보", vn:"Phở bò", pron:"퍼 보", desc:"맑은 소고기 쌀국수. 하노이식은 국물이 깔끔해요" },
+      { name:"짜까", vn:"Chả cá Lã Vọng", pron:"짜 까", desc:"강황에 재운 생선을 딜과 함께 볶아 쌀국수에 얹어 먹어요" },
+      { name:"반꾸온", vn:"Bánh cuốn", pron:"반 꾸온", desc:"얇게 찐 쌀피에 고기·버섯을 말아낸 아침 메뉴" },
+      { name:"에그커피", vn:"Cà phê trứng", pron:"까 페 쯩", desc:"달걀노른자 크림을 올린 커피. 티라미수 같은 맛" }
+    ],
+    schedules:[
+      { title:"도착 & 구시가지 첫날", timeline:["16:30 호안끼엠 호수 & 응옥선 사당","18:00 분짜 저녁","19:30 성요셉 성당 & 레몬티 골목","20:30 따히엔 맥주 거리"] },
+      { title:"하롱베이 당일 크루즈", timeline:["07:30 구시가지 출발 (리무진 버스·투어)","11:00 하롱베이 크루즈 승선 · 선상 점심","13:30 동굴 탐방 & 카약","17:00 하노이로 출발","20:00 구시가지 복귀 · 늦은 저녁"] },
+      { title:"하노이 역사 & 문화", timeline:["08:30 호치민 묘소 & 바딘 광장","10:30 문묘","12:00 퍼보 점심","14:00 카페 지앙 에그커피","15:30 기찻길 마을(개방 시)","17:00 탕롱 수상인형극","19:00 짜까 저녁"] },
+      { title:"골목 맛집 & 쇼핑", timeline:["09:00 반꾸온 아침","10:30 동쑤언 시장 구경","12:00 반미 점심","14:00 롯데센터 또는 서호 산책","16:00 노트 커피 호수뷰","18:30 저녁 & 마사지"] },
+      { title:"마무리 & 귀국", timeline:["09:00 호텔 조식","10:30 구시가지 기념품 쇼핑","12:30 분짜 마지막 점심","15:00 카페에서 휴식","17:30 마사지로 샤워 겸 휴식","19:30 마지막 저녁"] }
+    ],
+    routeFlow:["호안끼엠(숙소)","응옥선 사당","성요셉 성당","호치민 묘소","문묘","기찻길 마을","하롱베이"]
+  },
+  {
+    id:"hochiminh", name:"호치민", local:"TP. Hồ Chí Minh", sub:"구찌터널 · 메콩델타", tag:"남부 최대 도시", icon:"🛵", grad:["#7c2d12","#f97316"],
+    slogan:"오토바이 물결과 프랑스풍 건물, 밤이 더 활기찬 사이공",
+    iata:"SGN", fly:325, arr:22*60+40, dep:24*60+30, arrive:"떤선녓 공항 → 1군 그랩 약 30분",
+    hotel:"1군 벤탄시장·응우옌후에 거리 호텔", hotelVn:"Quận 1, TP. Hồ Chí Minh",
+    transit:"공항 → 1군 그랩 약 30분(퇴근 시간엔 1시간). 1군 명소는 걸어서 묶이고, 구찌터널·메콩델타는 반나절~하루 투어로 가요",
+    spots:[
+      { name:"사이공 중앙우체국", vn:"Bưu điện Trung tâm Sài Gòn", tag:"건축", g:4.5, yt:1, desc:"프랑스 시대 아치형 우체국. 엽서 보내기 체험" },
+      { name:"사이공 노트르담 대성당", vn:"Nhà thờ Đức Bà Sài Gòn", tag:"포토스팟", g:4.5, yt:1, desc:"붉은 벽돌 성당. 보수 공사로 가림막이 있을 수 있어요" },
+      { name:"벤탄시장", vn:"Chợ Bến Thành", tag:"시장", g:4.0, yt:1, desc:"기념품·커피·건과일. 흥정 필수, 소매치기 주의" },
+      { name:"응우옌후에 보행자 거리", vn:"Phố đi bộ Nguyễn Huệ", tag:"야경", g:4.5, yt:1, desc:"저녁에 사람이 모이는 광장. 카페 아파트먼트가 여기" },
+      { name:"전쟁 증적 박물관", vn:"Bảo tàng Chứng tích Chiến tranh", tag:"역사", g:4.5, yt:0, desc:"베트남 전쟁 기록. 일부 사진이 충격적일 수 있어요" },
+      { name:"통일궁", vn:"Dinh Độc Lập", tag:"역사", g:4.4, yt:0, desc:"옛 대통령궁. 지하 작전실까지 둘러봐요" },
+      { name:"구찌터널", vn:"Địa đạo Củ Chi", tag:"근교투어", g:4.5, yt:1, desc:"전쟁 때 지하 땅굴. 반나절 투어(편도 약 1시간 30분)" },
+      { name:"랜드마크81 스카이뷰", vn:"Landmark 81 SkyView", tag:"전망대", g:4.4, yt:1, desc:"베트남 최고층 빌딩 전망대. 해 질 녘 추천" },
+      { name:"부이비엔 여행자 거리", vn:"Phố Tây Bùi Viện", tag:"나이트라이프", g:4.2, yt:1, desc:"밤이 되면 시끌벅적한 펍 거리. 아이 동반은 초저녁만" }
+    ],
+    foods:[
+      { name:"껌땀", vn:"Cơm tấm", pron:"껌 땀", desc:"부서진 쌀밥에 숯불 돼지갈비. 사이공 사람들의 국민 밥" },
+      { name:"퍼", vn:"Phở", pron:"퍼", desc:"남부식은 국물이 달고 허브를 듬뿍 넣어 먹어요" },
+      { name:"반미", vn:"Bánh mì", pron:"반 미", desc:"바게트 샌드위치. 사이공 반미는 속이 꽉 차요" },
+      { name:"후띠우", vn:"Hủ tiếu", pron:"후 띠우", desc:"쫄깃한 면의 남부식 국수. 국물·비빔 둘 다 있어요" },
+      { name:"반쎄오", vn:"Bánh xèo", pron:"반 쎄오", desc:"남부식은 크고 얇아요. 상추·허브에 싸서 먹어요" }
+    ],
+    schedules:[
+      { title:"도착 & 1군 첫날", timeline:["16:00 응우옌후에 거리 산책","18:00 껌땀 저녁","19:30 카페 아파트먼트 야경","20:30 사이공강 야경"] },
+      { title:"1군 도보 투어", timeline:["08:30 사이공 중앙우체국","09:00 노트르담 대성당","10:00 통일궁","12:00 퍼 점심","14:00 전쟁 증적 박물관","16:00 벤탄시장 쇼핑","18:30 꾹각꽌 저녁","20:00 응우옌후에 거리 야경"] },
+      { title:"구찌터널 & 랜드마크81", timeline:["07:30 구찌터널 반나절 투어 출발","12:30 시내 복귀 · 반미 점심","15:00 호텔 휴식 · 마사지","17:30 랜드마크81 스카이뷰 노을","19:30 저녁 & 루프톱 바"] },
+      { title:"메콩델타 하루 투어", timeline:["07:30 메콩델타(미토·벤째) 투어 출발","10:00 쪽배 타고 야자 수로","12:00 코끼리귀 생선 점심","14:00 코코넛 캔디 공방","18:00 시내 복귀 · 반쎄오 저녁"] },
+      { title:"마무리 & 귀국", timeline:["09:00 호텔 조식","10:30 사이공 스퀘어·마트 선물 쇼핑","12:30 반미·후띠우 점심","15:00 카페 휴식","17:30 마사지로 샤워 겸 휴식","19:30 마지막 저녁"] }
+    ],
+    routeFlow:["1군(숙소)","중앙우체국","노트르담 대성당","통일궁","벤탄시장","응우옌후에 거리","랜드마크81","구찌터널"]
+  },
+  {
+    id:"dalat", name:"달랏", local:"Đà Lạt", sub:"고원 · 꽃과 커피의 도시", tag:"남부 고원", icon:"🌲", grad:["#365314","#a78bfa"],
+    slogan:"1년 내내 선선한 해발 1,500m 소나무 숲과 꽃, 커피의 도시",
+    iata:"DLI", fly:330, arr:23*60+30, dep:24*60+30, arrive:"리엔크엉 공항 → 시내 그랩·픽업 약 40분",
+    hotel:"쑤언흐엉 호수·달랏 시장 근처 호텔", hotelVn:"Hồ Xuân Hương, Phường 1, Đà Lạt",
+    transit:"공항 → 시내 약 30km(40분). 언덕이 많아 걷기보다 그랩·전용차가 편해요. 아침저녁은 10~15도라 겉옷 필수",
+    spots:[
+      { name:"다딴라 폭포 알파인코스터", vn:"Thác Datanla", tag:"액티비티", g:4.4, yt:1, desc:"숲속을 내려가는 1인 레일 썰매. 아이들 최애" },
+      { name:"크레이지 하우스", vn:"Biệt thự Hằng Nga (Crazy House)", tag:"건축", g:4.3, yt:1, desc:"동화 속 나무 같은 기괴한 집. 미로처럼 오르내려요" },
+      { name:"랑비앙산 전망대", vn:"Núi Lang Biang", tag:"전망", g:4.4, yt:1, desc:"지프차로 오르는 달랏 최고 전망대" },
+      { name:"죽림선원 & 케이블카", vn:"Thiền viện Trúc Lâm Đà Lạt", tag:"사원·케이블카", g:4.6, yt:1, desc:"소나무 숲 위 케이블카로 가는 사원과 뚜옌람 호수" },
+      { name:"린프억 사원 (도자기 사원)", vn:"Chùa Linh Phước", tag:"사원", g:4.6, yt:1, desc:"깨진 도자기 조각으로 만든 용과 탑" },
+      { name:"달랏 기차역", vn:"Ga Đà Lạt", tag:"포토스팟", g:4.3, yt:1, desc:"알록달록 옛 기차역. 짧은 관광열차도 있어요" },
+      { name:"쑤언흐엉 호수", vn:"Hồ Xuân Hương", tag:"산책", g:4.5, yt:0, desc:"시내 한가운데 호수. 아침 산책·백조 보트" },
+      { name:"달랏 야시장", vn:"Chợ đêm Đà Lạt", tag:"야시장", g:4.2, yt:1, desc:"반짱느엉·두유·딸기. 겉옷 꼭 챙기기" }
+    ],
+    foods:[
+      { name:"반짱느엉 (달랏 피자)", vn:"Bánh tráng nướng", pron:"반 짱 느엉", desc:"라이스페이퍼에 계란·파·고기를 올려 숯불에 구운 간식" },
+      { name:"러우가 라에", vn:"Lẩu gà lá é", pron:"러우 가 라 에", desc:"달랏 허브(라에)를 넣은 닭고기 전골. 선선한 밤에 딱" },
+      { name:"따뜻한 두유", vn:"Sữa đậu nành nóng", pron:"쓰어 더우 나잉 농", desc:"야시장에서 마시는 따끈한 두유 한 잔" },
+      { name:"아티초크 차", vn:"Trà atiso", pron:"짜 아띠소", desc:"달랏 특산 아티초크 차. 선물용으로 인기" }
+    ],
+    schedules:[
+      { title:"도착 & 호수 산책", timeline:["16:00 쑤언흐엉 호수 산책","18:00 러우가 라에 저녁","19:30 달랏 야시장 반짱느엉·두유"] },
+      { title:"폭포 · 케이블카 · 사원", timeline:["08:30 다딴라 폭포 알파인코스터","10:30 죽림선원 케이블카 & 뚜옌람 호수","12:30 점심","14:30 메린 커피 가든","17:00 시내 복귀","18:30 반짱느엉 지딘 저녁"] },
+      { title:"랑비앙 & 꽃마을", timeline:["08:30 랑비앙산 지프 전망대","12:00 점심","14:00 크레이지 하우스","16:00 라비엣 커피","18:30 야시장 저녁"] },
+      { title:"기차역 & 도자기 사원", timeline:["09:00 달랏 기차역 사진","09:30 관광열차 타고 짜이맛 역","10:30 린프억 도자기 사원","12:30 점심","15:00 소나무 숲 카페","18:30 저녁"] },
+      { title:"마무리 & 귀국", timeline:["09:00 호텔 조식","10:30 달랏 시장 딸기잼·아티초크 쇼핑","12:30 점심","15:00 카페에서 휴식","17:30 마사지로 샤워 겸 휴식","19:30 마지막 저녁"] }
+    ],
+    routeFlow:["쑤언흐엉 호수(숙소)","다딴라 폭포","죽림선원","크레이지 하우스","랑비앙산","달랏 기차역","린프억 사원","달랏 야시장"]
+  }
+];
+
+/* =====================================================================
+   도시별 맛집 (g: 구글 평점 대략값 · yt: 유튜브 단골)
+   ===================================================================== */
+const EATS = {
+  danang:[
+    { name:"마담란", vn:"Nhà hàng Madame Lân", addr:"4 Bạch Đằng, Hải Châu, Đà Nẵng", menu:"반쎄오 · 분짜 · 해산물 등 베트남 요리 전반", g:4.3, yt:1, tip:"한강변 대형 식당. 메뉴판에 사진이 있어 처음 가기 좋아요" },
+    { name:"반쎄오 바즈엉", vn:"Bánh Xèo Bà Dưỡng", addr:"K280/23 Hoàng Diệu, Hải Châu, Đà Nẵng", menu:"반쎄오 · 넴루이(꼬치)", g:4.3, yt:1, tip:"골목 안 현지 맛집. 땅콩 소스가 핵심" },
+    { name:"미꽝 1A", vn:"Mì Quảng 1A", addr:"1 Hải Phòng, Hải Châu, Đà Nẵng", menu:"미꽝 (닭·새우·돼지)", g:4.2, yt:1, tip:"아침·점심에 가요. 라임과 고추를 넣어 비벼 먹기" },
+    { name:"해산물 냠다잉", vn:"Hải sản Năm Đảnh", addr:"K139/59/38 Trần Quang Khải, Sơn Trà, Đà Nẵng", menu:"조개·새우·게 해산물", g:4.4, yt:1, tip:"현지인 해산물 집. 가격이 싸고 양이 많아요" },
+    { name:"반미 프엉 (호이안)", vn:"Bánh Mì Phượng", addr:"2B Phan Châu Trinh, Hội An", menu:"믹스 반미", g:4.3, yt:1, tip:"'세계 최고 반미'로 유명. 줄이 빨리 줄어요" },
+    { name:"모닝글로리 (호이안)", vn:"Morning Glory Original, Hội An", addr:"106 Nguyễn Thái Học, Hội An", menu:"까오러우 · 화이트로즈 · 껌가", g:4.4, yt:1, tip:"호이안 명물 요리를 한 번에. 저녁은 예약 추천" }
+  ],
+  nhatrang:[
+    { name:"락깐 숯불구이", vn:"Nhà hàng Lạc Cảnh", addr:"44 Nguyễn Bỉnh Khiêm, Nha Trang", menu:"소고기 숯불구이 · 오징어 구이", g:4.1, yt:1, tip:"테이블 화로에 직접 구워 먹어요. 연기가 많아 저녁 전 샤워는 나중에" },
+    { name:"넴느엉 당반꾸옌", vn:"Nem Nướng Đặng Văn Quyên", addr:"2A Lãn Ông, Xương Huân, Nha Trang", menu:"넴느엉 세트", g:4.2, yt:1, tip:"담시장 근처 넴느엉 원조집" },
+    { name:"분짜까 남베오", vn:"Bún Chả Cá Năm Beo", addr:"Phan Bội Châu, Xương Huân, Nha Trang", menu:"분짜까 · 분쓰어(해파리)", g:4.3, yt:0, tip:"아침에 일찍 문 열고 일찍 닫아요" },
+    { name:"응옥스엉 해산물", vn:"Nhà hàng Ngọc Sương", addr:"96A Trần Quang Khải, Nha Trang", menu:"랍스터 · 가리비 · 해산물 코스", g:4.3, yt:1, tip:"수조에서 골라 무게로 계산. 주문 전 가격 확인" },
+    { name:"반깐 51", vn:"Bánh Căn 51 Tô Hiến Thành", addr:"51 Tô Hiến Thành, Nha Trang", menu:"반깐 (계란·오징어·새우)", g:4.4, yt:1, tip:"저렴하고 빨리 나오는 현지 간식집" }
+  ],
+  phuquoc:[
+    { name:"분꾸어이 끼엔싸이", vn:"Bún Quậy Kiến Xây", addr:"28 Bạch Đằng, Dương Đông, Phú Quốc", menu:"분꾸어이", g:4.4, yt:1, tip:"셀프로 소스를 만들어 비벼요. 벽에 만드는 법이 붙어 있어요" },
+    { name:"크랩 하우스", vn:"Crab House Phú Quốc", addr:"21 Trần Hưng Đạo, Dương Đông, Phú Quốc", menu:"게 요리 · 해산물", g:4.6, yt:1, tip:"게살 볶음밥이 인기. 저녁엔 대기" },
+    { name:"라커이 해산물", vn:"Nhà hàng Ra Khơi", addr:"131 Đường 30 Tháng 4, Dương Đông, Phú Quốc", menu:"해산물 · 섬 향토 요리", g:4.4, yt:0, tip:"현지 가족 손님이 많은 집" },
+    { name:"즈엉동 야시장 해산물", vn:"Chợ đêm Phú Quốc", addr:"Võ Thị Sáu, Dương Đông, Phú Quốc", menu:"성게 구이 · 가재 · 조개", g:4.2, yt:1, tip:"주문 전에 무게와 kg당 가격을 꼭 확인" }
+  ],
+  hanoi:[
+    { name:"분짜 흐엉리엔 (오바마 분짜)", vn:"Bún chả Hương Liên", addr:"24 Lê Văn Hưu, Hai Bà Trưng, Hà Nội", menu:"분짜 · 넴(튀김 롤) · 하노이 맥주", g:4.1, yt:1, tip:"오바마 대통령이 다녀간 집. '오바마 콤보'가 있어요" },
+    { name:"분짜 닥킴", vn:"Bún chả Đắc Kim", addr:"1 Hàng Mành, Hoàn Kiếm, Hà Nội", menu:"분짜 · 넴꾸어베", g:4.1, yt:1, tip:"구시가지 안 노포. 양이 넉넉해요" },
+    { name:"퍼 자쭈엔 밧단", vn:"Phở Gia Truyền Bát Đàn", addr:"49 Bát Đàn, Hoàn Kiếm, Hà Nội", menu:"퍼보 (따이·남)", g:4.2, yt:1, tip:"줄 서서 먼저 계산하고 직접 받아 가는 방식" },
+    { name:"퍼10 리꾸옥쓰", vn:"Phở 10 Lý Quốc Sư", addr:"10 Lý Quốc Sư, Hoàn Kiếm, Hà Nội", menu:"퍼보", g:4.2, yt:1, tip:"성요셉 성당 바로 옆. 회전이 빨라요" },
+    { name:"반미 25", vn:"Bánh Mì 25", addr:"25 Hàng Cá, Hoàn Kiếm, Hà Nội", menu:"믹스 반미 · 치즈 반미", g:4.5, yt:1, tip:"맞은편에 앉아 먹는 자리도 있어요" },
+    { name:"짜까 탕롱", vn:"Chả Cá Thăng Long", addr:"21-31 Đường Thành, Hoàn Kiếm, Hà Nội", menu:"짜까 (한 가지 메뉴)", g:4.3, yt:1, tip:"직원이 테이블에서 볶아 줘요. 딜 향이 특징" }
+  ],
+  hochiminh:[
+    { name:"퍼 호아 파스퇴르", vn:"Phở Hòa Pasteur", addr:"260C Pasteur, Quận 3, TP. Hồ Chí Minh", menu:"퍼보 (남부식)", g:4.1, yt:1, tip:"50년 넘은 노포. 허브를 듬뿍 넣어 먹어요" },
+    { name:"반미 후인화", vn:"Bánh Mì Huỳnh Hoa", addr:"26 Lê Thị Riêng, Quận 1, TP. Hồ Chí Minh", menu:"믹스 반미 (햄·파테 가득)", g:4.3, yt:1, tip:"오후 늦게 열어요. 포장만 가능" },
+    { name:"꾹각꽌", vn:"Cục Gạch Quán", addr:"10 Đặng Tất, Tân Định, Quận 1, TP. Hồ Chí Minh", menu:"가정식 베트남 요리", g:4.3, yt:1, tip:"옛 가정집 분위기. 저녁엔 예약 추천" },
+    { name:"껌땀 바지엔", vn:"Cơm Tấm Ba Ghiền", addr:"84 Đặng Văn Ngữ, Phú Nhuận, TP. Hồ Chí Minh", menu:"껌땀 (돼지갈비 덮밥)", g:4.2, yt:1, tip:"미쉐린 가이드 빕구르망에 오른 껌땀 집" },
+    { name:"반쎄오 46A", vn:"Bánh Xèo 46A Đinh Công Tráng", addr:"46A Đinh Công Tráng, Tân Định, Quận 1, TP. Hồ Chí Minh", menu:"반쎄오", g:4.0, yt:1, tip:"큰 반쎄오를 허브에 싸 먹어요" }
+  ],
+  dalat:[
+    { name:"반짱느엉 지딘", vn:"Bánh Tráng Nướng Dì Đinh", addr:"26 Hoàng Diệu, Phường 5, Đà Lạt", menu:"반짱느엉", g:4.4, yt:1, tip:"달랏 피자 원조급 가게. 오후에 열어요" },
+    { name:"러우가 라에 따오응오", vn:"Lẩu Gà Lá É Tao Ngộ", addr:"5 Đường 3 Tháng 4, Phường 3, Đà Lạt", menu:"러우가 라에 (닭 허브 전골)", g:4.3, yt:1, tip:"4명이면 큰 냄비 하나로 충분" },
+    { name:"달랏 야시장 먹거리", vn:"Chợ đêm Đà Lạt", addr:"Nguyễn Thị Minh Khai, Phường 1, Đà Lạt", menu:"반짱느엉 · 두유 · 꼬치 · 딸기", g:4.2, yt:1, tip:"계단에 앉아 먹는 게 달랏식이에요" }
+  ]
+};
+
+/* =====================================================================
+   도시별 카페 (뷰 카페·코코넛 커피 위주)
+   ===================================================================== */
+const CAFES = {
+  danang:[
+    { name:"콩카페 다낭 한강점", vn:"Cộng Cà Phê, 98-96 Bạch Đằng", addr:"96-98 Bạch Đằng, Hải Châu, Đà Nẵng", menu:"코코넛 스무디 커피 · 연유 커피", g:4.4, yt:1, tip:"한시장 앞. 2층 창가에서 한강 보기" },
+    { name:"43 팩토리 커피 로스터", vn:"43 Factory Coffee Roaster", addr:"Ngô Thì Sĩ, Mỹ An, Ngũ Hành Sơn, Đà Nẵng", menu:"스페셜티 핸드드립 · 시그니처 커피", g:4.7, yt:1, tip:"커피 마니아용 로스터리. 미케비치에서 가까워요" },
+    { name:"파이포 커피 (호이안)", vn:"Faifo Coffee, Hội An", addr:"130 Trần Phú, Hội An", menu:"루프톱 커피 · 올드타운 뷰", g:4.4, yt:1, tip:"호이안 지붕 사진 명소. 해 질 녘 자리 경쟁" }
+  ],
+  nhatrang:[
+    { name:"레인포레스트 카페", vn:"Rainforest Nha Trang", addr:"146 Bạch Đằng, Tân Lập, Nha Trang", menu:"정글 인테리어 카페 · 스무디", g:4.5, yt:1, tip:"나무 위 오두막 같은 자리. 사진 명소" },
+    { name:"콩카페 나트랑", vn:"Cộng Cà Phê Nha Trang", addr:"Nha Trang", menu:"코코넛 커피", g:4.4, yt:1, tip:"익숙한 맛이 필요할 때" },
+    { name:"세일링클럽", vn:"Sailing Club Nha Trang", addr:"72-74 Trần Phú, Nha Trang", menu:"해변 바 · 칵테일 · 브런치", g:4.3, yt:1, tip:"바다 앞 선베드 자리. 저녁엔 라이브 음악" }
+  ],
+  phuquoc:[
+    { name:"쯔언쯔언 비스트로 & 스카이바", vn:"Chuồn Chuồn Bistro & Sky Bar", addr:"Dương Đông, Phú Quốc", menu:"언덕 위 전망 카페 · 노을", g:4.5, yt:1, tip:"즈엉동 시내와 바다가 한눈에" },
+    { name:"사나토 비치클럽", vn:"Sunset Sanato Beach Club", addr:"Bãi Trường, Dương Tơ, Phú Quốc", menu:"바다 위 조각 작품 · 해변 카페", g:4.3, yt:1, tip:"입장료(음료 포함)가 있어요. 노을 시간 추천" }
+  ],
+  hanoi:[
+    { name:"카페 지앙 (에그커피 원조)", vn:"Café Giảng", addr:"39 Nguyễn Hữu Huân, Hoàn Kiếm, Hà Nội", menu:"에그커피 · 에그 코코아", g:4.4, yt:1, tip:"좁은 골목 안쪽에 입구가 있어요" },
+    { name:"더 노트 커피", vn:"The Note Coffee", addr:"64 Lương Văn Can, Hoàn Kiếm, Hà Nội", menu:"코코넛 커피 · 호수 뷰", g:4.5, yt:1, tip:"벽 가득 쪽지를 붙이는 카페. 3층 창가가 호수 뷰" },
+    { name:"콩카페 호안끼엠", vn:"Cộng Cà Phê Hoàn Kiếm", addr:"Hoàn Kiếm, Hà Nội", menu:"코코넛 스무디 커피", g:4.4, yt:1, tip:"하노이 콩카페 1호점 동네" }
+  ],
+  hochiminh:[
+    { name:"카페 아파트먼트", vn:"The Café Apartments, 42 Nguyễn Huệ", addr:"42 Nguyễn Huệ, Bến Nghé, Quận 1, TP. Hồ Chí Minh", menu:"옛 아파트 건물 속 카페들", g:4.4, yt:1, tip:"엘리베이터가 유료(소액)일 수 있어요. 발코니 층 카페 추천" },
+    { name:"콩카페 1군", vn:"Cộng Cà Phê Quận 1", addr:"Quận 1, TP. Hồ Chí Minh", menu:"코코넛 커피", g:4.4, yt:1, tip:"1군 곳곳에 지점" },
+    { name:"사이공 사이공 루프톱 바", vn:"Saigon Saigon Rooftop Bar", addr:"19-23 Lam Sơn, Quận 1, TP. Hồ Chí Minh", menu:"루프톱 바 · 야경", g:4.4, yt:0, tip:"카라벨 호텔 꼭대기. 해 질 녘이 제일 예뻐요" }
+  ],
+  dalat:[
+    { name:"메린 커피 가든", vn:"Mê Linh Coffee Garden", addr:"Tổ 20, Thôn 4, Tà Nung, Đà Lạt", menu:"위즐 커피 · 커피농장 뷰", g:4.6, yt:1, tip:"커피밭과 계곡이 보이는 테라스. 시내에서 차로 30분" },
+    { name:"라비엣 커피", vn:"La Viet Coffee", addr:"200 Nguyễn Công Trứ, Phường 8, Đà Lạt", menu:"스페셜티 커피 · 로스팅 공장", g:4.6, yt:1, tip:"공장형 대형 카페. 원두 선물 사기 좋아요" },
+    { name:"뚜이머또 (소나무 숲 카페)", vn:"Túi Mơ To", addr:"Hẻm 31 Sào Nam, Phường 11, Đà Lạt", menu:"소나무 숲 · 꽃밭 뷰 카페", g:4.4, yt:1, tip:"해 질 녘 산 능선 뷰가 예뻐요" }
+  ]
+};
+
+/* =====================================================================
+   필수 회화 (vn: 베트남어 · pron: 한글 발음 · en: 영어로 말해도 통하는 표현)
+   ===================================================================== */
+const ESSENTIAL_PHRASES = [
+  { category:"결제 & 계산", icon:"💰", kr:"이거 얼마예요?", vn:"Cái này bao nhiêu tiền?", pron:"[까이 나이 바오 니에우 띠엔?]", en:"How much is this?", tip:"시장에서는 계산기에 숫자를 찍어 보여 달라고 하면 편해요." },
+  { category:"결제 & 계산", icon:"🙏", kr:"좀 깎아 주세요.", vn:"Bớt giá được không?", pron:"[벗 자 드억 콩?]", en:"Can you give me a discount?", tip:"시장·노점은 흥정이 기본. 마트·식당은 정찰제예요." },
+  { category:"결제 & 계산", icon:"😮", kr:"너무 비싸요!", vn:"Đắt quá!", pron:"[닷 꽈!]", en:"Too expensive!", tip:"웃으면서 말하면 대부분 조금 깎아 줘요." },
+  { category:"결제 & 계산", icon:"💳", kr:"카드로 계산돼요?", vn:"Trả bằng thẻ được không?", pron:"[짜 방 테 드억 콩?]", en:"Can I pay by card?", tip:"큰 식당·마트·그랩은 카드, 시장·노점은 현금(동)이에요." },
+  { category:"결제 & 계산", icon:"🧾", kr:"계산해 주세요.", vn:"Tính tiền giúp tôi.", pron:"[띤 띠엔 쥽 또이]", en:"Check, please.", tip:"자리에서 손을 들고 말해요. 손으로 서명하는 시늉도 통해요." },
+  { category:"식당 & 주문", icon:"👉", kr:"이거 주세요.", vn:"Cho tôi cái này.", pron:"[쪼 또이 까이 나이]", en:"This one, please.", tip:"메뉴 사진을 가리키며 말하면 가장 확실해요." },
+  { category:"식당 & 주문", icon:"🌿", kr:"고수 빼 주세요.", vn:"Không cho rau mùi.", pron:"[콩 쪼 자우 무이]", en:"No coriander, please.", tip:"남부(호치민·푸꾸옥)에서는 '라우 응오(rau ngò)'라고도 해요. 주문할 때 바로 말하기!" },
+  { category:"식당 & 주문", icon:"🌶️", kr:"안 맵게 해 주세요.", vn:"Không cay.", pron:"[콩 까이]", en:"Not spicy.", tip:"고추는 보통 따로 나와서 직접 넣어요." },
+  { category:"식당 & 주문", icon:"🧊", kr:"얼음 빼 주세요.", vn:"Không đá.", pron:"[콩 다]", en:"No ice.", tip:"아이·배가 예민한 분은 얼음 없이 주문해요." },
+  { category:"식당 & 주문", icon:"🙋", kr:"네 명이에요.", vn:"Bốn người.", pron:"[본 응어이]", en:"Four people.", tip:"두 명은 '하이 응어이(Hai người)', 세 명은 '바 응어이(Ba người)'." },
+  { category:"식당 & 주문", icon:"📖", kr:"메뉴판 주세요.", vn:"Cho tôi xem thực đơn.", pron:"[쪼 또이 쌤 툭 던]", en:"Menu, please.", tip:"파파고 카메라로 메뉴판을 비추면 바로 번역돼요." },
+  { category:"식당 & 주문", icon:"💧", kr:"생수 주세요.", vn:"Cho tôi nước suối.", pron:"[쪼 또이 느억 쑤오이]", en:"Bottled water, please.", tip:"수돗물은 마시지 마세요. 양치도 생수가 안전해요." },
+  { category:"식당 & 주문", icon:"🍺", kr:"맥주 한 병 주세요.", vn:"Cho tôi một chai bia.", pron:"[쪼 또이 못 짜이 비아]", en:"One beer, please.", tip:"맥주에 얼음을 넣어 마시는 게 베트남식이에요." },
+  { category:"식당 & 주문", icon:"😋", kr:"정말 맛있어요!", vn:"Ngon quá!", pron:"[응온 꽈!]", en:"Delicious!", tip:"식당을 나서며 말하면 모두 웃으며 좋아해요." },
+  { category:"식당 & 주문", icon:"🥡", kr:"포장해 주세요.", vn:"Mang về.", pron:"[망 베]", en:"Take away, please.", tip:"매장에서 먹으면 '안 어 더이(Ăn ở đây)'." },
+  { category:"택시 & 이동", icon:"🚕", kr:"여기로 가 주세요.", vn:"Cho tôi đến đây.", pron:"[쪼 또이 덴 더이]", en:"Please take me here.", tip:"택시카드 화면을 보여주며 말하세요. 가능하면 그랩으로 불러요." },
+  { category:"택시 & 이동", icon:"✋", kr:"여기서 세워 주세요.", vn:"Dừng ở đây.", pron:"[증 어 더이]", en:"Stop here, please.", tip:"남부에서는 '융 어 더이'처럼 들려요." },
+  { category:"택시 & 이동", icon:"⏱️", kr:"미터기 켜 주세요.", vn:"Bật đồng hồ giúp tôi.", pron:"[벗 동 호 쥽 또이]", en:"Please turn on the meter.", tip:"일반 택시는 비나썬·마이린처럼 큰 회사 차를 타세요." },
+  { category:"택시 & 이동", icon:"✈️", kr:"공항까지 얼마예요?", vn:"Đi sân bay bao nhiêu tiền?", pron:"[디 썬 바이 바오 니에우 띠엔?]", en:"How much to the airport?", tip:"그랩은 타기 전에 요금이 확정돼서 편해요." },
+  { category:"택시 & 이동", icon:"🐢", kr:"천천히 가 주세요.", vn:"Đi chậm thôi.", pron:"[디 쩜 토이]", en:"Slowly, please.", tip:"아이와 함께일 때 쓰면 좋아요." },
+  { category:"쇼핑 & 관광", icon:"👗", kr:"입어 봐도 돼요?", vn:"Tôi mặc thử được không?", pron:"[또이 막 트 드억 콩?]", en:"Can I try it on?", tip:"아오자이 맞춤은 하루 이틀 걸려요. 첫날 맡기세요." },
+  { category:"쇼핑 & 관광", icon:"📸", kr:"사진 좀 찍어 주시겠어요?", vn:"Chụp ảnh giúp tôi được không?", pron:"[쭙 아잉 쥽 또이 드억 콩?]", en:"Could you take a photo?", tip:"사원 안 촬영 금지 표시를 꼭 확인하세요." },
+  { category:"쇼핑 & 관광", icon:"🎟️", kr:"표 네 장 주세요.", vn:"Cho tôi bốn vé.", pron:"[쪼 또이 본 배]", en:"Four tickets, please.", tip:"어린이는 키(100~140cm) 기준으로 요금을 매기는 곳이 많아요." },
+  { category:"쇼핑 & 관광", icon:"🕘", kr:"몇 시에 닫아요?", vn:"Mấy giờ đóng cửa?", pron:"[머이 저 동 끄어?]", en:"What time do you close?", tip:"야시장은 밤 11시 무렵까지 해요." },
+  { category:"소통 & 언어", icon:"👋", kr:"안녕하세요.", vn:"Xin chào.", pron:"[씬 짜오]", en:"Hello.", tip:"아침·저녁 상관없이 쓰는 인사예요." },
+  { category:"소통 & 언어", icon:"🙏", kr:"감사합니다.", vn:"Cảm ơn.", pron:"[깜 언]", en:"Thank you.", tip:"'깜 언 니에우(Cảm ơn nhiều)'는 '정말 고마워요'." },
+  { category:"소통 & 언어", icon:"🙇", kr:"죄송합니다. / 실례합니다.", vn:"Xin lỗi.", pron:"[씬 로이]", en:"Sorry. / Excuse me.", tip:"사람을 부를 때도 써요." },
+  { category:"소통 & 언어", icon:"🗣️", kr:"베트남어를 못해요.", vn:"Tôi không biết tiếng Việt.", pron:"[또이 콩 비엣 띠엥 비엣]", en:"I don't speak Vietnamese.", tip:"관광지는 영어가 꽤 통해요. 파파고 화면을 함께 보여주세요." },
+  { category:"숙소 & 생활", icon:"🚻", kr:"화장실은 어디예요?", vn:"Nhà vệ sinh ở đâu?", pron:"[냐 베 신 어 더우?]", en:"Where is the restroom?", tip:"휴지가 없는 곳이 있어 물티슈를 챙기세요." },
+  { category:"숙소 & 생활", icon:"🏨", kr:"체크인할게요.", vn:"Tôi muốn nhận phòng.", pron:"[또이 무온 년 퐁]", en:"Check in, please.", tip:"여권을 맡기라는 곳도 있어요. 복사본으로 되는지 먼저 물어보세요." },
+  { category:"숙소 & 생활", icon:"❄️", kr:"에어컨이 고장 났어요.", vn:"Máy lạnh bị hỏng.", pron:"[마이 라잉 비 홍]", en:"The air conditioner is broken.", tip:"북부(하노이)는 '디에우 화(điều hòa)'라고도 해요." },
+  { category:"숙소 & 생활", icon:"💊", kr:"약국은 어디예요?", vn:"Nhà thuốc ở đâu?", pron:"[냐 투옥 어 더우?]", en:"Where is the pharmacy?", tip:"롱쩌우(Long Châu)·파마시티(Pharmacity) 약국이 곳곳에 있어요." },
+  { category:"숙소 & 생활", icon:"🆘", kr:"도와주세요!", vn:"Cứu tôi với!", pron:"[끄우 또이 버이!]", en:"Help me!", tip:"경찰 113, 화재 114, 구급 115. 영사콜센터 +82-2-3210-0404." }
+];
+
+/* =====================================================================
+   여행사 모드 (여행사 납품용)
+   - ?agency=키  → 아래 AGENCIES 의 이름·전화로 머리글을 바꿔요
+   - ?an=여행사이름&at=전화번호 → 목록에 없어도 바로 표시 (시험용)
+   - ?city=도시 와 함께 쓰면 그 도시로 고정(도시 바꾸기 숨김)
+   - ?embed=1 → 머리글 전체를 숨겨 일정표 페이지 안 탭(iframe)으로 넣기 좋게
+   - 여행사 모드에서는 제휴 예약 링크를 보여주지 않아요
+   ===================================================================== */
+const AGENCIES = {
+  sample: { name:"샘플여행사", tel:"064-000-0000", note:"담당자에게 언제든 연락 주세요" }
+};
+const Q = (() => { try { return new URLSearchParams(location.search); } catch(e) { return new URLSearchParams(""); } })();
+const AGENCY = (() => {
+  const key = Q.get("agency"), an = Q.get("an"), at = Q.get("at");
+  const base = key && AGENCIES[key] ? Object.assign({ key }, AGENCIES[key]) : (an ? { key:"custom", name:an } : null);
+  if (!base) return null;
+  if (an) base.name = an;
+  if (at) base.tel = at;
+  return base;
+})();
+const EMBED = Q.get("embed") === "1";
+const LOCKED = !!(AGENCY && Q.get("city")) || Q.get("lock") === "1";
+
+/* =====================================================================
+   도시 사진 — photos/도시id.jpg 를 올리면 자동으로 보여요 (없으면 색 그라데이션)
+   출처를 표시해야 하는 사진은 PHOTOS 에 적어 주세요
+   ===================================================================== */
+const PHOTOS = {};
+
+/* =====================================================================
+   예약 링크 (네이버 브랜드 커넥트 제휴) — 여행사 모드에서는 숨김
+   ===================================================================== */
+const BOOK = { danang:[], nhatrang:[], phuquoc:[], hanoi:[], hochiminh:[], dalat:[] };
+function bookHtml(c){
+  if (AGENCY) return "";
+  const list = (BOOK[c.id] || []).filter(x => x && x.url);
+  if (!list.length) return "";
+  return `
+  <section class="card book" aria-label="${esc(c.name)} 여행 상품">
+    <div class="apps-head"><h3>✈ ${esc(c.name)} 여행 상품</h3><span class="label">네이버 여행</span></div>
+    ${list.map(x => `<a class="book-a" href="${esc(x.url)}" target="_blank" rel="noopener sponsored"><span>${esc(x.t)}</span><b>보기 ›</b></a>`).join("")}
+    <p class="book-note">제휴 링크예요. 이 링크로 예약하시면 앱 운영자가 수수료를 받을 수 있어요. 가격은 같아요.</p>
+  </section>`;
+}
+
+function gradStyle(c){ return `--g1:${c.grad[0]};--g2:${c.grad[1]}`; }
+function photoSrc(id){ return `photos/${id}.jpg`; }
+function photoCredit(id){
+  const p = PHOTOS[id]; if (!p) return "";
+  return `<a class="credit" href="${esc(p.link || "#")}" target="_blank" rel="noopener">Photo: ${esc(p.artist)} · ${esc(p.license)}</a>`;
+}
+function heroHtml(c){
+  return `
+  <section class="hero" style="${gradStyle(c)}" aria-label="${esc(c.name)}">
+    <span class="art" aria-hidden="true">${c.icon}</span>
+    <img src="${photoSrc(c.id)}" alt="${esc(c.name)} 풍경" onerror="this.remove()">
+    <div class="hero-top"><span>${AGENCY ? esc(AGENCY.name) : "VIETNAM TRIP"}</span><span>${nightsLabel(S.days)} · 인천 → ${esc(c.name)}</span></div>
+    <span class="vjp" aria-hidden="true">${esc(c.local)}</span>
+    <div class="hero-in">
+      <span class="hcn">${esc(c.local)} · ${esc(c.sub)}</span>
+      <h2>${esc(c.name)}</h2>
+      <p class="slogan">${esc(c.slogan)}</p>
+      <div class="hero-cta">
+        <button class="btn red" data-tab="schedule">일정 보기 →</button>
+        <button class="btn glass" data-act="flight">✈ 비행기 시간</button>
+      </div>
+    </div>
+    ${photoCredit(c.id)}
+  </section>`;
+}
+let cityGrid = false;
+function cityCardsHtml(){
+  if (LOCKED) return "";
+  return `
+  <div class="sec-head city-pick">
+    <h3>어디로 떠나세요?</h3>
+    <div class="cc-ctl">
+      ${cityGrid ? "" : `<button class="arrow" data-act="ccPrev" aria-label="이전 도시들">‹</button><button class="arrow" data-act="ccNext" aria-label="다음 도시들">›</button>`}
+      <button class="btn sm" data-act="ccAll" aria-pressed="${cityGrid}">${cityGrid ? "접기" : `전체 보기 ${CITIES_DATA.length}`}</button>
+    </div>
+  </div>
+  <div class="citycards city-pick ${cityGrid ? "grid" : ""}" id="cityCards" tabindex="0" aria-label="도시 목록">
+    ${CITIES_DATA.map(x => `
+      <button class="ccard ${x.id === S.city ? "on" : ""}" data-city="${x.id}" aria-pressed="${x.id === S.city}">
+        <span class="ph" style="${gradStyle(x)}"><span class="em" aria-hidden="true">${x.icon}</span><img src="${photoSrc(x.id)}" alt="" loading="lazy" onerror="this.remove()"></span>
+        <b>${esc(x.name)}</b><small>${esc(x.tag)}</small>
+      </button>`).join("")}
+  </div>`;
+}
+function bannerHtml(c){
+  const t = { schedule:["나의 일정", `${nightsLabel(S.days)} 맞춤 일정표`], route:["동선 & 주소", "택시카드·그랩으로 쉽게 이동하기"],
+              food:["맛집 & 카페", "구글 평점 높고 유튜브에 많이 나온 곳"], phrases:["필수 회화", "말하기 버튼으로 바로 통하는 문장"] }[S.tab] || ["", ""];
+  return `
+  <section class="banner-ph" style="${gradStyle(c)}">
+    <img src="${photoSrc(c.id)}" alt="" onerror="this.remove()">
+    <div><p>${esc(c.name)} · ${esc(c.local)}</p><h2>${t[0]}</h2><p>${t[1]}</p></div>
+    ${photoCredit(c.id)}
+  </section>`;
+}
+
+/* =====================================================================
+   필수 앱 · 링크
+   ===================================================================== */
+const UA = navigator.userAgent || "";
+const IS_ANDROID = /Android/i.test(UA);
+const IS_IOS = /iPhone|iPad|iPod/i.test(UA) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const APPS = {
+  grab: {
+    name:"그랩 (Grab)", short:"그랩", what:"택시·바이크 호출, 음식 배달. 요금이 미리 정해져 바가지 걱정이 없어요",
+    scheme:"grab://open", pkg:"com.grabtaxi.passenger",
+    play:"https://play.google.com/store/apps/details?id=com.grabtaxi.passenger",
+    ios:"https://apps.apple.com/app/id647268330"
+  },
+  papago: {
+    name:"파파고 (Papago)", short:"파파고", what:"메뉴판·간판 사진 번역, 베트남어 대화 통역",
+    scheme:"papago://", pkg:"com.naver.labs.translator",
+    play:"https://play.google.com/store/apps/details?id=com.naver.labs.translator",
+    ios:"https://apps.apple.com/app/id1147874819"
+  }
+};
+const GMAPS = "https://www.google.com/maps";
+const PREARRIVAL = "https://prearrival.immigration.gov.vn/";
+function appHref(key){
+  const a = APPS[key];
+  if (IS_ANDROID) {
+    const i = a.scheme.indexOf("://");
+    const scheme = a.scheme.slice(0, i), rest = a.scheme.slice(i + 3);
+    return `intent://${rest}#Intent;scheme=${scheme};package=${a.pkg};S.browser_fallback_url=${encodeURIComponent(a.play)};end`;
+  }
+  return a.scheme;
+}
+function withCity(q, local){ return local && !String(q).includes(local) ? q + ", " + local : q; }
+function gmapSearch(q, local){ return `${GMAPS}/search/?api=1&query=${encodeURIComponent(withCity(q, local))}`; }
+function gmapDir(q, local){ return `${GMAPS}/dir/?api=1&destination=${encodeURIComponent(withCity(q, local))}`; }
+function ytSearch(q){ return `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`; }
+
+/* =====================================================================
+   상태 (이 기기에만 저장)
+   ===================================================================== */
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+const STORE_KEY = "vnTripGuide";
+/* 1,000동 = ? 원 — 실시간 환율을 못 받을 때 쓰는 기본값 */
+const DEFAULT_RATE = 55;
+const S = Object.assign(
+  { city:"danang", tab:"home", days:4, custom:false, arr:null, dep:null, start:"", manual:null, checks:{}, pcat:"전체" },
+  store.get(STORE_KEY, {})
+);
+S.tab = "home";
+/* 가족 여행 플래너·여행사 일정표에서 ?city=도시 로 들어오면 그 도시를 바로 보여 줍니다 */
+const QCITY = Q.get("city");
+if (QCITY && CITIES_DATA.some(x => x.id === QCITY)) { if (S.city !== QCITY) S.custom = false; S.city = QCITY; }
+if (!CITIES_DATA.some(x => x.id === S.city)) S.city = CITIES_DATA[0].id;
+function save(){
+  store.set(STORE_KEY, { city:S.city, days:S.days, custom:S.custom, arr:S.arr, dep:S.dep, start:S.start, manual:S.manual, checks:S.checks, pcat:S.pcat });
+}
+
+/* =====================================================================
+   실시간 환율 (1,000동 = ? 원)
+   ===================================================================== */
+const FX_KEY = "vnTripFx";
+const FX_TTL = 60 * 60 * 1000;
+const FX_CODE = "VND";
+let FX = { per:null, at:0, date:"", source:"", fresh:false };
+function fxRound(n){ return Math.round(n * 100) / 100; }
+function fxDateStr(ts){ const d = new Date(ts); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
+function fxTimeStr(ts){ const d = new Date(ts); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; }
+function fxRate(){ return S.manual > 0 ? S.manual : (FX.per > 0 ? FX.per : DEFAULT_RATE); }
+function fxSet(per, source){
+  FX = { per, at:Date.now(), date:fxDateStr(Date.now()), source, fresh:true };
+  store.set(FX_KEY, { per:FX.per, at:FX.at });
+}
+function fxCached(){ const c = store.get(FX_KEY, null); return (c && c.per > 0 && c.at) ? c : null; }
+function fxFromCache(c){ FX = { per:c.per, at:c.at, date:fxDateStr(c.at), source:"cache", fresh:(Date.now() - c.at) < FX_TTL }; return true; }
+/* 1원 = v동 → 1,000동 = 1000/v 원 */
+function fxParseEr(d){ if (!d || d.result !== "success" || !d.rates) return null; const v = d.rates[FX_CODE]; return v > 0 ? fxRound(1000 / v) : null; }
+function fxParseJsd(d){ const r = d && d.krw; if (!r) return null; const v = r[FX_CODE.toLowerCase()]; return v > 0 ? fxRound(1000 / v) : null; }
+async function fxFetchJson(url){
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 8000);
+  try { const r = await fetch(url, { cache:"no-store", signal:ctl.signal }); if (!r.ok) return null; return await r.json(); }
+  catch(e){ return null; }
+  finally { clearTimeout(timer); }
+}
+async function fxLoad(force){
+  const c = fxCached();
+  if (c && !force && Date.now() - c.at < FX_TTL) { fxFromCache(c); return "cache"; }
+  let per = fxParseEr(await fxFetchJson("https://open.er-api.com/v6/latest/KRW"));
+  if (per) { fxSet(per, "live"); return "live"; }
+  per = fxParseJsd(await fxFetchJson("https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/krw.json"));
+  if (per) { fxSet(per, "live"); return "live"; }
+  if (c) { fxFromCache(c); return "cache"; }
+  FX = { per:null, at:0, date:"", source:"", fresh:false };
+  return "base";
+}
+function fxMetaHtml(){
+  const btn = `<button class="link" data-act="fxReload">${S.manual > 0 ? "↻ 실시간 환율로" : "↻ 새로고침"}</button>`;
+  if (S.manual > 0) return `<span class="off">직접 입력한 환율</span>${btn}`;
+  if (FX.source === "live" || FX.fresh) return `<span class="live">${FX.date} 실시간 환율 적용</span>${btn}`;
+  if (FX.source === "cache") return `<span>${FX.date} 저장된 환율 (${fxTimeStr(FX.at)} 조회)</span>${btn}`;
+  return `<span class="off">기본 환율 (오프라인)</span>${btn}`;
+}
+const num = v => parseFloat(String(v).replace(/[,\s]/g, "")) || 0;
+function vndToKrw(v){ return Math.round(v / 1000 * fxRate()); }
+function fxRepaint(){
+  if (!$("exBox")) return;
+  const rate = fxRate(), ae = document.activeElement;
+  const exR = $("exR"), exC = $("exC"), exK = $("exK");
+  if (exR && ae !== exR) exR.value = rate;
+  if (exC && exK && ae !== exC && ae !== exK) exK.value = vndToKrw(num(exC.value)).toLocaleString("ko-KR");
+  const m = $("fxMeta"); if (m) m.innerHTML = fxMetaHtml();
+  const q = $("fxQuick"); if (q) q.innerHTML = fxQuickHtml();
+}
+function fxQuickHtml(){
+  return [10000, 50000, 100000, 200000, 500000].map(v =>
+    `<span><b class="mono">${(v/1000).toLocaleString("ko-KR")}k</b> ≈ ${vndToKrw(v).toLocaleString("ko-KR")}원</span>`).join(" · ");
+}
+async function fxReload(){
+  S.manual = null; save();
+  const m = $("fxMeta"); if (m) m.innerHTML = `<span>환율 불러오는 중…</span>`;
+  const r = await fxLoad(true);
+  fxRepaint();
+  toast(r === "live" ? `${FX.date} 실시간 환율을 불러왔어요` : r === "cache" ? "지금은 실시간 환율을 못 받아 저장된 환율을 보여 드려요" : "실시간 환율을 못 받아 기본 환율을 씁니다");
+}
+function city(){ return CITIES_DATA.find(x => x.id === S.city) || CITIES_DATA[0]; }
+
+/* =====================================================================
+   유틸
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, "0");
+function esc(s){ return String(s ?? "").replace(/[&<>"']/g, ch => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[ch])); }
+function fmt(m){ const d = Math.floor(m / 1440); const x = ((m % 1440) + 1440) % 1440; return { t:`${pad(Math.floor(x/60))}:${pad(x%60)}`, d }; }
+function hm(m){ return fmt(m).t; }
+function toMin(v){ const p = String(v).match(/(\d{1,2}):(\d{2})/); return p ? (+p[1]) * 60 + (+p[2]) : null; }
+/* 귀국편이 자정을 넘기면(밤 비행기) 한국 기준 날짜가 하루 늘어요: 현지 4일 + 새벽 출발 = 3박 5일 */
+function nightsLabel(d){ return `${d-1}박 ${d + (flightTimes().dep >= 1440 ? 1 : 0)}일`; }
+function flightTimes(){
+  if (S.custom && S.arr != null && S.dep != null) return { arr:S.arr, dep:S.dep };
+  const c = city();
+  return { arr:c.arr, dep:c.dep };
+}
+function nowMin(){ const n = new Date(); return n.getHours() * 60 + n.getMinutes(); }
+function tripDayIndex(){
+  if (!S.start) return null;
+  const s = new Date(S.start + "T00:00:00"); if (isNaN(s)) return null;
+  const n = new Date(); const t = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  return Math.round((t - s) / 86400000);
+}
+function dateOfDay(i){
+  if (!S.start) return "";
+  const s = new Date(S.start + "T00:00:00"); if (isNaN(s)) return "";
+  s.setDate(s.getDate() + i);
+  return `${s.getMonth()+1}/${s.getDate()} (${"일월화수목금토"[s.getDay()]})`;
+}
+function rateChip(x){ return x && x.g ? `<span class="rate" title="구글 평점 (대략값)">★${x.g.toFixed(1)}</span>` : ""; }
+function ytChip(x){ return x && x.yt ? `<span class="yt" title="유튜브에 많이 소개된 곳">▶ 유튜브</span>` : ""; }
+
+/* =====================================================================
+   비행기 시간 기반 일정 엔진
+   - 1일차: 도착 + 입국/이동(약 1시간 50분) 이후의 원래 일정만 남김
+   - 가운데 날: 도시 일정(schedules 1 ~ 끝-1)을 앞에서부터, 모자라면 자유 일정
+   - 마지막 날: 이륙 2시간 30분 전 공항 도착, 그 1시간 전 호텔 출발. 밤 비행기는 체크아웃 후 마사지·짐 보관
+   ===================================================================== */
+const AIRPORT_RE = /공항|귀국|항공편|체크인/;
+function parseItem(s){ const m = String(s).match(/^(\d{1,2}):(\d{2})\s+(.*)$/); return m ? { t:(+m[1])*60 + (+m[2]), text:m[3] } : null; }
+function dayItems(sch){ return ((sch || {}).timeline || []).map(parseItem).filter(x => x && !AIRPORT_RE.test(x.text)); }
+const EXTRA_DAYS = [
+  c => ({ title:"자유 일정 · 리조트 휴식", items:[ [600, "호텔 수영장·해변에서 느긋하게"], [750, `${(c.foods[0]||{}).name || "현지 음식"} 점심`], [900, "마사지·스파"], [1110, "야경 보며 저녁"] ] }),
+  c => ({ title:"근교 투어 데이", items:[ [540, `${c.name} 근교 반나절 투어`], [780, "현지 식당 점심"], [930, "카페에서 쉬어 가기"], [1140, "야시장 구경"] ] }),
+  c => ({ title:"쇼핑 & 카페 투어", items:[ [630, "시장·쇼핑몰 구경"], [780, "브런치 카페"], [930, "마트에서 커피·과자 선물 쇼핑"], [1140, "여행 마무리 만찬"] ] })
+];
+function buildSchedule(c, days, arr, dep){
+  const out = [], dropped = [];
+  const sch = c.schedules, lastSch = sch[sch.length - 1], mids = sch.slice(1, -1);
+  const ready = arr + 110;
+  // 1일차
+  const d1 = [
+    { t:arr, text:`${c.name} 공항 도착 · 입국 심사 후 ${c.arrive}`, k:"flight" },
+    { t:arr + 90, text:`${c.hotel.split("(")[0].trim()} 체크인 · 짐 풀기`, k:"hotel" }
+  ];
+  dayItems(sch[0]).forEach(x => (x.t >= ready && x.t <= 23*60) ? d1.push(x) : dropped.push({ day:1, ...x }));
+  if (ready > 21*60 && d1.length === 2) d1.push({ t:ready, text:"편의점·호텔 근처에서 간단히 야식 후 푹 쉬기" });
+  out.push({ title:arr >= 20*60 ? `밤 도착 & ${c.name} 첫날 밤` : `도착 & ${sch[0].title.replace(/^도착 & /, "")}`, items:d1 });
+
+  // 가운데 날
+  const nMid = Math.max(0, days - 2);
+  for (let i = 0; i < nMid; i++) {
+    if (mids[i]) out.push({ title:mids[i].title, items:dayItems(mids[i]) });
+    else { const e = EXTRA_DAYS[(i - mids.length) % EXTRA_DAYS.length](c); out.push({ title:e.title, items:e.items.map(([t, text]) => ({ t, text })) }); }
+  }
+  mids.slice(nMid).forEach((m, j) => dayItems(m).forEach(x => dropped.push({ day:0, title:m.title, ...x })));
+
+  // 마지막 날
+  if (days >= 2) {
+    const atAirport = dep - 150, leave = atAirport - 60;
+    const last = [];
+    dayItems(lastSch).forEach(x => (x.t + 90 <= leave) ? last.push(x) : dropped.push({ day:days, ...x }));
+    if (leave > 13*60) {
+      last.push({ t:12*60, text:"체크아웃 후 프런트에 짐 맡기기 (레이트 체크아웃이면 더 편해요)", k:"hotel" });
+      last.push({ t:leave, text:"호텔에서 짐 찾아 공항으로 이동 (그랩·픽업 차량)", k:"hotel" });
+    } else {
+      if (!last.length && leave >= 8*60 + 30) last.push({ t:Math.max(7*60, leave - 90), text:"호텔 조식 후 짐 정리" });
+      last.push({ t:leave, text:"체크아웃 후 바로 공항으로 이동 (그랩·픽업 차량)", k:"hotel" });
+    }
+    last.push({ t:atAirport, text:"공항 도착 · 체크인/출국 심사 (남은 동은 공항에서 다 쓰기)", k:"flight" });
+    last.push({ t:dep, text:`귀국편 이륙 ✈ ${dep >= 1440 ? "한국에는 아침에 도착해요" : "수고하셨어요!"}`, k:"flight" });
+    out.push({ title:lastSch.title, items:last });
+  }
+  out.forEach(d => d.items.sort((a, b) => a.t - b.t));
+  return { days:out, dropped };
+}
+
+/* =====================================================================
+   렌더링
+   ===================================================================== */
+function renderChrome(){
+  const c = city();
+  if (AGENCY) {
+    $("topIn").innerHTML = `
+      <div class="agency-bar" style="flex:1;min-width:0">
+        <div class="an"><b>${esc(AGENCY.name)}</b><small>${esc(c.name)} 현지 가이드 · ${nightsLabel(S.days)}</small></div>
+        <div class="top-act">
+          ${AGENCY.tel ? `<a class="pill on-red" href="tel:${esc(AGENCY.tel.replace(/[^0-9+]/g, ""))}">📞 전화</a>` : ""}
+          <button class="pill on-red ghost" data-act="addr">📍 주소</button>
+        </div>
+      </div>`;
+  } else {
+    $("hTitle").textContent = `${c.name} 여행 가이드`;
+    $("hSub").textContent = `${nightsLabel(S.days)} · ${c.local}`;
+  }
+  $("prov").textContent = c.tag;
+  $("cityRow").innerHTML = CITIES_DATA.map(x => `
+    <button class="city ${x.id === S.city ? "on" : ""}" data-city="${x.id}"><span>${x.icon}</span><span>${esc(x.name)}</span></button>`).join("");
+  document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.tab === S.tab));
+  document.querySelectorAll("[data-app]").forEach(a => a.setAttribute("href", appHref(a.dataset.app)));
+}
+
+function nowCard(c, plan){
+  const idx = tripDayIndex();
+  if (idx === null) return `
+    <div class="card now">
+      <div class="big">D-?<small>출발일</small></div>
+      <div class="txt"><b>출발일을 넣어 보세요</b><p>D-day와 여행 중 "지금 다음 일정"을 알려드려요.</p></div>
+      <button class="btn sm" data-act="flight">설정</button>
+    </div>`;
+  if (idx < 0) {
+    const done = PREP.filter(p => S.checks[p.id]).length;
+    return `
+    <div class="card now">
+      <div class="big">D-${-idx}<small>출발까지</small></div>
+      <div class="txt"><b>준비물 ${done}/${PREP.length} 완료</b><p>그랩 설치·카드 등록과 입국 정보 확인은 한국에서 미리 해 두세요.</p></div>
+      <button class="btn sm jade" data-act="prep">체크</button>
+    </div>`;
+  }
+  if (idx >= plan.days.length) return `
+    <div class="card now">
+      <div class="big">끝<small>여행 완료</small></div>
+      <div class="txt"><b>${esc(c.name)} 여행 수고하셨어요</b><p>다음 여행 날짜를 넣으면 새로 계산해 드려요.</p></div>
+      <button class="btn sm" data-act="flight">새 일정</button>
+    </div>`;
+  const day = plan.days[idx];
+  const nm = nowMin() + 0;
+  const next = day.items.find(x => x.t >= nm - 20);
+  return `
+    <div class="card now">
+      <div class="big">${idx + 1}일차<small>지금</small></div>
+      <div class="txt">
+        ${next ? `<b><span class="mono">${hm(next.t)}</span> ${esc(next.text)}</b><p>${esc(day.title)}</p>` : `<b>오늘 일정 끝!</b><p>푹 쉬고 내일 일정도 확인해 보세요.</p>`}
+      </div>
+      <button class="btn sm" data-tab="schedule">일정</button>
+    </div>`;
+}
+
+function appTilesHtml(){
+  return `
+    <div class="apps">
+      <a class="app-t" href="${GMAPS}" target="_blank" rel="noopener"><span class="ic map">MAP</span><b>구글지도</b><small>길찾기·평점</small></a>
+      <a class="app-t" href="#" data-app="grab"><span class="ic grab">Grab</span><b>그랩</b><small>택시 호출</small></a>
+      <a class="app-t" href="#" data-app="papago"><span class="ic papa">번역</span><b>파파고</b><small>사진 번역</small></a>
+      <button class="app-t" data-act="entry"><span class="ic vjw">입국</span><b>입국 안내</b><small>무비자·사전신고</small></button>
+    </div>
+    <p class="apps-note">💡 베트남은 <b>그랩 + 현금(동)</b>이면 거의 다 돼요. 그랩에 카드를 미리 등록해 두면 기사님과 돈 주고받을 일이 없어요.</p>`;
+}
+function openApps(){
+  openSheet("베트남 필수 앱", `
+    ${appTilesHtml()}
+    <div class="box">
+      <p class="note"><b>언제 쓰나요?</b></p>
+      <ol class="steps">
+        <li><b>구글지도</b> — 길찾기·가게 영업시간·최신 평점과 후기 확인.</li>
+        <li><b>그랩</b> — 택시·바이크 호출. 타기 전에 요금이 정해져 바가지 걱정이 없어요. 음식 배달(GrabFood)도 돼요.</li>
+        <li><b>파파고</b> — 메뉴판·안내문을 카메라로 비추면 바로 한국어로 바뀌어요.</li>
+        <li><b>입국 안내</b> — 무비자 기간, 공항별 사전 입국 정보 등록, 아이 동반 서류.</li>
+      </ol>
+    </div>
+    <button class="link" data-act="apphelp">앱이 안 열릴 때</button>`);
+}
+function openEntry(){
+  openSheet("베트남 입국 안내", `
+    <p class="note">규정은 자주 바뀌어요. 출발 전 <b>외교부 해외안전여행</b>과 항공사 안내를 꼭 다시 확인하세요.</p>
+    <ol class="steps">
+      <li><b>무비자 45일</b> — 한국 일반여권은 관광 목적 45일까지 비자 없이 머물 수 있어요. 여권 남은 기간은 <b>6개월 이상</b>이 안전해요.</li>
+      <li><b>사전 입국 정보 등록</b> — 일부 공항(호치민 떤선녓부터 시작)은 도착 72시간 전부터 공식 사이트에 여권·항공편·숙소를 등록하고 QR을 받아요. 무료이니 돈을 받는 대행 사이트는 피하세요.</li>
+      <li><b>아이와 함께라면</b> — 만 14세 미만 아이는 <b>영문 가족관계증명서</b>를 챙기세요. 부모 중 한 명만 같이 가거나 부모 없이 가면 동의서(공증)가 필요할 수 있어요.</li>
+      <li><b>세관</b> — 미화 5,000달러 넘는 현금은 신고해요. 전자담배는 반입 금지예요.</li>
+    </ol>
+    <div class="row">
+      <a class="btn red" href="${PREARRIVAL}" target="_blank" rel="noopener">사전 입국 정보 공식 사이트</a>
+      <a class="btn" href="https://www.0404.go.kr/" target="_blank" rel="noopener">외교부 해외안전여행</a>
+    </div>`);
+}
+
+function viewHome(c, plan){
+  const ft = flightTimes();
+  const rate = fxRate();
+  return `
+  ${heroHtml(c)}
+  ${cityCardsHtml()}
+  ${AGENCY ? `
+  <section class="card agency-card">
+    <div style="min-width:0"><span class="label">이 가이드를 보내 드린 여행사</span><h4 style="font-size:15px;margin-top:2px">${esc(AGENCY.name)}</h4>${AGENCY.note ? `<p class="note">${esc(AGENCY.note)}</p>` : ""}</div>
+    ${AGENCY.tel ? `<a class="btn red" href="tel:${esc(AGENCY.tel.replace(/[^0-9+]/g, ""))}">📞 ${esc(AGENCY.tel)}</a>` : ""}
+  </section>` : ""}
+  <div class="sec-head"><h3>나의 여행</h3><span>${esc(c.name)} · ${nightsLabel(S.days)}</span></div>
+  <section class="pass" aria-label="항공 일정">
+    <div class="pass-main">
+      <div class="pass-top"><span class="tag">BOARDING PASS</span><span>${nightsLabel(S.days)}${S.start ? " · " + esc(dateOfDay(0)) + " 출발" : ""}</span></div>
+      <div class="route">
+        <div class="port"><b class="kr">인천</b><span>ICN</span></div>
+        <div class="fly"><i></i><span aria-hidden="true">✈</span><i></i></div>
+        <div class="port r"><b class="kr">${esc(c.name)}</b><span class="cn">${esc(c.iata)} · ${esc(c.local)}</span></div>
+      </div>
+    </div>
+    <div class="perf"></div>
+    <div class="pass-stub">
+      <div class="kv"><span>1일차 현지 도착</span><b>${hm(ft.arr)}</b></div>
+      <div class="kv"><span>${S.days}일차 귀국 이륙</span><b>${hm(ft.dep)}${ft.dep >= 1440 ? `<em>+1</em>` : ""}</b></div>
+      <div class="row" style="flex-direction:column;gap:6px">
+        <button class="btn sm gold" data-act="flight">✏ 시간변경</button>
+        <button class="btn sm jade" data-tab="schedule">일정보기</button>
+      </div>
+    </div>
+  </section>
+  <p class="note" style="padding:0 4px">🕑 베트남은 한국보다 <b>2시간 늦어요</b>. 이 앱의 시각은 모두 현지 시각이에요.</p>
+
+  ${nowCard(c, plan)}
+
+  <section class="card" aria-label="베트남 필수 앱">
+    <div class="apps-head"><h3>베트남 필수 앱 바로 열기</h3><button class="link" data-act="apphelp">안 열릴 때</button></div>
+    ${appTilesHtml()}
+  </section>
+
+  <section class="card hotel">
+    <div style="min-width:0">
+      <span class="label">추천 숙소 위치</span>
+      <h4>${esc(c.hotel)}</h4>
+      <p class="cn">${esc(c.hotelVn)}</p>
+    </div>
+    <button class="btn red" data-act="show" data-kind="place" data-text="${esc(c.hotelVn)}" data-label="${esc(c.hotel)}">🚕 택시카드</button>
+  </section>
+
+  ${bookHtml(c)}
+
+  <div class="tiles">
+    <button class="tile" data-act="prep"><span class="e">🧳</span>준비물</button>
+    <button class="tile" data-tab="schedule"><span class="e">🗓️</span>일정표</button>
+    <button class="tile" data-tab="food"><span class="e">🍜</span>맛집</button>
+    <button class="tile" data-act="tips"><span class="e">💡</span>문화/팁</button>
+  </div>
+
+  <section class="card banner" data-tab="phrases" role="button" tabindex="0">
+    <span class="e">Xin<br>chào</span>
+    <div class="t"><b>현지 필수 회화<span class="count">${ESSENTIAL_PHRASES.length}문장</span></b><p>고수 빼 주세요, 흥정, 그랩, 마사지 · 원어민 발음 재생</p></div>
+    <span class="chev">›</span>
+  </section>
+
+  <section class="card" id="exBox">
+    <div class="apps-head"><h3>환율 계산기</h3><span class="label">0 세 개 빼고 계산</span></div>
+    <div class="ex">
+      <div><label for="exC">동 (VND ₫)</label><input id="exC" inputmode="numeric" value="500,000"></div>
+      <span class="sw">⇄</span>
+      <div><label for="exK">원 (KRW ₩)</label><input id="exK" inputmode="numeric" value="${vndToKrw(500000).toLocaleString("ko-KR")}"></div>
+    </div>
+    <div class="ex-rate"><label for="exR">1,000동 =</label><input id="exR" inputmode="decimal" value="${rate}"><span>원</span></div>
+    <p class="note" id="fxQuick" style="margin-top:8px;flex-wrap:wrap">${fxQuickHtml()}</p>
+    <div class="fx-meta" id="fxMeta">${fxMetaHtml()}</div>
+  </section>
+
+  <section class="card note"><span>🛵</span><p><b>${esc(c.name)} 교통:</b> ${esc(c.transit)}</p></section>
+  <p class="foot">${AGENCY ? `${esc(AGENCY.name)} 제공 여행 가이드` : `제주소셜농부 여행 가이드 · <a href="https://kis4323-png.github.io/japan-travel/">일본</a> · <a href="https://kis4323-png.github.io/china-travel/">중국</a>`}</p>`;
+}
+
+function viewSchedule(c, plan){
+  const ft = flightTimes();
+  const idx = tripDayIndex();
+  const nm = nowMin();
+  return `
+  <div class="sec-title">
+    <div><h2>${esc(c.name)} ${nightsLabel(S.days)} 맞춤 일정표</h2><p>${S.custom ? "내 비행기 시간에 맞춰 자동 계산" : "도시 기본 항공 시간 기준 · 내 시간으로 바꿔 보세요"}</p></div>
+    <button class="btn sm red" data-act="flight">✈ 재설정</button>
+  </div>
+  <div class="sum"><span>🛬 1일차 <span class="mono">${hm(ft.arr)}</span> 도착 → 🛫 ${S.days}일차 <span class="mono">${hm(ft.dep)}${ft.dep >= 1440 ? "+1" : ""}</span> 이륙</span><span>${nightsLabel(S.days)}</span></div>
+  ${plan.days.map((d, i) => {
+    const today = idx === i;
+    let nextMarked = false;
+    return `
+    <section class="card day ${today ? "today" : ""}">
+      <div class="day-h"><span class="day-n">DAY ${i + 1}</span><h3>${esc(d.title)}</h3>${today ? `<span class="today-tag">오늘</span>` : S.start ? `<span class="label">${esc(dateOfDay(i))}</span>` : ""}</div>
+      <ol class="tl">
+        ${d.items.map(x => {
+          const f = fmt(x.t);
+          let cls = x.k ? "k-" + x.k : "";
+          if (today) { if (x.t < nm - 20) cls += " past"; else if (!nextMarked) { cls += " next"; nextMarked = true; } }
+          return `<li class="${cls}"><span class="tm">${f.t}${f.d > 0 ? `<span class="plus">+${f.d}</span>` : ""}</span><span class="dot"></span><span class="tx">${esc(x.text)}</span></li>`;
+        }).join("")}
+      </ol>
+    </section>`;
+  }).join("")}
+  ${plan.dropped.length ? `
+  <section class="card drop">
+    <h4>비행기 시간·일수 때문에 빠진 추천 일정</h4>
+    <ul>${plan.dropped.map(x => `<li>${x.day ? `원래 ${x.day}일차 ` : x.title ? `[${esc(x.title)}] ` : ""}${hm(x.t)} · ${esc(x.text)}</li>`).join("")}</ul>
+    <p class="note" style="margin-top:8px">일수를 늘리거나 시간이 남는 날에 끼워 넣어 보세요.</p>
+  </section>` : ""}`;
+}
+
+function spotBlock(c, s){
+  return `
+  <div class="spot">
+    <div class="spot-h">
+      <div style="min-width:0">${s.tag ? `<span class="chip">${esc(s.tag)}</span>` : ""}<h4>${esc(s.name)}${rateChip(s)}${ytChip(s)}</h4></div>
+      <button class="btn sm red" data-act="show" data-kind="place" data-text="${esc(s.vn)}" data-label="${esc(s.name)}">🚕 택시카드</button>
+    </div>
+    <p class="cn">${esc(s.vn)}</p>
+    ${s.desc ? `<p class="d">${esc(s.desc)}</p>` : ""}
+    <div class="row">
+      <a class="btn sm jade" href="${gmapSearch(s.vn, c.local)}" target="_blank" rel="noopener">지도·평점</a>
+      <a class="btn sm" href="${gmapDir(s.vn, c.local)}" target="_blank" rel="noopener" style="color:var(--red)">길찾기</a>
+      <a class="btn sm grab" href="#" data-app="grab" data-text="${esc(s.vn)}">그랩</a>
+      ${s.noYt ? "" : `<a class="btn sm yt-b" href="${ytSearch(c.name + " " + s.name)}" target="_blank" rel="noopener">▶ 유튜브</a>`}
+    </div>
+  </div>`;
+}
+
+function viewRoute(c){
+  return `
+  <div class="sec-title"><div><h2>${esc(c.name)} 동선 순서 & 주소</h2><p>택시카드를 기사님께 보여주거나 "그랩"을 누르면 목적지가 복사돼요</p></div></div>
+  <section class="card">
+    <span class="label">추천 방문 순서</span>
+    <ol class="flow" style="margin-top:10px">
+      ${c.routeFlow.map((s, i) => `<li><span class="n">${i + 1}</span><span class="s"><span>${esc(s)}</span><button class="btn sm" data-act="copy" data-text="${esc(s)}">복사</button></span></li>`).join("")}
+    </ol>
+  </section>
+  <section class="card">
+    <span class="label">대표 명소 베트남어 이름 · 구글 평점</span>
+    ${spotBlock(c, { name:"숙소: " + c.hotel, vn:c.hotelVn, tag:"숙소", noYt:1 })}
+    ${c.spots.map(s => spotBlock(c, s)).join("")}
+    <p class="note" style="margin-top:6px">★는 구글 평점 대략값이에요(2025년 기준, 바뀔 수 있음). "지도·평점"으로 최신 평점과 후기를 확인하세요.</p>
+  </section>
+  ${eatsSection(c, "맛집 주소")}`;
+}
+
+function eatBlock(c, e){
+  return `
+  <div class="spot">
+    <div class="spot-h">
+      <div style="min-width:0"><h4>${esc(e.name)}${rateChip(e)}${ytChip(e)}</h4></div>
+      <button class="btn sm red" data-act="show" data-kind="place" data-text="${esc(e.vn)}" data-label="${esc(e.addr)}" data-sub="${esc(e.name)}">🚕 택시카드</button>
+    </div>
+    <p class="cn">${esc(e.vn)}</p>
+    <p class="d">📍 ${esc(e.addr)}</p>
+    <p class="d">🍽 ${esc(e.menu)}</p>
+    ${e.tip ? `<p class="d">💡 ${esc(e.tip)}</p>` : ""}
+    <div class="row">
+      <a class="btn sm jade" href="${gmapSearch(e.vn, c.local)}" target="_blank" rel="noopener">지도·평점</a>
+      <a class="btn sm" href="${gmapDir(e.vn, c.local)}" target="_blank" rel="noopener" style="color:var(--red)">길찾기</a>
+      <a class="btn sm grab" href="#" data-app="grab" data-text="${esc(e.addr)}">그랩</a>
+      <a class="btn sm yt-b" href="${ytSearch(c.name + " " + e.name)}" target="_blank" rel="noopener">▶ 유튜브</a>
+    </div>
+  </div>`;
+}
+function eatsSection(c, title, src){
+  const list = (src || EATS)[c.id] || [];
+  if (!list.length) return "";
+  return `
+  <section class="card">
+    <span class="label">${title}</span>
+    ${list.map(e => eatBlock(c, e)).join("")}
+    <p class="note" style="margin-top:6px">가게는 이전·휴업이 잦아요. 출발 전에 "지도·평점"으로 영업 여부와 최신 평점을 확인하세요.</p>
+  </section>`;
+}
+
+function viewFood(c){
+  return `
+  <div class="sec-title"><div><h2>${esc(c.name)} 맛집</h2><p>구글 평점이 높고 유튜브에 많이 나온 곳 위주예요</p></div></div>
+  ${eatsSection(c, "맛집 · 시장 먹거리")}
+  <div class="sec-title"><div><h2>${esc(c.name)} 카페</h2><p>코코넛 커피·뷰 카페 위주</p></div></div>
+  ${eatsSection(c, "카페 · 뷰 카페", CAFES)}
+  <div class="sec-title"><div><h2>${esc(c.name)} 대표 메뉴</h2><p>"주문카드"를 점원에게 보여주면 바로 통해요</p></div></div>
+  ${c.foods.map(f => `
+  <section class="card food">
+    <h4>${esc(f.name)}</h4>
+    <p class="cn">${esc(f.vn)}</p>
+    <p class="py">[${esc(f.pron)}]</p>
+    <p class="d">${esc(f.desc)}</p>
+    <div class="row">
+      <button class="btn sm red" data-act="show" data-kind="food" data-text="${esc(f.vn)}" data-label="${esc(f.name)}" data-sub="${esc(f.pron)}">🍽 주문카드</button>
+      <button class="btn sm" data-act="say" data-text="${esc(f.vn)}">🔊 발음</button>
+      <a class="btn sm jade" href="${gmapSearch(f.vn, c.local)}" target="_blank" rel="noopener">근처 식당 찾기</a>
+      <a class="btn sm yt-b" href="${ytSearch(c.name + " " + f.name + " 맛집")}" target="_blank" rel="noopener">▶ 유튜브</a>
+    </div>
+  </section>`).join("")}
+  <section class="card note"><span>💡</span><p><b>주문 팁:</b> 고수가 싫으면 주문할 때 <b>"콩 쪼 자우 무이"</b>. 물수건·땅콩 같은 기본 안주는 쓰면 돈이 붙어요. 팁은 의무가 아니지만 마사지는 보통 5만~10만동을 줘요. 메뉴판은 <b>파파고</b> 카메라로 비춰 보세요.</p></section>`;
+}
+
+function pgroup(cat){
+  if (cat.startsWith("결제")) return "결제";
+  if (cat.startsWith("식당")) return "식당";
+  if (cat.startsWith("택시")) return "택시";
+  if (/쇼핑|관광/.test(cat)) return "쇼핑·관광";
+  return "생활";
+}
+function viewPhrases(){
+  const cats = ["전체", "결제", "식당", "택시", "쇼핑·관광", "생활"];
+  const list = ESSENTIAL_PHRASES.map((p, i) => ({ ...p, i })).filter(p => S.pcat === "전체" || pgroup(p.category) === S.pcat);
+  return `
+  <div class="sec-title"><div><h2>현지 실전 생존 회화</h2><p>🔊 원어민 발음 · "크게" 누르면 화면 가득 · <button class="link" data-act="sayhelp" style="padding:0;font-size:inherit">소리가 안 나요?</button></p></div><span class="count">${ESSENTIAL_PHRASES.length}문장</span></div>
+  <div class="filters">${cats.map(k => `<button class="fchip ${S.pcat === k ? "on" : ""}" data-act="pcat" data-text="${k}">${k}</button>`).join("")}</div>
+  ${list.map(p => `
+  <section class="card ph">
+    <div class="ph-top"><span>${p.icon} ${esc(p.category)}</span><span class="mono">#${p.i + 1}</span></div>
+    <p class="kr">${esc(p.kr)}</p>
+    <div class="cnbox">
+      <p class="cn">${esc(p.vn)}</p>
+      <p class="pr">${esc(p.pron)}</p>
+      <p class="py">영어로: ${esc(p.en)}</p>
+    </div>
+    <div class="row">
+      <button class="btn sm red" data-act="say" data-text="${esc(p.vn)}">🔊 말하기</button>
+      <button class="btn sm" data-act="show" data-kind="phrase" data-text="${esc(p.vn)}" data-label="${esc(p.kr)}" data-sub="${esc(p.pron)}">크게 보기</button>
+      <button class="btn sm" data-act="copy" data-text="${esc(p.vn)}">복사</button>
+    </div>
+    <p class="tip">💡 ${esc(p.tip)}</p>
+  </section>`).join("")}
+  <p class="note" style="padding:0 4px">베트남어는 성조가 있어 한글 발음만으로는 잘 안 통할 수 있어요. 🔊 말하기나 크게 보기 화면을 보여주는 게 가장 확실해요.</p>`;
+}
+
+function render(){
+  renderChrome();
+  const c = city();
+  const ft = flightTimes();
+  const plan = buildSchedule(c, S.days, ft.arr, ft.dep);
+  const v = { home:viewHome, schedule:viewSchedule, route:viewRoute, food:viewFood, phrases:viewPhrases }[S.tab] || viewHome;
+  document.body.classList.toggle("is-home", S.tab === "home");
+  $("view").innerHTML = `<div class="view">${S.tab === "home" ? "" : bannerHtml(c)}${v(c, plan)}</div>`;
+  const box = $("cityCards"), on = box && box.querySelector(".ccard.on");
+  if (box && on && !cityGrid) box.scrollLeft = Math.max(0, on.offsetLeft - box.offsetLeft - 16);
+  document.querySelectorAll("#view [data-app]").forEach(a => a.setAttribute("href", appHref(a.dataset.app)));
+}
+
+/* =====================================================================
+   시트 (비행기 설정 · 주소 · 준비물 · 팁 · 앱 안내)
+   ===================================================================== */
+let tmpDays = S.days;
+function openSheet(title, html){
+  $("sheetTitle").textContent = title;
+  $("sheetBody").innerHTML = html;
+  $("sheet").hidden = false;
+  $("sheetBody").scrollTop = 0;
+  $("sheetBody").querySelectorAll("[data-app]").forEach(a => a.setAttribute("href", appHref(a.dataset.app)));
+}
+function closeSheet(){ $("sheet").hidden = true; }
+function dayLabel(d, dep){ return `${d-1}박 ${d + (dep >= 1440 ? 1 : 0)}일`; }
+function openFlight(){
+  const c = city(), ft = flightTimes();
+  tmpDays = S.days;
+  openSheet("비행기 시간 맞춤 일정", `
+    <div class="field"><b>현지에서 보내는 날 수 <small>(도착일·귀국일 포함)</small></b>
+      <div class="seg" id="segDays">${[3,4,5,6,7].map(d => `<button data-act="days" data-text="${d}" class="${d === tmpDays ? "on" : ""}">현지 ${d}일</button>`).join("")}</div>
+      <small>밤 비행기로 가서 새벽에 돌아오면 현지 4일 = <b>3박 5일</b>이에요.</small>
+    </div>
+    <div class="field"><b>출발 날짜 <small>(선택 · D-day와 "오늘 일정" 표시용)</small></b>
+      <input type="date" id="fStart" value="${esc(S.start)}">
+    </div>
+    <div class="box">
+      <div class="field"><b>🛬 1일차 ${esc(c.name)} 현지 도착 시각</b>
+        <input type="time" id="fArr" value="${hm(ft.arr)}">
+        <small>착륙 후 입국 심사·이동·체크인(약 1시간 50분)을 자동으로 반영해요.</small>
+      </div>
+      <div class="field"><b>한국 출발 시각만 안다면?</b>
+        <div class="inline"><input type="time" id="fKor" value="19:00"><button class="btn sm gold" data-act="kor">도착 시각 계산</button></div>
+        <small>인천→${esc(c.name)} 약 ${Math.floor(c.fly/60)}시간 ${c.fly%60 ? (c.fly%60)+"분" : ""} · 베트남은 한국보다 2시간 늦어요 (대략 값)</small>
+      </div>
+    </div>
+    <div class="box">
+      <div class="field"><b>🛫 마지막 날 귀국편 이륙 시각 (현지)</b>
+        <input type="time" id="fDep" value="${hm(ft.dep)}">
+        <label class="inline" style="font-size:12px"><input type="checkbox" id="fNight" style="flex:none;width:18px;height:18px" ${ft.dep >= 1440 ? "checked" : ""}> 자정 넘어 출발하는 밤 비행기 (예: 00:40)</label>
+        <small>이륙 2시간 30분 전 공항 도착, 그 1시간 전 호텔 출발로 마지막 날을 짜요.</small>
+      </div>
+    </div>
+    <button class="btn red" style="padding:13px;font-size:14px" data-act="applyFlight">내 비행기 시간으로 일정 만들기</button>
+    ${S.custom ? `<button class="btn" data-act="resetFlight">도시 기본 시간으로 되돌리기</button>` : ""}
+  `);
+}
+function applyFlight(){
+  const a = toMin($("fArr").value); let d = toMin($("fDep").value);
+  if (a === null || d === null) { toast("도착·이륙 시각을 모두 입력해 주세요"); return; }
+  if ($("fNight").checked) d += 1440;
+  S.arr = a; S.dep = d; S.custom = true; S.days = tmpDays; S.start = $("fStart").value || "";
+  save(); closeSheet(); S.tab = "schedule"; render(); window.scrollTo(0, 0);
+  toast(`${nightsLabel(S.days)} 맞춤 일정을 만들었어요`);
+}
+
+function openAddr(){
+  const c = city();
+  openSheet(`${c.name} 주소 모음`, `
+    <p class="note">🚕 택시카드는 기사님께 보여주는 큰 글씨 화면이에요. "그랩"을 누르면 목적지가 복사되고 그랩이 열려요.</p>
+    <div>${spotBlock(c, { name:"숙소: " + c.hotel, vn:c.hotelVn, tag:"숙소", noYt:1 })}${c.spots.map(s => spotBlock(c, Object.assign({}, s, { desc:"" }))).join("")}</div>
+    ${eatsSection(c, "맛집 주소")}`);
+}
+
+const PREP = [
+  { id:"passport", t:"여권 (남은 기간 6개월 이상)", s:"사진 페이지를 휴대폰에도 저장해 두세요." },
+  { id:"entry", t:"입국 규정 확인 · 사전 입국 정보 등록(해당 공항)", s:"홈 화면 '입국 안내'에 정리해 두었어요. 무비자 45일." },
+  { id:"kids", t:"아이 동반 시 영문 가족관계증명서", s:"만 14세 미만. 정부24에서 무료로 뽑을 수 있어요." },
+  { id:"grab", t:"그랩 설치 + 카드 등록", s:"한국에서 미리 가입·카드 등록하면 현지에서 바로 불러요." },
+  { id:"cash", t:"현금: 달러 또는 동 준비", s:"한국에서 달러로 바꿔 가서 현지 금은방·환전소에서 동으로 바꾸면 유리해요. 트래블카드 ATM 출금도 편해요." },
+  { id:"card", t:"해외 결제 카드 (트래블카드 등)", s:"마트·큰 식당·그랩은 카드가 돼요." },
+  { id:"data", t:"eSIM · 유심 · 로밍 중 하나", s:"그랩과 구글지도를 쓰려면 데이터가 꼭 필요해요." },
+  { id:"papago", t:"파파고 설치 + 베트남어 오프라인 번역 받기", s:"메뉴판을 카메라로 비추면 바로 한국어로 바뀌어요." },
+  { id:"plug", t:"멀티 어댑터 (220V)", s:"한국 플러그가 대부분 그대로 맞지만, 납작한 구멍만 있는 곳이 있어 하나 챙기면 안심." },
+  { id:"sun", t:"선크림 · 모기기피제 · 모자", s:"한낮 햇볕이 강해요. 저녁엔 모기가 많아요." },
+  { id:"medicine", t:"상비약 (지사제·소화제·해열제·밴드)", s:"물과 얼음이 바뀌어 배탈이 잦아요." },
+  { id:"insurance", t:"여행자 보험", s:"오토바이·물놀이 사고 대비. 출발 전에 가입해 두세요." },
+  { id:"jacket", t:"얇은 겉옷 (달랏·하노이 겨울·에어컨 대비)", s:"달랏은 1년 내내 아침저녁 쌀쌀하고, 하노이 12~2월은 10도 안팎이에요." }
+];
+function prepHtml(){
+  const done = PREP.filter(p => S.checks[p.id]).length;
+  return `
+    <div class="field"><b>${done} / ${PREP.length} 완료</b><div class="bar"><i style="width:${Math.round(done / PREP.length * 100)}%"></i></div></div>
+    <div>${PREP.map(p => `
+      <label class="check ${S.checks[p.id] ? "done" : ""}">
+        <input type="checkbox" id="chk-${p.id}" data-check="${p.id}" ${S.checks[p.id] ? "checked" : ""}>
+        <span><b>${esc(p.t)}</b><small>${esc(p.s)}</small></span>
+      </label>`).join("")}</div>
+    <p class="note">체크한 내용은 이 휴대폰에만 저장돼요.</p>`;
+}
+function openPrep(){ openSheet("여행 준비물 체크리스트", prepHtml()); }
+
+function openTips(){
+  const c = city();
+  openSheet(`${c.name} 문화 & 여행 팁`, `
+    <div class="box"><b>🛵 ${esc(c.name)} 교통</b><p class="note">${esc(c.transit)}</p></div>
+    <ol class="steps">
+      <li><b>돈 계산</b> — 0이 많아 헷갈려요. <b>0 세 개를 빼고 55를 곱하면</b> 대략 원화예요 (100,000동 ≈ 5,500원). 10,000동과 100,000동 지폐 색이 비슷하니 주의!</li>
+      <li><b>길 건너기</b> — 오토바이가 멈추지 않아요. 뛰지 말고 <b>일정한 속도로 천천히</b> 걸으면 오토바이가 피해 가요. 아이 손은 꼭 잡기.</li>
+      <li><b>이동</b> — 그랩이 가장 안전하고 편해요. 일반 택시는 큰 회사(비나썬·마이린) 차만, 공항 호객 택시는 피하세요. 관광객은 오토바이 운전 금지(한국 면허 인정 안 됨·보험 안 됨).</li>
+      <li><b>소지품</b> — 오토바이 날치기가 있어요. 휴대폰은 차도 반대쪽 손에, 가방은 앞으로 메세요.</li>
+      <li><b>물·음식</b> — 수돗물 대신 생수. 길거리 음식은 사람이 많은 집이 안전해요.</li>
+      <li><b>팁</b> — 의무는 아니지만 마사지·스파는 보통 5만~10만동, 투어 가이드는 따로 챙기는 편이에요.</li>
+      <li><b>밤 비행기 날</b> — 체크아웃 후 짐은 프런트에 맡기고, 마지막 일정으로 <b>마사지(샤워 가능)</b>를 넣으면 개운하게 귀국해요.</li>
+      <li><b>날씨</b> — 중부(다낭·나트랑)는 9~12월 우기·태풍, 남부(호치민·푸꾸옥)는 5~10월 스콜, 하노이 겨울(12~2월)은 쌀쌀해요.</li>
+      <li><b>사원·궁</b> — 어깨와 무릎을 가리는 옷을 입어요. 호치민 묘소는 반바지·민소매 입장 불가.</li>
+    </ol>`);
+}
+
+function storeLinks(key){
+  const a = APPS[key];
+  return `<div class="row"><a class="btn sm" href="${a.play}" target="_blank" rel="noopener">Play 스토어</a><a class="btn sm" href="${a.ios}" target="_blank" rel="noopener">App Store</a></div>`;
+}
+function openAppHelp(key, reason){
+  const head = reason === "desktop"
+    ? `<p class="note">📱 이 버튼은 <b>휴대폰</b>에서 눌러야 앱이 열려요. 휴대폰 브라우저로 이 페이지를 열어 주세요.</p>`
+    : reason === "fail" ? `<p class="note">앱이 열리지 않았다면 아래를 확인해 주세요.</p>` : `<p class="note">버튼을 누르면 휴대폰에 설치된 앱이 바로 열려요.</p>`;
+  const list = key ? [key] : ["grab", "papago"];
+  openSheet(reason === "fail" ? `${APPS[key].short} 앱이 안 열리나요?` : "베트남 필수 앱 안내", `
+    ${head}
+    <ol class="steps">
+      <li><b>앱 설치 확인</b> — 설치되어 있지 않으면 스토어에서 받아 주세요.</li>
+      <li><b>미리보기 화면에서는 막혀요</b> — 카카오톡 같은 앱 안에서 열었다면 크롬·사파리·삼성인터넷에서 직접 열거나 홈 화면에 추가해 쓰세요.</li>
+      <li><b>그랩</b> — 목적지가 복사돼 있어요. 그랩의 '어디로 갈까요?' 칸을 길게 눌러 붙여넣으세요.</li>
+    </ol>
+    ${list.map(k => `<div class="box"><b>${esc(APPS[k].name)}</b><small class="note">${esc(APPS[k].what)}</small>${storeLinks(k)}</div>`).join("")}
+    <div class="row"><a class="btn jade" href="${GMAPS}" target="_blank" rel="noopener">구글지도 열기</a></div>`);
+}
+
+/* =====================================================================
+   큰 화면 카드 (택시카드 · 주문카드 · 회화)
+   ===================================================================== */
+function openShow(kind, text, label, sub){
+  const c = city();
+  let lead = "", sayText = text, acts = "";
+  if (kind === "place") {
+    lead = "Cho tôi đến đây";
+    sayText = "Cho tôi đến " + text;
+    acts = `<a class="btn jade" href="${gmapDir(text, c.local)}" target="_blank" rel="noopener">🗺 구글지도 길찾기</a><a class="btn grab" href="${appHref("grab")}" data-app="grab" data-text="${esc(text)}">🚗 그랩 부르기</a>`;
+  } else if (kind === "food") {
+    lead = "Cho tôi món này";
+    sayText = "Cho tôi " + text;
+    acts = `<a class="btn jade full" href="${gmapSearch(text, c.local)}" target="_blank" rel="noopener">🗺 근처 가게 찾기</a>`;
+  }
+  $("show").innerHTML = `
+    <div class="show-top"><span>${kind === "place" ? "기사님께 보여주세요" : kind === "food" ? "점원에게 보여주세요" : "상대방에게 보여주세요"}</span><button class="x" data-act="closeShow" aria-label="닫기">✕</button></div>
+    <div class="show-mid">
+      ${lead ? `<p class="show-lead">${lead}</p>` : ""}
+      <p class="show-cn" style="word-break:keep-all">${esc(text)}</p>
+      <p class="show-sub">${esc(label)}${sub ? `<br>${esc(sub)}` : ""}</p>
+    </div>
+    <div class="show-act">
+      <button class="btn red" data-act="say" data-text="${esc(sayText)}">🔊 읽어주기</button>
+      <button class="btn" data-act="copy" data-text="${esc(text)}">복사</button>
+      ${acts}
+    </div>`;
+  $("show").hidden = false;
+}
+
+/* =====================================================================
+   음성 · 복사 · 토스트
+   ===================================================================== */
+function gtUrl(text){ return `https://translate.google.com/?sl=vi&tl=ko&text=${encodeURIComponent(text)}&op=translate`; }
+function openSayHelp(text, reason){
+  $("show").hidden = true;
+  openSheet("발음 듣기", `
+    <p class="note">${reason === "none" ? "지금 열린 화면(카카오톡 등 앱 안 브라우저)에서는 음성 기능을 쓸 수 없어요." : "베트남어 음성이 나오지 않았어요. 휴대폰에 베트남어 음성이 설치되지 않았을 수 있어요."}</p>
+    <div class="box">
+      <p class="cn" style="font-size:20px;font-weight:800">${esc(text)}</p>
+      <a class="btn red" href="${gtUrl(text)}" target="_blank" rel="noopener">구글 번역에서 듣기 (🔊 버튼 누르기)</a>
+    </div>
+    <ol class="steps">
+      <li><b>크롬·삼성인터넷에서 열기</b> — 카카오톡 안이 아니라 브라우저나 홈 화면 아이콘으로 열면 대부분 바로 돼요.</li>
+      <li><b>베트남어 음성 설치 (갤럭시)</b> — 설정 검색창에 "TTS" → 텍스트 음성 변환 → 기본 엔진 옆 ⚙ → 음성 데이터 설치 → <b>베트남어</b> 받기</li>
+      <li><b>아이폰</b> — 설정 → 손쉬운 사용 → 읽기 및 말하기 → 음성 → <b>베트남어</b>(Linh) 받기</li>
+      <li><b>무음 모드 확인</b> — 미디어 볼륨이 켜져 있는지 확인해 주세요.</li>
+    </ol>`);
+}
+function pickViVoice(voices){
+  const vi = voices.filter(v => /^vi/i.test(v.lang || ""));
+  if (!vi.length) return null;
+  const score = v => (/linh|female|nữ|an\b|hoaimy|vi-vn-x-gft|vi-vn-x-vic/i.test(v.name + " " + (v.voiceURI || "")) ? 5 : 0)
+                   + (/enhanced|premium|neural|natural|online|network|google/i.test(v.name + " " + (v.voiceURI || "")) ? 3 : 0)
+                   + (v.localService ? 1 : 0);
+  return vi.slice().sort((a, b) => score(b) - score(a))[0];
+}
+function say(text){
+  if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") { openSayHelp(text, "none"); return; }
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "vi-VN"; u.rate = 0.9; u.pitch = 1.1;
+  const v = pickViVoice(speechSynthesis.getVoices());
+  if (v) u.voice = v;
+  u.onerror = e => { if (!/interrupted|canceled/.test(e && e.error || "")) toast("🔇 소리가 안 나면 회화 탭의 '소리가 안 나요?'를 눌러 주세요"); };
+  const go = () => { speechSynthesis.resume(); speechSynthesis.speak(u); };
+  if (speechSynthesis.speaking || speechSynthesis.pending) { speechSynthesis.cancel(); setTimeout(go, 80); } else go();
+  toast("🔊 " + text);
+}
+if ("speechSynthesis" in window) { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices(); }
+
+function copy(text, quietMsg){
+  const done = () => toast(quietMsg || `복사했어요: ${text}`);
+  const fallback = () => {
+    const t = document.createElement("textarea");
+    t.value = text; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select();
+    try { document.execCommand("copy"); done(); } catch(e) { toast("복사가 막혀 있어요. 글자를 길게 눌러 복사해 주세요"); }
+    t.remove();
+  };
+  try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback(); }
+  catch(e) { fallback(); }
+}
+let toastTimer;
+function toast(msg){
+  const t = $("toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("on"), 2200);
+}
+
+/* =====================================================================
+   앱 호출 처리
+   ===================================================================== */
+let appTimer;
+function handleApp(e, a){
+  const key = a.dataset.app;
+  if (a.dataset.text) copy(a.dataset.text, `목적지 복사됨 · ${APPS[key].short}에 붙여넣으세요`);
+  if (!IS_ANDROID && !IS_IOS) { e.preventDefault(); openAppHelp(key, "desktop"); return; }
+  a.setAttribute("href", appHref(key));
+  clearTimeout(appTimer);
+  appTimer = setTimeout(() => { if (!document.hidden) openAppHelp(key, "fail"); }, 2500);
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden) clearTimeout(appTimer); });
+window.addEventListener("pagehide", () => clearTimeout(appTimer));
+window.addEventListener("blur", () => clearTimeout(appTimer));
+
+/* =====================================================================
+   이벤트
+   ===================================================================== */
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-app]");
+  if (a) { handleApp(e, a); return; }
+  const b = e.target.closest("[data-act],[data-tab],[data-city]");
+  if (!b) return;
+  if (b.dataset.tab) { closeSheet(); $("show").hidden = true; S.tab = b.dataset.tab; render(); window.scrollTo(0, 0); return; }
+  if (b.dataset.city) { if (S.city !== b.dataset.city) S.custom = false; S.city = b.dataset.city; save(); render(); window.scrollTo({ top:0, behavior:"smooth" }); return; }
+  const t = b.dataset.text || "";
+  switch (b.dataset.act) {
+    case "copy": copy(t); break;
+    case "say": say(t); break;
+    case "flight": openFlight(); break;
+    case "addr": openAddr(); break;
+    case "apps": openApps(); break;
+    case "entry": openEntry(); break;
+    case "sayhelp": openSayHelp("Xin chào", "fail"); break;
+    case "prep": openPrep(); break;
+    case "tips": openTips(); break;
+    case "apphelp": openAppHelp(null, "info"); break;
+    case "close": closeSheet(); break;
+    case "closeShow": $("show").hidden = true; break;
+    case "show": openShow(b.dataset.kind, t, b.dataset.label || "", b.dataset.sub || ""); break;
+    case "applyFlight": applyFlight(); break;
+    case "fxReload": fxReload(); break;
+    case "resetFlight": S.custom = false; save(); closeSheet(); render(); toast("도시 기본 시간으로 되돌렸어요"); break;
+    case "days":
+      tmpDays = +t;
+      document.querySelectorAll("#segDays button").forEach(x => x.classList.toggle("on", +x.dataset.text === tmpDays));
+      break;
+    case "kor": {
+      const k = toMin($("fKor").value);
+      if (k === null) { toast("한국 출발 시각을 입력해 주세요"); break; }
+      const local = (k + city().fly - 120 + 1440) % 1440;
+      $("fArr").value = hm(local);
+      toast(`현지 도착 약 ${hm(local)}로 넣었어요 (시차 -2시간 반영)`);
+      break;
+    }
+    case "pcat": S.pcat = t; save(); render(); break;
+    case "ccPrev": case "ccNext": {
+      const box = $("cityCards");
+      if (box) box.scrollBy({ left:(b.dataset.act === "ccNext" ? 1 : -1) * box.clientWidth * 0.8, behavior:"smooth" });
+      break;
+    }
+    case "ccAll": { cityGrid = !cityGrid; const y = window.scrollY; render(); window.scrollTo(0, y); break; }
+  }
+});
+document.addEventListener("change", e => {
+  const id = e.target.dataset && e.target.dataset.check;
+  if (id) {
+    S.checks[id] = e.target.checked; save();
+    const y = $("sheetBody").scrollTop; $("sheetBody").innerHTML = prepHtml(); $("sheetBody").scrollTop = y;
+    if (S.tab === "home") render();
+  }
+});
+document.addEventListener("input", e => {
+  const id = e.target.id;
+  if (id !== "exC" && id !== "exK" && id !== "exR") return;
+  if (id === "exR") { const v = num(e.target.value); if (v > 0) S.manual = v; save(); }
+  const rate = fxRate();
+  if (id === "exC" || id === "exR") $("exK").value = vndToKrw(num($("exC").value)).toLocaleString("ko-KR");
+  else $("exC").value = Math.round(num($("exK").value) / rate * 1000 / 1000) * 1000 ? (Math.round(num($("exK").value) / rate * 1000 / 1000) * 1000).toLocaleString("ko-KR") : "0";
+  const m = $("fxMeta"); if (m) m.innerHTML = fxMetaHtml();
+  const q = $("fxQuick"); if (q) q.innerHTML = fxQuickHtml();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") { closeSheet(); $("show").hidden = true; }
+  if (e.target.id === "cityCards" && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
+    e.preventDefault(); e.target.scrollBy({ left:(e.key === "ArrowRight" ? 1 : -1) * 128, behavior:"smooth" });
+  }
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches(".banner[data-tab]")) { e.preventDefault(); e.target.click(); }
+});
+
+document.body.classList.toggle("embed", EMBED);
+document.body.classList.toggle("locked", LOCKED);
+if (AGENCY) document.title = `${AGENCY.name} · ${city().name} 여행 가이드`;
+if (fxCached()) fxFromCache(fxCached());
+render();
+fxLoad().then(() => fxRepaint());
+setInterval(() => { if (S.tab === "home" || S.tab === "schedule") { if ($("sheet").hidden && $("show").hidden && !document.activeElement.matches("input")) render(); } }, 60000);
+</script>
+
+</body>
+</html>
