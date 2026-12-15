@@ -375,6 +375,8 @@ body.embed .top{display:none}
 body.embed .app{padding-bottom:80px}
 body.locked .cities,body.locked .city-pick{display:none}
 @media (max-width:360px){.apps,.tiles{grid-template-columns:repeat(2,1fr)}.port b{font-size:26px}}
+body.agency [data-tab="schedule"],body.agency [data-act="flight"],body.agency [data-act="days"],body.agency .pass,body.agency .card.now,body.agency .card.hotel,body.agency .hero-top span:last-child,body.agency .sec-head:has(+ .pass){display:none!important}
+body.agency .tabs-in{grid-template-columns:repeat(4,1fr)}
 </style>
 
 <div class="app">
@@ -1403,6 +1405,7 @@ function viewPhrases(){
 }
 
 function render(){
+  if (AGENCY && S.tab === "schedule") S.tab = "home";
   renderChrome();
   const c = city();
   const ft = flightTimes();
@@ -1721,6 +1724,7 @@ document.addEventListener("keydown", e => {
   if ((e.key === "Enter" || e.key === " ") && e.target.matches(".banner[data-tab]")) { e.preventDefault(); e.target.click(); }
 });
 
+document.body.classList.toggle("agency", !!AGENCY);
 document.body.classList.toggle("embed", EMBED);
 document.body.classList.toggle("locked", LOCKED);
 if (AGENCY) document.title = `${AGENCY.name} · ${city().name} 여행 가이드`;
