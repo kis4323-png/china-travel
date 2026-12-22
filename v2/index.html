@@ -925,7 +925,7 @@ const EXTRA = {
    ===================================================================== */
 const PHOTOS = {
   chongqing:  { artist:"Renek78",       license:"CC0",          file:"September_2025_in_Chongqing_05.jpg" },
-  qingdao:    { artist:"xiquinhosilva", license:"CC BY 2.0",    file:"Qingdao_Harbour_51341-Qingdao_(49055637186).jpg" },
+  qingdao:    { artist:"제주소셜농부" }, // 직접 찍은 5·4광장 야경
   yantai:     { artist:"HaoLinFotos",   license:"CC BY-SA 4.0", file:"Yantai2017.jpg" },
   weihai:     { artist:"Nyx Ning",      license:"CC BY-SA 3.0", file:"Gate_of_happiness_山东_威海_-_panoramio.jpg" },
   shanghai:   { artist:"钉钉",           license:"CC BY-SA 4.0", file:"The_Bund_2.jpg" },
@@ -938,6 +938,7 @@ const PHOTOS = {
 function photoSrc(id){ return `photos/${id}.jpg`; }
 function photoCredit(id){
   const p = PHOTOS[id]; if (!p) return "";
+  if (!p.file) return `<span class="credit">Photo: ${esc(p.artist)}</span>`;
   return `<a class="credit" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(p.file)}" target="_blank" rel="noopener">Photo: ${esc(p.artist)} · ${esc(p.license)}</a>`;
 }
 function heroHtml(c){
