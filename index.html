@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#c8372d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+SC:wght@500;700;900&family=JetBrains+Mono:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+SC:wght@500;700;900&family=JetBrains+Mono:wght@500;700;800&display=swap">
 <style>
 /* Layout: one phone-width app column — lacquer-red seal header, boarding-pass flight card, floating DiDi/Alipay dock above a 5-tab bar */
 :root{
@@ -87,6 +87,9 @@ main{display:flex;flex-direction:column;gap:12px;padding-block:14px;padding-left
 .cover div{position:absolute;z-index:1;inset:auto 16px 14px}
 .cover h2{font-size:32px;line-height:1.2;color:#fff}.cover p{font-size:14px;color:#fff}
 body.agency .cover small{display:none}
+.cover.art{color:#1d1b1a;background:#fbf7ec}.cover.art::after{display:none}.cover.art img{object-position:50% 40%}
+.cover.art div{inset:16px auto auto 18px;max-width:46%}
+.cover.art h2{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-size:clamp(36px,10vw,60px);line-height:1.1;color:inherit}.cover.art p{color:inherit;word-break:keep-all;margin-top:4px}
 .cover small{position:absolute;z-index:1;right:10px;top:10px;font-size:11px;background:rgba(5,8,20,.55);border-radius:6px;padding:2px 7px}
 .pass{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
 .pass-main{padding:14px 16px 12px}
@@ -350,7 +353,7 @@ body.agency .tabs-in{grid-template-columns:repeat(4,1fr)}
         chineseName: "重庆 (Chóngqìng)",
         tag: "직할시",
         icon: "🌶️",
-        slogan: "화려한 사이버펑크 입체 산악 도시",
+        slogan: "사이버펑크 도시",
         subSlogan: "터치만 하면 중국어 주소 및 찐 현지 12문장 회화가 짠!",
         badge: "3박 4일 명소 · 맛집 · 야경 · 시장 완벽 세트",
         flightDep: "[출국] 1일차 15:00",
@@ -482,7 +485,7 @@ body.agency .tabs-in{grid-template-columns:repeat(4,1fr)}
         chineseName: "上海 (Shànghǎi)",
         tag: "직할시",
         icon: "🏙️",
-        slogan: "동서양의 미학이 융합된 화려한 글로벌 메가시티",
+        slogan: "밤이 더 빛나는 미래도시",
         subSlogan: "황푸강을 사이에 둔 황금빛 와이탄과 초고층 루자쭈이 빌딩숲!",
         badge: "3박 4일 와이탄 야경 · 디즈니 · 미식 코스",
         flightDep: "[출국] 1일차 09:00",
@@ -515,7 +518,7 @@ body.agency .tabs-in{grid-template-columns:repeat(4,1fr)}
         chineseName: "北京 (Běijīng)",
         tag: "직할시",
         icon: "🏛️",
-        slogan: "천년 제국의 위엄과 현대 예술이 공존하는 수도",
+        slogan: "만리장성을 걷는 도시",
         subSlogan: "자금성의 붉은 벽과 만리장성의 장엄함, 정통 카오야의 풍미!",
         badge: "3박 4일 고궁 · 장성 · 후퉁 골목 완벽 탐방",
         flightDep: "[출국] 1일차 08:30",
@@ -1393,7 +1396,11 @@ function openApps(){
 
 /* 직접 찍은 도시 표지 사진. photos/도시id.jpg 를 넣고 여기에 한 줄 추가하면 홈 맨 위에 나옵니다 */
 const COVERS = { qingdao: "칭다오 5·4광장 야경" };
+/* 펜화 대표 그림: photos/art/도시id-wide.jpg 를 넣고 여기에 도시를 추가 */
+const ART = { shanghai: "펜으로 그린 상하이 동방명주와 황푸강", beijing: "펜으로 그린 베이징 만리장성" };
 function coverHtml(c){
+  if (ART[c.id]) return `
+  <section class="cover art"><img src="photos/art/${c.id}-wide.jpg" alt="${esc(ART[c.id])}" onerror="this.parentNode.remove()"><div><h2>${esc(c.name)}</h2><p>${esc(c.slogan)}</p></div></section>`;
   if (!COVERS[c.id]) return "";
   return `
   <section class="cover"><img src="photos/${c.id}.jpg" alt="${esc(COVERS[c.id])}" onerror="this.parentNode.remove()"><div><h2>${esc(c.name)}</h2><p>${esc(c.slogan)}</p></div><small>사진 제주소셜농부</small></section>`;

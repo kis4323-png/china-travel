@@ -17,7 +17,7 @@
 <meta name="theme-color" content="#f5f0e8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+SC:wght@500;700;900&family=JetBrains+Mono:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+SC:wght@500;700;900&family=JetBrains+Mono:wght@500;700;800&display=swap">
 <style>
 /* Layout: photo-first travel journal — full-bleed city photo hero with serif title, photo city cards, soft ivory cards, floating DiDi/Alipay dock above a 5-tab bar */
 :root{
@@ -84,6 +84,20 @@ body.is-home .cities{display:none}
 .btn.glass{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .credit{position:absolute;z-index:1;right:10px;bottom:6px;font-size:9px;color:rgba(255,255,255,.7)}
 .credit:hover{color:#fff}
+/* 펜화 대표 그림 (ART 에 있는 도시) */
+.hero.art,.banner-ph.art{background:#fbf7ec;color:#1d1b1a}
+.hero.art::after,.banner-ph.art::after{display:none}
+.hero.art picture{position:absolute;inset:0}
+.hero.art img{object-position:50% 40%}
+.hero.art .hero-top span{background:rgba(29,27,26,.08);backdrop-filter:none;-webkit-backdrop-filter:none}
+.hero.art .hero-in{inset:0;padding-top:58px;gap:6px}
+.hero.art h2{font-family:"Black Han Sans",var(--f-display);font-weight:400;font-size:clamp(50px,14vw,72px);letter-spacing:0;text-shadow:none}
+.hero.art p.slogan{max-width:11em;font-size:16px;word-break:keep-all;opacity:1}
+.hero.art .hero-cta{margin-top:auto}
+.hero.art .btn.glass{background:#1d1b1a;color:#fff;border-color:#1d1b1a}
+.banner-ph.art img{left:auto;right:0;width:auto;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%)}
+.banner-ph.art h2{font-family:"Black Han Sans",var(--f-display);font-weight:400}
+.banner-ph.art p{opacity:1}
 
 /* Photo city cards */
 .citycards{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:6px 16px 6px;scroll-snap-type:x mandatory;scroll-padding:0 16px}
@@ -392,7 +406,7 @@ main{display:flex;flex-direction:column;gap:12px;padding-block:14px;padding-left
         chineseName: "重庆 (Chóngqìng)",
         tag: "직할시",
         icon: "🌶️",
-        slogan: "화려한 사이버펑크 입체 산악 도시",
+        slogan: "사이버펑크 도시",
         subSlogan: "터치만 하면 중국어 주소 및 찐 현지 12문장 회화가 짠!",
         badge: "3박 4일 명소 · 맛집 · 야경 · 시장 완벽 세트",
         flightDep: "[출국] 1일차 15:00",
@@ -524,7 +538,7 @@ main{display:flex;flex-direction:column;gap:12px;padding-block:14px;padding-left
         chineseName: "上海 (Shànghǎi)",
         tag: "직할시",
         icon: "🏙️",
-        slogan: "동서양의 미학이 융합된 화려한 글로벌 메가시티",
+        slogan: "밤이 더 빛나는 미래도시",
         subSlogan: "황푸강을 사이에 둔 황금빛 와이탄과 초고층 루자쭈이 빌딩숲!",
         badge: "3박 4일 와이탄 야경 · 디즈니 · 미식 코스",
         flightDep: "[출국] 1일차 09:00",
@@ -557,7 +571,7 @@ main{display:flex;flex-direction:column;gap:12px;padding-block:14px;padding-left
         chineseName: "北京 (Běijīng)",
         tag: "직할시",
         icon: "🏛️",
-        slogan: "천년 제국의 위엄과 현대 예술이 공존하는 수도",
+        slogan: "만리장성을 걷는 도시",
         subSlogan: "자금성의 붉은 벽과 만리장성의 장엄함, 정통 카오야의 풍미!",
         badge: "3박 4일 고궁 · 장성 · 후퉁 골목 완벽 탐방",
         flightDep: "[출국] 1일차 08:30",
@@ -928,14 +942,19 @@ const PHOTOS = {
   qingdao:    { artist:"제주소셜농부" }, // 직접 찍은 5·4광장 야경
   yantai:     { artist:"HaoLinFotos",   license:"CC BY-SA 4.0", file:"Yantai2017.jpg" },
   weihai:     { artist:"Nyx Ning",      license:"CC BY-SA 3.0", file:"Gate_of_happiness_山东_威海_-_panoramio.jpg" },
-  shanghai:   { artist:"钉钉",           license:"CC BY-SA 4.0", file:"The_Bund_2.jpg" },
-  beijing:    { artist:"Pixelflake",    license:"CC BY-SA 3.0", file:"The_Forbidden_City_-_View_from_Coal_Hill.jpg" },
   chengdu:    { artist:"FISU",          license:"CC BY 3.0",    file:"雪山下的成都市天际线_Chengdu_skyline_with_snow_capped_mountains.jpg" },
   xian:       { artist:"xiquinhosilva", license:"CC BY 2.0",    file:"51714-Terracota-Army.jpg" },
   zhangjiajie:{ artist:"chensiyuan",    license:"CC BY-SA 4.0", file:"1_tianzishan_wulingyuan_zhangjiajie_2012.jpg" },
   huangshan:  { artist:"Chi King",      license:"CC BY 2.0",    file:"Huangshan_pic_4.jpg" }
 };
 function photoSrc(id){ return `photos/${id}.jpg`; }
+/* 펜화 대표 그림: china-travel/photos/art/도시id-hero·wide·card·strip.jpg 네 장을 넣고 여기에 도시를 추가 */
+const ART = { shanghai: "펜으로 그린 상하이 동방명주와 황푸강", beijing: "펜으로 그린 베이징 만리장성" };
+function artSrc(id, kind){ return `../photos/art/${id}-${kind}.jpg`; }
+function heroImg(c){
+  if (!ART[c.id]) return `<img src="${photoSrc(c.id)}" alt="${esc(c.name)} 풍경" onerror="this.remove()">`;
+  return `<picture><source media="(min-width:600px)" srcset="${artSrc(c.id, "wide")}"><img src="${artSrc(c.id, "hero")}" alt="${esc(ART[c.id])}" onerror="this.remove()"></picture>`;
+}
 function photoCredit(id){
   const p = PHOTOS[id]; if (!p) return "";
   if (!p.file) return `<span class="credit">Photo: ${esc(p.artist)}</span>`;
@@ -943,8 +962,8 @@ function photoCredit(id){
 }
 function heroHtml(c){
   return `
-  <section class="hero" aria-label="${esc(c.name)} 대표 사진">
-    <img src="${photoSrc(c.id)}" alt="${esc(c.name)} 풍경" onerror="this.remove()">
+  <section class="hero ${ART[c.id] ? "art" : ""}" aria-label="${esc(c.name)} 대표 사진">
+    ${heroImg(c)}
     <div class="hero-top"><span>CHINA TRIP</span><span>${esc(c.name)} · ${nightsLabel(S.days)}</span></div>
     <div class="hero-in">
       <span class="hcn">${esc(c.chineseName)}</span>
@@ -971,7 +990,7 @@ function cityCardsHtml(){
   <div class="citycards ${cityGrid ? "grid" : ""}" id="cityCards" tabindex="0" aria-label="도시 목록">
     ${CITIES_DATA.map(x => `
       <button class="ccard ${x.id === S.city ? "on" : ""}" data-city="${x.id}" aria-pressed="${x.id === S.city}">
-        <span class="ph"><img src="${photoSrc(x.id)}" alt="" loading="lazy" onerror="this.remove()"></span>
+        <span class="ph"><img src="${ART[x.id] ? artSrc(x.id, "card") : photoSrc(x.id)}" alt="" loading="lazy" onerror="this.remove()"></span>
         <b>${esc(x.name)}</b><small>${esc(x.tag)}</small>
       </button>`).join("")}
   </div>`;
@@ -980,8 +999,8 @@ function bannerHtml(c){
   const t = { schedule:["나의 일정", `${nightsLabel(S.days)} 맞춤 일정표`], route:["동선 & 주소", "택시카드로 쉽게 이동하기"],
               food:["미식 & 카페", "꼭 가볼 맛집과 카페"], phrases:["필수 회화", "말하기 버튼으로 바로 통하는 문장"] }[S.tab] || ["", ""];
   return `
-  <section class="banner-ph">
-    <img src="${photoSrc(c.id)}" alt="" onerror="this.remove()">
+  <section class="banner-ph ${ART[c.id] ? "art" : ""}">
+    <img src="${ART[c.id] ? artSrc(c.id, "strip") : photoSrc(c.id)}" alt="" onerror="this.remove()">
     <div><p>${esc(c.name)} · ${esc(c.chineseName)}</p><h2>${t[0]}</h2><p>${t[1]}</p></div>
     ${photoCredit(c.id)}
   </section>`;
