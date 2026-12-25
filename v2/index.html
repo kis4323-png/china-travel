@@ -474,7 +474,7 @@ main{display:flex;flex-direction:column;gap:12px;padding-block:14px;padding-left
         chineseName: "烟台 (Yāntái)",
         tag: "산둥성",
         icon: "🌊",
-        slogan: "바다 향기와 와인 향이 어우러진 해양 문화 도시",
+        slogan: "등대가 반기는 항구 도시",
         subSlogan: "고즈넉한 근대 조계지 거리와 신선한 황해 해산물의 향연!",
         badge: "3박 4일 해변힐링 · 장유와인 · 봉래각 역사",
         flightDep: "[출국] 1일차 11:00",
@@ -507,7 +507,7 @@ main{display:flex;flex-direction:column;gap:12px;padding-block:14px;padding-left
         chineseName: "威海 (Wēihǎi)",
         tag: "산둥성",
         icon: "🌊",
-        slogan: "가장 푸른 바다와 고즈넉한 한국풍 항구 도시",
+        slogan: "바다로 문을 연 도시",
         subSlogan: "끝없는 해안도로 드라이브와 행복문에서 빌어보는 행운!",
         badge: "3박 4일 해안절경 · 유공도 역사 · 힐링 휴양",
         flightDep: "[출국] 1일차 13:00",
@@ -940,8 +940,6 @@ const EXTRA = {
    도시 대표 사진 (위키미디어 공용 · 출처 표시)
    ===================================================================== */
 const PHOTOS = {
-  yantai:     { artist:"HaoLinFotos",   license:"CC BY-SA 4.0", file:"Yantai2017.jpg" },
-  weihai:     { artist:"Nyx Ning",      license:"CC BY-SA 3.0", file:"Gate_of_happiness_山东_威海_-_panoramio.jpg" },
   chengdu:    { artist:"FISU",          license:"CC BY 3.0",    file:"雪山下的成都市天际线_Chengdu_skyline_with_snow_capped_mountains.jpg" },
   xian:       { artist:"xiquinhosilva", license:"CC BY 2.0",    file:"51714-Terracota-Army.jpg" },
   zhangjiajie:{ artist:"chensiyuan",    license:"CC BY-SA 4.0", file:"1_tianzishan_wulingyuan_zhangjiajie_2012.jpg" },
@@ -949,7 +947,7 @@ const PHOTOS = {
 };
 function photoSrc(id){ return `photos/${id}.jpg`; }
 /* 펜화 대표 그림: china-travel/photos/art/도시id-hero·wide·card·strip.jpg 네 장을 넣고 여기에 도시를 추가 */
-const ART = { shanghai: "펜으로 그린 상하이 동방명주와 황푸강", beijing: "펜으로 그린 베이징 만리장성", qingdao: "펜으로 그린 칭다오 잔교와 바다", chongqing: "펜으로 그린 충칭 홍야동과 고층 빌딩" };
+const ART = { shanghai: "펜으로 그린 상하이 동방명주와 황푸강", beijing: "펜으로 그린 베이징 만리장성", qingdao: "펜으로 그린 칭다오 잔교와 바다", chongqing: "펜으로 그린 충칭 홍야동과 고층 빌딩", yantai: "펜으로 그린 옌타이산 등대와 바다", weihai: "펜으로 그린 웨이하이 행복문과 바다" };
 function artSrc(id, kind){ return `../photos/art/${id}-${kind}.jpg`; }
 function heroImg(c){
   if (!ART[c.id]) return `<img src="${photoSrc(c.id)}" alt="${esc(c.name)} 풍경" onerror="this.remove()">`;

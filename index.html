@@ -421,7 +421,7 @@ body.agency .tabs-in{grid-template-columns:repeat(4,1fr)}
         chineseName: "烟台 (Yāntái)",
         tag: "산둥성",
         icon: "🌊",
-        slogan: "바다 향기와 와인 향이 어우러진 해양 문화 도시",
+        slogan: "등대가 반기는 항구 도시",
         subSlogan: "고즈넉한 근대 조계지 거리와 신선한 황해 해산물의 향연!",
         badge: "3박 4일 해변힐링 · 장유와인 · 봉래각 역사",
         flightDep: "[출국] 1일차 11:00",
@@ -454,7 +454,7 @@ body.agency .tabs-in{grid-template-columns:repeat(4,1fr)}
         chineseName: "威海 (Wēihǎi)",
         tag: "산둥성",
         icon: "🌊",
-        slogan: "가장 푸른 바다와 고즈넉한 한국풍 항구 도시",
+        slogan: "바다로 문을 연 도시",
         subSlogan: "끝없는 해안도로 드라이브와 행복문에서 빌어보는 행운!",
         badge: "3박 4일 해안절경 · 유공도 역사 · 힐링 휴양",
         flightDep: "[출국] 1일차 13:00",
@@ -1404,7 +1404,7 @@ function myPhotoHtml(c){
   <figure class="card myphoto"><img src="photos/${c.id}.jpg" alt="${esc(c.name)} ${esc(p.place)}" loading="lazy" onerror="this.parentNode.remove()"><figcaption><b>${AGENCY ? "" : "제주소셜농부가 직접 찍은 "}${esc(p.title)}</b><span>${esc(p.place)}</span></figcaption></figure>`;
 }
 /* 펜화 대표 그림: photos/art/도시id-wide.jpg 를 넣고 여기에 도시를 추가 */
-const ART = { shanghai: "펜으로 그린 상하이 동방명주와 황푸강", beijing: "펜으로 그린 베이징 만리장성", qingdao: "펜으로 그린 칭다오 잔교와 바다", chongqing: "펜으로 그린 충칭 홍야동과 고층 빌딩" };
+const ART = { shanghai: "펜으로 그린 상하이 동방명주와 황푸강", beijing: "펜으로 그린 베이징 만리장성", qingdao: "펜으로 그린 칭다오 잔교와 바다", chongqing: "펜으로 그린 충칭 홍야동과 고층 빌딩", yantai: "펜으로 그린 옌타이산 등대와 바다", weihai: "펜으로 그린 웨이하이 행복문과 바다" };
 function coverHtml(c){
   if (ART[c.id]) return `
   <section class="cover art"><img src="photos/art/${c.id}-wide.jpg" alt="${esc(ART[c.id])}" onerror="this.parentNode.remove()"><div><h2>${esc(c.name)}</h2><p>${esc(c.slogan)}</p></div></section>`;
