@@ -84,6 +84,8 @@ body.is-home .cities{display:none}
 .btn.glass{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .credit{position:absolute;z-index:1;right:10px;bottom:6px;font-size:9px;color:rgba(255,255,255,.7)}
 .credit:hover{color:#fff}
+.card.myphoto{margin:0;padding:0;overflow:hidden}.myphoto img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:78% 50%}
+.myphoto figcaption{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;justify-content:space-between;padding:12px 16px 14px;font-size:14px}.myphoto figcaption span{font-size:12px;opacity:.7}
 /* 펜화 대표 그림 (ART 에 있는 도시) */
 .hero.art,.banner-ph.art{background:#fbf7ec;color:#1d1b1a}
 .hero.art::after,.banner-ph.art::after{display:none}
@@ -439,7 +441,7 @@ main{display:flex;flex-direction:column;gap:12px;padding-block:14px;padding-left
         chineseName: "青岛 (Qīngdǎo)",
         tag: "산둥성",
         icon: "🍺",
-        slogan: "붉은 지붕과 푸른 바다, 맥주의 성지",
+        slogan: "맥주와 바다의 도시",
         subSlogan: "원조 칭다오 생맥주 봉지 맥주와 신선한 조개 볶음의 환상 조합!",
         badge: "3박 4일 해변산책 · 맥주박물관 · 미식 투어",
         flightDep: "[출국] 1일차 10:30",
@@ -939,7 +941,6 @@ const EXTRA = {
    ===================================================================== */
 const PHOTOS = {
   chongqing:  { artist:"Renek78",       license:"CC0",          file:"September_2025_in_Chongqing_05.jpg" },
-  qingdao:    { artist:"제주소셜농부" }, // 직접 찍은 5·4광장 야경
   yantai:     { artist:"HaoLinFotos",   license:"CC BY-SA 4.0", file:"Yantai2017.jpg" },
   weihai:     { artist:"Nyx Ning",      license:"CC BY-SA 3.0", file:"Gate_of_happiness_山东_威海_-_panoramio.jpg" },
   chengdu:    { artist:"FISU",          license:"CC BY 3.0",    file:"雪山下的成都市天际线_Chengdu_skyline_with_snow_capped_mountains.jpg" },
@@ -949,7 +950,7 @@ const PHOTOS = {
 };
 function photoSrc(id){ return `photos/${id}.jpg`; }
 /* 펜화 대표 그림: china-travel/photos/art/도시id-hero·wide·card·strip.jpg 네 장을 넣고 여기에 도시를 추가 */
-const ART = { shanghai: "펜으로 그린 상하이 동방명주와 황푸강", beijing: "펜으로 그린 베이징 만리장성" };
+const ART = { shanghai: "펜으로 그린 상하이 동방명주와 황푸강", beijing: "펜으로 그린 베이징 만리장성", qingdao: "펜으로 그린 칭다오 잔교와 바다" };
 function artSrc(id, kind){ return `../photos/art/${id}-${kind}.jpg`; }
 function heroImg(c){
   if (!ART[c.id]) return `<img src="${photoSrc(c.id)}" alt="${esc(c.name)} 풍경" onerror="this.remove()">`;
@@ -976,6 +977,13 @@ function heroHtml(c){
     </div>
     ${photoCredit(c.id)}
   </section>`;
+}
+/* 직접 찍은 사진: photos/도시id.jpg 를 넣고 여기에 한 줄 추가하면 홈 안쪽(탑승권 아래)에 나옵니다 */
+const MY_PHOTOS = { qingdao: { place: "5·4광장", title: "칭다오의 밤" } };
+function myPhotoHtml(c){
+  const p = MY_PHOTOS[c.id]; if (!p) return "";
+  return `
+  <figure class="card myphoto"><img src="../photos/${c.id}.jpg" alt="${esc(c.name)} ${esc(p.place)}" loading="lazy" onerror="this.parentNode.remove()"><figcaption><b>제주소셜농부가 직접 찍은 ${esc(p.title)}</b><span>${esc(p.place)}</span></figcaption></figure>`;
 }
 let cityGrid = false;
 function cityCardsHtml(){
@@ -1510,6 +1518,7 @@ function viewHome(c, plan){
   </section>
 
   ${nowCard(c, plan)}
+  ${myPhotoHtml(c)}
 
   <section class="card" aria-label="중국 필수 앱">
     <div class="apps-head"><h3>중국 필수 앱 바로 열기</h3><button class="link" data-act="apphelp">안 열릴 때</button></div>

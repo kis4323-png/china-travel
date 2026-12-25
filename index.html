@@ -87,6 +87,8 @@ main{display:flex;flex-direction:column;gap:12px;padding-block:14px;padding-left
 .cover div{position:absolute;z-index:1;inset:auto 16px 14px}
 .cover h2{font-size:32px;line-height:1.2;color:#fff}.cover p{font-size:14px;color:#fff}
 body.agency .cover small{display:none}
+.card.myphoto{margin:0;padding:0;overflow:hidden}.myphoto img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:78% 50%}
+.myphoto figcaption{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;justify-content:space-between;padding:12px 16px 14px;font-size:14px}.myphoto figcaption span{font-size:12px;opacity:.7}
 .cover.art{color:#1d1b1a;background:#fbf7ec}.cover.art::after{display:none}.cover.art img{object-position:50% 40%}
 .cover.art div{inset:16px auto auto 18px;max-width:46%}
 .cover.art h2{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-size:clamp(36px,10vw,60px);line-height:1.1;color:inherit}.cover.art p{color:inherit;word-break:keep-all;margin-top:4px}
@@ -386,7 +388,7 @@ body.agency .tabs-in{grid-template-columns:repeat(4,1fr)}
         chineseName: "青岛 (Qīngdǎo)",
         tag: "산둥성",
         icon: "🍺",
-        slogan: "붉은 지붕과 푸른 바다, 맥주의 성지",
+        slogan: "맥주와 바다의 도시",
         subSlogan: "원조 칭다오 생맥주 봉지 맥주와 신선한 조개 볶음의 환상 조합!",
         badge: "3박 4일 해변산책 · 맥주박물관 · 미식 투어",
         flightDep: "[출국] 1일차 10:30",
@@ -1394,16 +1396,19 @@ function openApps(){
     <button class="link" data-act="apphelp">앱이 안 열릴 때</button>`);
 }
 
-/* 직접 찍은 도시 표지 사진. photos/도시id.jpg 를 넣고 여기에 한 줄 추가하면 홈 맨 위에 나옵니다 */
-const COVERS = { qingdao: "칭다오 5·4광장 야경" };
+/* 직접 찍은 사진: photos/도시id.jpg 를 넣고 여기에 한 줄 추가하면 홈 안쪽(탑승권 아래)에 나옵니다 */
+const MY_PHOTOS = { qingdao: { place: "5·4광장", title: "칭다오의 밤" } };
+function myPhotoHtml(c){
+  const p = MY_PHOTOS[c.id]; if (!p) return "";
+  return `
+  <figure class="card myphoto"><img src="photos/${c.id}.jpg" alt="${esc(c.name)} ${esc(p.place)}" loading="lazy" onerror="this.parentNode.remove()"><figcaption><b>${AGENCY ? "" : "제주소셜농부가 직접 찍은 "}${esc(p.title)}</b><span>${esc(p.place)}</span></figcaption></figure>`;
+}
 /* 펜화 대표 그림: photos/art/도시id-wide.jpg 를 넣고 여기에 도시를 추가 */
-const ART = { shanghai: "펜으로 그린 상하이 동방명주와 황푸강", beijing: "펜으로 그린 베이징 만리장성" };
+const ART = { shanghai: "펜으로 그린 상하이 동방명주와 황푸강", beijing: "펜으로 그린 베이징 만리장성", qingdao: "펜으로 그린 칭다오 잔교와 바다" };
 function coverHtml(c){
   if (ART[c.id]) return `
   <section class="cover art"><img src="photos/art/${c.id}-wide.jpg" alt="${esc(ART[c.id])}" onerror="this.parentNode.remove()"><div><h2>${esc(c.name)}</h2><p>${esc(c.slogan)}</p></div></section>`;
-  if (!COVERS[c.id]) return "";
-  return `
-  <section class="cover"><img src="photos/${c.id}.jpg" alt="${esc(COVERS[c.id])}" onerror="this.parentNode.remove()"><div><h2>${esc(c.name)}</h2><p>${esc(c.slogan)}</p></div><small>사진 제주소셜농부</small></section>`;
+  return "";
 }
 function viewHome(c, plan){
   const ft = flightTimes();
@@ -1437,6 +1442,7 @@ function viewHome(c, plan){
   </section>
 
   ${nowCard(c, plan)}
+  ${myPhotoHtml(c)}
 
   <section class="card" aria-label="중국 필수 앱">
     <div class="apps-head"><h3>중국 필수 앱 바로 열기</h3><button class="link" data-act="apphelp">안 열릴 때</button></div>
