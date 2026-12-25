@@ -606,7 +606,7 @@ main{display:flex;flex-direction:column;gap:12px;padding-block:14px;padding-left
         chineseName: "成都 (Chéngdū)",
         tag: "쓰촨성",
         icon: "🐼",
-        slogan: "귀여운 자이언트 판다와 여유로운 차 문화의 고향",
+        slogan: "판다가 쉬어 가는 도시",
         subSlogan: "쓰촨 마라의 깊은 풍미와 변검 공연, 슬로우 라이프의 천국!",
         badge: "3박 4일 판다기지 · 진리거리 · 마라 훠궈",
         flightDep: "[출국] 1일차 12:00",
@@ -639,7 +639,7 @@ main{display:flex;flex-direction:column;gap:12px;padding-block:14px;padding-left
         chineseName: "西安 (Xī'ān)",
         tag: "산시성",
         icon: "🏺",
-        slogan: "실크로드의 출발점이자 3천년 진한당 역사의 보고",
+        slogan: "병마용이 깨어나는 도시",
         subSlogan: "흙 속에서 깨어난 세계 8대 불가사의 병마용과 대당불야성의 환상!",
         badge: "3박 4일 병마용 · 성벽 자전거 · 대당불야성",
         flightDep: "[출국] 1일차 10:00",
@@ -672,7 +672,7 @@ main{display:flex;flex-direction:column;gap:12px;padding-block:14px;padding-left
         chineseName: "张家界 (Zhāngjiājiè)",
         tag: "후난성",
         icon: "⛰️",
-        slogan: "영화 아바타의 모티브가 된 기암괴석 무릉도원",
+        slogan: "구름 위를 걷는 도시",
         subSlogan: "구름 위를 걷는 천문산 귀곡잔도와 백룡 엘리베이터의 스릴!",
         badge: "3박 4일 천문산 · 원가계 · 금편계곡 트레킹",
         flightDep: "[출국] 1일차 11:30",
@@ -705,7 +705,7 @@ main{display:flex;flex-direction:column;gap:12px;padding-block:14px;padding-left
         chineseName: "黄山 (Huángshān)",
         tag: "안후이성",
         icon: "🌲",
-        slogan: "오악을 보고 오면 산을 안 보고, 황산을 보면 오악도 안 본다",
+        slogan: "소나무가 손짓하는 산",
         subSlogan: "운해를 뚫고 솟은 기송과 괴석, 수묵화 같은 명청 고촌락!",
         badge: "3박 4일 황산 정상 1박 · 굉촌(홍춘) 고촌락",
         flightDep: "[출국] 1일차 09:30",
@@ -940,14 +940,10 @@ const EXTRA = {
    도시 대표 사진 (위키미디어 공용 · 출처 표시)
    ===================================================================== */
 const PHOTOS = {
-  chengdu:    { artist:"FISU",          license:"CC BY 3.0",    file:"雪山下的成都市天际线_Chengdu_skyline_with_snow_capped_mountains.jpg" },
-  xian:       { artist:"xiquinhosilva", license:"CC BY 2.0",    file:"51714-Terracota-Army.jpg" },
-  zhangjiajie:{ artist:"chensiyuan",    license:"CC BY-SA 4.0", file:"1_tianzishan_wulingyuan_zhangjiajie_2012.jpg" },
-  huangshan:  { artist:"Chi King",      license:"CC BY 2.0",    file:"Huangshan_pic_4.jpg" }
 };
 function photoSrc(id){ return `photos/${id}.jpg`; }
 /* 펜화 대표 그림: china-travel/photos/art/도시id-hero·wide·card·strip.jpg 네 장을 넣고 여기에 도시를 추가 */
-const ART = { shanghai: "펜으로 그린 상하이 동방명주와 황푸강", beijing: "펜으로 그린 베이징 만리장성", qingdao: "펜으로 그린 칭다오 잔교와 바다", chongqing: "펜으로 그린 충칭 홍야동과 고층 빌딩", yantai: "펜으로 그린 옌타이산 등대와 바다", weihai: "펜으로 그린 웨이하이 행복문과 바다" };
+const ART = { shanghai: "펜으로 그린 상하이 동방명주와 황푸강", beijing: "펜으로 그린 베이징 만리장성", qingdao: "펜으로 그린 칭다오 잔교와 바다", chongqing: "펜으로 그린 충칭 홍야동과 고층 빌딩", yantai: "펜으로 그린 옌타이산 등대와 바다", weihai: "펜으로 그린 웨이하이 행복문과 바다", chengdu: "펜으로 그린 청두 판다와 대나무 숲", xian: "펜으로 그린 시안 병마용과 종루", zhangjiajie: "펜으로 그린 장자제 돌기둥 봉우리", huangshan: "펜으로 그린 황산 소나무와 바위 절벽" };
 function artSrc(id, kind){ return `../photos/art/${id}-${kind}.jpg`; }
 function heroImg(c){
   if (!ART[c.id]) return `<img src="${photoSrc(c.id)}" alt="${esc(c.name)} 풍경" onerror="this.remove()">`;

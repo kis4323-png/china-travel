@@ -553,7 +553,7 @@ body.agency .tabs-in{grid-template-columns:repeat(4,1fr)}
         chineseName: "成都 (Chéngdū)",
         tag: "쓰촨성",
         icon: "🐼",
-        slogan: "귀여운 자이언트 판다와 여유로운 차 문화의 고향",
+        slogan: "판다가 쉬어 가는 도시",
         subSlogan: "쓰촨 마라의 깊은 풍미와 변검 공연, 슬로우 라이프의 천국!",
         badge: "3박 4일 판다기지 · 진리거리 · 마라 훠궈",
         flightDep: "[출국] 1일차 12:00",
@@ -586,7 +586,7 @@ body.agency .tabs-in{grid-template-columns:repeat(4,1fr)}
         chineseName: "西安 (Xī'ān)",
         tag: "산시성",
         icon: "🏺",
-        slogan: "실크로드의 출발점이자 3천년 진한당 역사의 보고",
+        slogan: "병마용이 깨어나는 도시",
         subSlogan: "흙 속에서 깨어난 세계 8대 불가사의 병마용과 대당불야성의 환상!",
         badge: "3박 4일 병마용 · 성벽 자전거 · 대당불야성",
         flightDep: "[출국] 1일차 10:00",
@@ -619,7 +619,7 @@ body.agency .tabs-in{grid-template-columns:repeat(4,1fr)}
         chineseName: "张家界 (Zhāngjiājiè)",
         tag: "후난성",
         icon: "⛰️",
-        slogan: "영화 아바타의 모티브가 된 기암괴석 무릉도원",
+        slogan: "구름 위를 걷는 도시",
         subSlogan: "구름 위를 걷는 천문산 귀곡잔도와 백룡 엘리베이터의 스릴!",
         badge: "3박 4일 천문산 · 원가계 · 금편계곡 트레킹",
         flightDep: "[출국] 1일차 11:30",
@@ -652,7 +652,7 @@ body.agency .tabs-in{grid-template-columns:repeat(4,1fr)}
         chineseName: "黄山 (Huángshān)",
         tag: "안후이성",
         icon: "🌲",
-        slogan: "오악을 보고 오면 산을 안 보고, 황산을 보면 오악도 안 본다",
+        slogan: "소나무가 손짓하는 산",
         subSlogan: "운해를 뚫고 솟은 기송과 괴석, 수묵화 같은 명청 고촌락!",
         badge: "3박 4일 황산 정상 1박 · 굉촌(홍춘) 고촌락",
         flightDep: "[출국] 1일차 09:30",
@@ -1404,7 +1404,7 @@ function myPhotoHtml(c){
   <figure class="card myphoto"><img src="photos/${c.id}.jpg" alt="${esc(c.name)} ${esc(p.place)}" loading="lazy" onerror="this.parentNode.remove()"><figcaption><b>${AGENCY ? "" : "제주소셜농부가 직접 찍은 "}${esc(p.title)}</b><span>${esc(p.place)}</span></figcaption></figure>`;
 }
 /* 펜화 대표 그림: photos/art/도시id-wide.jpg 를 넣고 여기에 도시를 추가 */
-const ART = { shanghai: "펜으로 그린 상하이 동방명주와 황푸강", beijing: "펜으로 그린 베이징 만리장성", qingdao: "펜으로 그린 칭다오 잔교와 바다", chongqing: "펜으로 그린 충칭 홍야동과 고층 빌딩", yantai: "펜으로 그린 옌타이산 등대와 바다", weihai: "펜으로 그린 웨이하이 행복문과 바다" };
+const ART = { shanghai: "펜으로 그린 상하이 동방명주와 황푸강", beijing: "펜으로 그린 베이징 만리장성", qingdao: "펜으로 그린 칭다오 잔교와 바다", chongqing: "펜으로 그린 충칭 홍야동과 고층 빌딩", yantai: "펜으로 그린 옌타이산 등대와 바다", weihai: "펜으로 그린 웨이하이 행복문과 바다", chengdu: "펜으로 그린 청두 판다와 대나무 숲", xian: "펜으로 그린 시안 병마용과 종루", zhangjiajie: "펜으로 그린 장자제 돌기둥 봉우리", huangshan: "펜으로 그린 황산 소나무와 바위 절벽" };
 function coverHtml(c){
   if (ART[c.id]) return `
   <section class="cover art"><img src="photos/art/${c.id}-wide.jpg" alt="${esc(ART[c.id])}" onerror="this.parentNode.remove()"><div><h2>${esc(c.name)}</h2><p>${esc(c.slogan)}</p></div></section>`;
